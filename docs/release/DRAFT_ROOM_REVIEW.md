@@ -41,10 +41,29 @@ Direction is never carried by hue alone. Outcomes keep their sign and words, sco
 
 | Element | Trigger | Duration and easing | Interruption | Reduced motion |
 |---|---|---|---|---|
-| Pick → tracker row | Server confirms a pick for the user's team | The row FLIPs from the confirm control's rectangle to its slot (translate + scale, opacity .35 → 1). 320 ms, `cubic-bezier(0.23, 1, 0.32, 1)`. A 3 px rust ring fades over 600 ms. | A running pick animation is `finish()`ed before the next one. Unmount cancels it. Only transform and opacity animate. | No movement. 120 ms opacity fade in place; same ring. |
+| Pick → tracker row | Server confirms a pick for the user's team | The row FLIPs from the confirm control's rectangle to its slot (translate + scale, opacity .35 → 1). 260 ms, `cubic-bezier(0.23, 1, 0.32, 1)`. A 3 px rust ring appears instantly and fades its opacity over 500 ms. | A running pick animation is `finish()`ed before the next one. Unmount cancels it. Only transform and opacity animate. | No movement. 120 ms opacity fade in place; same ring. |
+| Results: Your picks, five seasons later | Results open (once per draft — the payoff) | Rows rise 6 px and fade in, 240 ms strong ease-out, staggered 40–150 ms. Input is never blocked. | — | No animation |
+| Progress bars (draft, simulation) | Each saved pick or batch | `transform: scaleX` in 6 pixel steps, 300 ms (was `width`, a layout property) | Transition retargets | None |
+| Buttons | Hover (fine pointer only) / press | Lift 1 px on hover; sink 2 px into the offset shadow on press. 160 ms out, 100 ms press, strong ease-out | Transition retargets | No transform |
 | Existing entry, console cue | Unchanged | 180 ms opacity / 3 px | — | Bypassed (existing) |
 
 Emil Kowalski's rules shaped these choices. The motion is short and ease-out. It starts from where the user acted, uses no bounce on a confirmation, and has a reduced-motion equivalent that keeps meaning. [Kowalski](https://emilkowal.ski/ui/great-animations)
+
+### Audit against Kowalski's published standards (Dec 12)
+
+Checked against `skills/review-animations/STANDARDS.md` in [emilkowalski/skills](https://github.com/emilkowalski/skills):
+
+| Standard | Finding | Change |
+|---|---|---|
+| Sub-300 ms UI | The pick FLIP was 320 ms | 260 ms |
+| GPU-only properties | Progress bars animated `width`; the fresh-pick ring animated `box-shadow` | `transform: scaleX`; the ring now fades a pseudo-element's opacity |
+| Responsive easing | Buttons and modals used the browser's built-in `ease`/`ease-out` | Strong ease-out `cubic-bezier(0.23, 1, 0.32, 1)` |
+| Hover gating | The button lift fired on touch screens (false hovers on tap) | Disabled under `(hover: none), (pointer: coarse)` |
+| Press feedback | Already present: buttons sink 2 px into their offset shadow. This fits the pixel style, so `scale(0.97)` was **not** added | Press transition shortened to 100 ms |
+| Delight on rare moments | The results reveal (the climax of a draft, peak–end rule) had no entrance | One-time 40–150 ms stagger, no blocking |
+| Kept with justification | Toasts and the pixel stadium use `steps()` keyframes. They are infrequent, non-blocking and carry the pixel-art personality (cohesion). The reduced-motion block removes them | — |
+
+`tests/draft-room-interaction.mjs` asserts the easing, the press feedback, the touch gate and both pick-motion variants.
 
 ## Accessibility and interaction checks
 

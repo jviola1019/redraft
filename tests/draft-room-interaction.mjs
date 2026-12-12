@@ -81,7 +81,7 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
   if (reducedMotion === 'reduce') {
     assert.equal(motion.duration, 120); assert.ok(motion.keyframes.every(k => !k.transform || k.transform === 'none'), 'Reduced motion has no movement');
   } else {
-    assert.equal(motion.duration, 320); assert.equal(motion.easing, 'cubic-bezier(0.23, 1, 0.32, 1)');
+    assert.equal(motion.duration, 260); assert.equal(motion.easing, 'cubic-bezier(0.23, 1, 0.32, 1)');
     assert.ok(motion.keyframes[0].transform?.startsWith('translate('), 'Full motion travels from the confirm control');
   }
   assert.deepEqual(errors, []);
@@ -109,7 +109,20 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
   assert.ok(await table.getByRole('rowheader', { name: /Rookie role/ }).isVisible());
   const fits = await page.getByRole('dialog').evaluate(d => d.querySelector('.compare-table').getBoundingClientRect().width <= d.getBoundingClientRect().width + 1);
   assert.ok(fits, 'Two-profile comparison fits a 390 px dialog without horizontal scroll');
-  results.push({ check: 'phone targets, fold and comparison table', status: 'passed', firstRowTop });
+  // Kowalski standards: strong ease-out, visible press feedback, no hover motion on touch.
+  const motionRules = await page.evaluate(() => {
+    const flat = [];
+    const walk = (rules, media) => { for (const r of rules) { if (r.cssRules && !r.selectorText) walk(r.cssRules, r.conditionText || r.media?.mediaText || ''); else flat.push({ media, text: r.cssText }); } };
+    for (const sheet of document.styleSheets) { try { walk(sheet.cssRules, ''); } catch {} }
+    const cs = getComputedStyle(document.querySelector('.ledger-row .btn'));
+    return { easing: cs.transitionTimingFunction,
+      press: flat.some(r => !r.media && /\.btn:active:not\(:disabled\)/.test(r.text) && /transform: (translate|scale)/.test(r.text)),
+      touchGate: flat.some(r => /hover: none|pointer: coarse/.test(r.media) && /\.btn:hover/.test(r.text) && /transform: none/.test(r.text)) };
+  });
+  assert.match(motionRules.easing, /cubic-bezier\(0\.23, 1, 0\.32, 1\)/);
+  assert.ok(motionRules.press, 'Buttons give press feedback (sink into their offset shadow)');
+  assert.ok(motionRules.touchGate, 'Hover lift is disabled on touch / coarse pointers');
+  results.push({ check: 'phone targets, fold, comparison table and motion standards', status: 'passed', firstRowTop, motionRules });
   await context.close();
 }
 // 200% zoom on a 1280 px desktop reflows to the 640 px layout; 400% reflows to 320 px (checked in tests/browser.mjs).

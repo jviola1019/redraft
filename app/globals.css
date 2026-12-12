@@ -288,8 +288,9 @@ body:has(.modal-backdrop) .toast{clip-path:inset(50%);pointer-events:none}
 .pick-tracker-head h2{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .pick-tracker-head span{font:12px ui-monospace,monospace;color:var(--rd-ink2)}
 .pick-tracker-rows{list-style:none;margin:0;padding:8px;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity}
-.pick-tracker-rows li{flex:0 0 auto;min-width:170px;max-width:240px;padding:8px 11px;background:var(--rd-yours);border-left:3px solid var(--rd-action);scroll-snap-align:start;transition:box-shadow .6s var(--rd-ease)}
-.pick-tracker-rows li[data-fresh]{box-shadow:0 0 0 3px var(--rd-action)}
+.pick-tracker-rows li{position:relative;flex:0 0 auto;min-width:170px;max-width:240px;padding:8px 11px;background:var(--rd-yours);border-left:3px solid var(--rd-action);scroll-snap-align:start}
+.pick-tracker-rows li:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--rd-action);opacity:0;transition:opacity 500ms ease;pointer-events:none}
+.pick-tracker-rows li[data-fresh]:after{opacity:1;transition-duration:0ms}
 .pick-tracker-rows li span{display:block;font-size:11px;color:var(--rd-ink2)}
 .pick-tracker-rows li strong{display:block;font-size:14px;margin-top:2px;color:var(--rd-ink)}
 .pick-tracker-rows li small{display:block;font-size:12px;color:var(--rd-ink2);margin-top:1px}
@@ -344,7 +345,6 @@ body:has(.modal-backdrop) .toast{clip-path:inset(50%);pointer-events:none}
   .compare-table{font-size:12px}
   .compare-table th,.compare-table td{padding:8px 6px}
 }
-@media(prefers-reduced-motion:reduce){.pick-tracker-rows li{transition:none}}
 @media(min-width:1001px){
   .clock-row{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:stretch}
   .clock-row .pick-tracker{margin:0;display:flex;flex-direction:column;min-height:0}
@@ -398,3 +398,19 @@ body:has(.modal-backdrop) .toast{clip-path:inset(50%);pointer-events:none}
 .season-ledger tr.postseason th{color:var(--rd-action)}
 @media(max-width:600px){.season-ledger th,.season-ledger td{padding-left:6px;padding-right:6px}}
 @media(max-width:600px){.season-ledger th.num,.season-ledger td.num{display:none}}
+
+/* Motion polish (Emil Kowalski standards, see docs/release/DRAFT_ROOM_REVIEW.md#motion) */
+.btn{transition:transform 160ms var(--rd-ease),box-shadow 160ms var(--rd-ease),background-color 160ms ease}
+.btn:active:not(:disabled){transition-duration:100ms}
+@media (hover:none),(pointer:coarse){.btn:hover:not(:disabled){transform:none;box-shadow:3px 3px 0 var(--ink)}}
+.modal{animation-timing-function:var(--rd-ease)}
+.console-progress>span,.sim-progress span{width:100%;transform-origin:left center;transition:transform 300ms steps(6,end)}
+@media(prefers-reduced-motion:reduce){.console-progress>span,.sim-progress span{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+  .outcome-table tbody tr{animation:outcome-in 240ms var(--rd-ease) both}
+  .outcome-table tbody tr:nth-child(2){animation-delay:40ms}.outcome-table tbody tr:nth-child(3){animation-delay:75ms}
+  .outcome-table tbody tr:nth-child(4){animation-delay:105ms}.outcome-table tbody tr:nth-child(5){animation-delay:130ms}
+  .outcome-table tbody tr:nth-child(n+6){animation-delay:150ms}
+}
+@keyframes outcome-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.draft-console.your-turn .console-actions .btn.console-ready{min-height:44px;width:auto;justify-self:start;background:transparent;box-shadow:none;border-color:var(--rd-ink2);font-size:12px;padding:8px 14px}}

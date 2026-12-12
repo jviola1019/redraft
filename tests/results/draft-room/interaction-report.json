@@ -1,15 +1,15 @@
 {
-  "at": "2026-12-12T07:37:57.970Z",
+  "at": "2026-12-12T09:26:29.998Z",
   "results": [
     {
       "check": "pick motion (no-preference)",
       "status": "passed",
       "motion": {
-        "duration": 320,
+        "duration": 260,
         "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
         "keyframes": [
           {
-            "transform": "translate(-100.375px, 734.552px) scale(0.61317)",
+            "transform": "translate(-100.375px, 840.807px) scale(0.61317)",
             "opacity": "0.35"
           },
           {
@@ -18,7 +18,7 @@
           }
         ]
       },
-      "tracker": "R1 · #1 · Isaac Yiadom · CB · Boston Col."
+      "tracker": "R1 · #1 · Brandon Facyson · CB · Virginia Tech"
     },
     {
       "check": "pick motion (reduce)",
@@ -37,12 +37,17 @@
           }
         ]
       },
-      "tracker": "R1 · #1 · Siran Neal · S · Jacksonville State"
+      "tracker": "R1 · #1 · Levi Wallace · CB · Alabama"
     },
     {
-      "check": "phone targets, fold and comparison table",
+      "check": "phone targets, fold, comparison table and motion standards",
       "status": "passed",
-      "firstRowTop": 640
+      "firstRowTop": 640,
+      "motionRules": {
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1), cubic-bezier(0.23, 1, 0.32, 1), ease",
+        "press": true,
+        "touchGate": true
+      }
     },
     {
       "check": "200% zoom reflow (640 CSS px)",

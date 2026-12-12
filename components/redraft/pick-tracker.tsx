@@ -8,7 +8,7 @@ type Props = { picks: TrackedPick[]; remaining: number; origin: { overall: numbe
 /** Motion contract for the pick → tracker transition. Kept here so tests and docs can read one source. */
 export const PICK_MOTION = {
   trigger: 'Server confirms a pick for the user’s team',
-  durationMs: 320,
+  durationMs: 260,
   easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
   reducedMotion: 'No movement: the new row appears in place with a 120 ms opacity fade and the same highlight',
   interruption: 'Any running pick animation is finished before a new one starts; unmounting cancels it',

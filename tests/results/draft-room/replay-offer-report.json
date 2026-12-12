@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-12T07:38:01.701Z",
+  "at": "2026-12-12T09:26:34.277Z",
   "owner": "local fixture",
   "steps": [
     {
@@ -20,9 +20,22 @@
       "confirmationReset": true
     },
     {
+      "step": "exposure diagnostics",
+      "shownCount": 36,
+      "opened": true,
+      "confirmed": true
+    },
+    {
       "step": "server",
       "offerRows": 1,
       "offerPosts": 2,
+      "eventPosts": [
+        "shown",
+        "opened",
+        "confirmed",
+        "shown",
+        "opened"
+      ],
       "externalRequests": 0
     }
   ],
