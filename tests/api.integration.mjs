@@ -402,6 +402,58 @@ try {
             assert.ok(new TextEncoder().encode(JSON.stringify(state)).length < 1800000);
             assert.equal(state.results.replicates.length, 256);
         });
+        await check('a second identity cannot read or change another owner’s run, picks, outcomes or experiment row', async () => {
+            const before = one('SELECT revision, updated_at, state, score FROM game_runs WHERE id=?', historical.game.id);
+            const intruder = 'intruder-owner';
+            await expect('POST', intruder, { body: newPayload() }, 201); // the intruder is a real, signed-in GM with their own run
+            await expect('GET', intruder, { action: 'load', id: historical.game.id }, 404);
+            const anyProspect = historical.prospects[0].id;
+            const attempts = [['save'], ['pick', { prospectId: anyProspect }], ['scout', { prospectId: anyProspect }], ['board', { prospectIds: [anyProspect] }],
+                ['advance', { pace: 'one' }], ['trade', { target: 'NYG', give: [historical.game.picks.find(p => p.owner === historical.game.team).overall], receive: [historical.game.picks.find(p => p.owner === 'NYG').overall], accept: false }], ['simulate']];
+            const statuses = {};
+            for (const [action, extra] of attempts) {
+                const result = await call('POST', intruder, { body: mutation(historical, action, extra) });
+                statuses[action] = result.status;
+                assert.ok([400, 404].includes(result.status), `${action} by another identity must be rejected, got ${result.status}`);
+                assert.ok(!result.data?.game, `${action} must not return the owner's game`);
+            }
+            const after = one('SELECT revision, updated_at, state, score FROM game_runs WHERE id=?', historical.game.id);
+            assert.deepEqual(after, before, 'Owner run, picks and outcomes are byte-identical after every cross-owner attempt');
+            const bootstrap = await expect('GET', intruder);
+            assert.ok(!JSON.stringify(bootstrap.history).includes(historical.game.id), 'Saved-timeline list is owner-scoped');
+            const ownerOffer = one('SELECT * FROM replay_offers_v1 WHERE owner=?', 'historical-owner');
+            await expect('POST', intruder, { body: { action: 'replay-offer' } });
+            assert.deepEqual(one('SELECT * FROM replay_offers_v1 WHERE owner=?', 'historical-owner'), ownerOffer, 'Experiment row of the owner is unchanged');
+            const intruderRun = one('SELECT id FROM game_runs WHERE owner=?', intruder).id;
+            assert.throws(() => database.sql.prepare('UPDATE request_receipts SET game_id=? WHERE owner=?').run(intruderRun, 'historical-owner'), /ownership/);
+            console.log('OWNER_SCOPE_MATRIX ' + JSON.stringify(statuses));
+        });
+        await check('experiment denominator counts every assigned returning GM once, including non-starters', async () => {
+            const report = database.sql.prepare(readFileSync('analytics/replay_offer_v1.sql', 'utf8'));
+            const prefix = 'denominator-gm-';
+            database.sql.prepare('DELETE FROM replay_offers_v1').run();
+            const owners = Array.from({ length: 24 }, (_, i) => `${prefix}${String(i).padStart(2, '0')}`);
+            for (const owner of owners) { await expect('POST', owner, { body: newPayload() }, 201); await expect('POST', owner, { body: { action: 'replay-offer' } }); }
+            const variants = owners.map(owner => one('SELECT variant FROM replay_offers_v1 WHERE owner=?', owner).variant);
+            for (const [i, owner] of owners.entries()) assert.equal((await expect('POST', owner, { body: { action: 'replay-offer' } })).variant, variants[i], 'Assignment is stable on repeat requests');
+            // Starters: owners 0–11 start a replay; 0–5 start twice (the second start must not add to the numerator).
+            for (const owner of owners.slice(0, 12)) await expect('POST', owner, { body: newPayload() }, 201);
+            for (const owner of owners.slice(0, 6)) await expect('POST', owner, { body: newPayload() }, 201);
+            // Owners 6–8 started late: move their first replay to day 8 after assignment.
+            for (const owner of owners.slice(6, 9)) {
+                const { assigned_at: at, first_replay_id: id } = one('SELECT assigned_at, first_replay_id FROM replay_offers_v1 WHERE owner=?', owner);
+                database.sql.prepare('UPDATE game_runs SET created_at=? WHERE id=?').run(new Date(Date.parse(at) + 8 * 86400000).toISOString(), id);
+            }
+            const latest = one('SELECT max(assigned_at) AS t FROM replay_offers_v1').t;
+            const rows = report.all({ cutoff: new Date(Date.parse(latest) + 7 * 86400000 + 1000).toISOString() });
+            const total = rows.reduce((n, r) => n + r.assigned, 0), starts = rows.reduce((n, r) => n + r.started_in_seven_days, 0);
+            assert.equal(total, owners.length, 'Denominator = assigned GMs, one row per GM, starters and non-starters');
+            assert.equal(starts, 9, 'Numerator = first replay within seven days (12 starters − 3 late starters)');
+            for (const variant of ['compact', 'itemized']) assert.equal(rows.find(r => r.variant === variant).assigned, variants.filter(v => v === variant).length);
+            const immature = report.all({ cutoff: new Date(Date.parse(latest) + 6 * 86400000).toISOString() });
+            assert.ok(immature.reduce((n, r) => n + r.assigned, 0) < owners.length, 'Unmatured cohorts are excluded');
+            console.log('EXPERIMENT_FIXTURE ' + JSON.stringify({ assigned: total, starters7d: starts, arms: rows }));
+        });
     await check('daily conditions, aliases and one official attempt are shared', async () => {
         await expect('POST', 'daily-a', { body: newPayload('daily', { team: 'CLE' }) }, 400);
         await expect('POST', 'daily-a', { body: newPayload('daily', { seed: 'chosen' }) }, 400);
