@@ -1,0 +1,169 @@
+{
+  "at": "2026-12-12T07:33:33.407Z",
+  "mode": "historical",
+  "seed": "moments-v1",
+  "team": "CLE",
+  "year": 2018,
+  "gameId": "4cc56a0f-d3e2-4949-b855-8c2f3e129686",
+  "userPicks": [
+    {
+      "overall": 1,
+      "round": 1,
+      "prospectId": "bp_0126b4dd90b77afd5a6a9babf8bada37"
+    },
+    {
+      "overall": 4,
+      "round": 1,
+      "prospectId": "bp_04313d4fbc19cd0ff923a9e2990bfbe4"
+    },
+    {
+      "overall": 33,
+      "round": 2,
+      "prospectId": "bp_06374549802989441c20b409bf1de0d1"
+    },
+    {
+      "overall": 35,
+      "round": 2,
+      "prospectId": "bp_0f714e971a2906be4ee802b5c82e24ce"
+    },
+    {
+      "overall": 64,
+      "round": 2,
+      "prospectId": "bp_16d4956dcefd054b6aea493123a7b403"
+    },
+    {
+      "overall": 114,
+      "round": 4,
+      "prospectId": "bp_189f15b0786702b729ee0df31741ed9b"
+    },
+    {
+      "overall": 150,
+      "round": 5,
+      "prospectId": "bp_1957a025163b6b6324930e02c9450b1f"
+    },
+    {
+      "overall": 175,
+      "round": 6,
+      "prospectId": "bp_224e3cb96fe9991d7d85c4c8a685d3c5"
+    },
+    {
+      "overall": 188,
+      "round": 6,
+      "prospectId": "bp_2d17b8c63eda9260337d9ef3af7513d2"
+    }
+  ],
+  "firstPick": {
+    "overall": 1,
+    "round": 1,
+    "team": "CLE",
+    "prospectId": "bp_0126b4dd90b77afd5a6a9babf8bada37"
+  },
+  "score": null,
+  "moments": [
+    {
+      "moment": "1-entry",
+      "size": "phone",
+      "scrollHeight": 1292,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "1-entry",
+      "size": "desktop",
+      "scrollHeight": 1322,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "2-on-the-clock",
+      "size": "phone",
+      "scrollHeight": 2394,
+      "overflow": false,
+      "probeTop": 640
+    },
+    {
+      "moment": "2-on-the-clock",
+      "size": "desktop",
+      "scrollHeight": 1617,
+      "overflow": false,
+      "probeTop": 702
+    },
+    {
+      "moment": "3-comparison",
+      "size": "phone",
+      "scrollHeight": 2464,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "3-comparison",
+      "size": "desktop",
+      "scrollHeight": 1687,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "4a-review",
+      "size": "phone",
+      "scrollHeight": 2464,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "4a-review",
+      "size": "desktop",
+      "scrollHeight": 1687,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "4b-after-pick",
+      "size": "phone",
+      "scrollHeight": 2708,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "4b-after-pick",
+      "size": "desktop",
+      "scrollHeight": 1726,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "5a-results",
+      "size": "phone",
+      "scrollHeight": 4748,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "5a-results",
+      "size": "desktop",
+      "scrollHeight": 3096,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "5b-season-book",
+      "size": "phone",
+      "scrollHeight": 3266,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "5b-season-book",
+      "size": "desktop",
+      "scrollHeight": 2710,
+      "overflow": false,
+      "probeTop": null
+    }
+  ],
+  "a11y": {
+    "entry": [],
+    "draftRoom": [],
+    "comparison": [],
+    "seasonBook": []
+  },
+  "errors": []
+}

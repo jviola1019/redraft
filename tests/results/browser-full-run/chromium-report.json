@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-12T09:26:18.487Z",
+  "engine": "chromium",
+  "accessibility": [
+    {
+      "surface": "entry",
+      "violations": []
+    },
+    {
+      "surface": "historical season book",
+      "violations": []
+    },
+    {
+      "surface": "confirmed replay pass",
+      "violations": []
+    },
+    {
+      "surface": "daily season book",
+      "violations": []
+    }
+  ],
+  "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+  "baseUrl": "http://127.0.0.1:4173",
+  "results": [
+    {
+      "mode": "historical",
+      "status": "passed",
+      "userPicks": 8,
+      "leaguePicks": 257,
+      "gameId": "d1bfba48-a7e7-4162-a6b0-4aebd23d47fd"
+    },
+    {
+      "mode": "daily",
+      "status": "passed",
+      "userPicks": 7,
+      "leaguePicks": 262,
+      "gameId": "dd95cded-afbd-485e-8d86-77d77f611b57",
+      "officialScore": 41
+    }
+  ],
+  "limitation": "390px mobile viewport is browser emulation, not a physical-device test. This suite uses full configured ensembles and can take several minutes. Screenshots require human review."
+}

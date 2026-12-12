@@ -32,6 +32,7 @@ export default function DraftConsole(p:Props){
     <div className="console-actions">{p.myTurn?<button className="btn console-ready" onClick={p.onSeeProspects}>See prospects <span aria-hidden="true">↓</span></button>:<><button className="btn primary" disabled={p.busy} onClick={()=>p.onAdvance('user')}>{p.busy?<Loader2 size={15} className="spinner"/>:<Play size={15}/>}Jump to my pick</button><button className="text-button" disabled={p.busy} onClick={()=>p.onAdvance('one')}>One pick at a time<ChevronRight size={15}/></button></>}</div>
     <p className="console-update" aria-live="polite">{update}</p>
     <div className="console-resources"><span><b>{p.scoutingPoints}</b> scouting points</span><span><b>{p.remainingPicks}</b> picks left</span><span>{p.completed} / {p.total} league picks made</span></div>
-    <div className="console-progress" role="progressbar" aria-label="Draft selections completed" aria-valuemin={0} aria-valuemax={p.total} aria-valuenow={p.completed}><span style={{width:`${p.total?p.completed/p.total*100:0}%`}}/></div>
+    <div className="round-track" aria-label={`Round ${p.round} of seven`}><span>Round</span>{Array.from({length:7},(_,i)=><b key={i} aria-hidden="true" data-phase={i+1===p.round?'current':i+1<p.round?'finished':'next'}>{i+1}</b>)}</div>
+    <div className="console-progress" role="progressbar" aria-label="Draft selections completed" aria-valuemin={0} aria-valuemax={p.total} aria-valuenow={p.completed}><span style={{transform:`scaleX(${p.total?p.completed/p.total:0})`}}/></div>
   </section>;
 }

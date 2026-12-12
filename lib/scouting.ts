@@ -138,7 +138,8 @@ export function identityRevealed(game: GameState, now: Date = new Date()): boole
     return new Date(game.createdAt).toISOString().slice(0, 10) < now.toISOString().slice(0, 10);
 }
 export function prospectViews(game: GameState, dataset: Dataset, models: RuntimeModels, policy: ScoutingPolicy, aliases: AliasCatalog, now: Date = new Date()) {
-    const revealed = identityRevealed(game, now);
+    const revealClass = identityRevealed(game, now);
+    const selected = new Set(game.mode === 'historical' ? game.selections.map(pick => pick.prospectId) : []);
     const publicId = (id: string) => { const result = aliases.toPublic.get(id); if (!result) throw new Error('Missing blind alias.'); return result; };
     const labels = new Map<string, string>();
     const groupCounts: Record<string, number> = {};
@@ -147,7 +148,8 @@ export function prospectViews(game: GameState, dataset: Dataset, models: Runtime
         groupCounts[group] = (groupCounts[group] ?? 0) + 1;
         labels.set(p.id, `${group}-${String(groupCounts[group]).padStart(3, '0')}`);
     }
-    return dataset.prospects.filter(p => revealed || isPlayableProspect(p)).map(p => {
+    return dataset.prospects.filter(p => revealClass || isPlayableProspect(p)).map(p => {
+        const revealed = revealClass || selected.has(p.id);
         const mask = policy.profiles[p.id];
         if (!revealed && !mask) throw new Error('Missing blind disclosure profile.');
         const id = publicId(p.id), label = labels.get(p.id) ?? `ARCHIVE-${id.slice(-6).toUpperCase()}`;
@@ -174,7 +176,7 @@ export function prospectViews(game: GameState, dataset: Dataset, models: Runtime
             verticalIn: revealed ? p.verticalIn : null, broadJumpIn: revealed ? p.broadJumpIn : null,
             cone: revealed ? p.cone : null, shuttle: revealed ? p.shuttle : null,
             displayMeasurements: revealed ? Object.fromEntries(MEASUREMENTS.map(({ field, display, unit }) => [display, finite(p[field]) ? `${p[field]} ${unit}` : 'Not reported'])) as DisplayMeasurements : mask.displayMeasurements,
-            profileNotes: revealed ? 'Historical identity and recorded measurements revealed after the draft. Missing values remain unavailable.' : profileNotes,
+            profileNotes: revealed ? 'Historical identity and recorded measurements from historical records. Missing values remain unavailable.' : profileNotes,
             ...(revealed ? { source: p.source, availableBy: p.availableBy } : {}),
             scouted, projection,
         };

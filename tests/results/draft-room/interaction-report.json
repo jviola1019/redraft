@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-12T09:26:29.998Z",
+  "results": [
+    {
+      "check": "pick motion (no-preference)",
+      "status": "passed",
+      "motion": {
+        "duration": 260,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "keyframes": [
+          {
+            "transform": "translate(-100.375px, 840.807px) scale(0.61317)",
+            "opacity": "0.35"
+          },
+          {
+            "transform": "none",
+            "opacity": "1"
+          }
+        ]
+      },
+      "tracker": "R1 · #1 · Brandon Facyson · CB · Virginia Tech"
+    },
+    {
+      "check": "pick motion (reduce)",
+      "status": "passed",
+      "motion": {
+        "duration": 120,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "keyframes": [
+          {
+            "transform": null,
+            "opacity": "0"
+          },
+          {
+            "transform": null,
+            "opacity": "1"
+          }
+        ]
+      },
+      "tracker": "R1 · #1 · Levi Wallace · CB · Alabama"
+    },
+    {
+      "check": "phone targets, fold, comparison table and motion standards",
+      "status": "passed",
+      "firstRowTop": 640,
+      "motionRules": {
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1), cubic-bezier(0.23, 1, 0.32, 1), ease",
+        "press": true,
+        "touchGate": true
+      }
+    },
+    {
+      "check": "200% zoom reflow (640 CSS px)",
+      "status": "passed"
+    }
+  ]
+}

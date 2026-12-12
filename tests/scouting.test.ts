@@ -101,3 +101,17 @@ test('daily identities remain sealed in ready, simulating and complete states un
     game.status = 'drafting'; assert.equal(identityRevealed(game, new Date('2026-11-03T12:00:00Z')), false);
     game.status = 'complete'; game.createdAt = 'invalid'; assert.equal(identityRevealed(game, new Date('2026-11-03T12:00:00Z')), false);
 });
+
+test('only drafted historical identities are disclosed immediately across a save reload', async () => {
+    const catalog = await aliasCatalog(salt, dataset);
+    const game = fresh();
+    const player = playable[0];
+    game.selections = [{round:1, overall:1, team:game.team, prospectId:player.id}];
+    for (const mode of ['historical','daily'] as const) {
+        const saved = JSON.parse(JSON.stringify({...game,mode}));
+        const views = prospectViews(saved,dataset,models,policy,catalog);
+        const shown = views.filter(p=>p.identityRevealed);
+        assert.deepEqual(shown.map(p=>[p.id,p.name]),mode==='historical'?[[catalog.toPublic.get(player.id),player.name]]:[]);
+        assert.ok(views.filter(p=>!p.identityRevealed).every(p=>p.name===p.blindName));
+    }
+});

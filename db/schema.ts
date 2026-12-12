@@ -31,3 +31,23 @@ export const receipts = sqliteTable('request_receipts', {
 export const rateWindows = sqliteTable('rate_windows', {
   id: text('id').primaryKey(), count: integer('count').notNull().default(0), expiresAt: integer('expires_at').notNull(),
 },t=>[index('rate_expiry').on(t.expiresAt)]);
+
+// One assignment per returning GM for the first replay presentation experiment.
+export const replayOffers = sqliteTable('replay_offers_v1', {
+  owner: text('owner').primaryKey(),
+  variant: text('variant', { enum: ['compact', 'itemized'] }).notNull(),
+  assignedAt: text('assigned_at').notNull(),
+  firstReplayId: text('first_replay_id').references(() => gameRuns.id),
+}, t => [check('replay_variant', sql`${t.variant} IN ('compact','itemized')`)]);
+
+// Exposure diagnostics for the replay presentation experiment. One row per assigned GM.
+// Assignment (replay_offers_v1) stays the intent-to-treat denominator; these columns only
+// describe what the GM's browser reported seeing. Purge per analytics/replay_offer_retention.sql.
+export const replayOfferExposures = sqliteTable('replay_offer_exposures_v1', {
+  owner: text('owner').primaryKey().references(() => replayOffers.owner),
+  firstShownAt: text('first_shown_at').notNull(),
+  lastShownAt: text('last_shown_at').notNull(),
+  shownCount: integer('shown_count').notNull().default(1),
+  openedAt: text('opened_at'),
+  confirmedAt: text('confirmed_at'),
+}, t => [check('exposure_count', sql`${t.shownCount} >= 1`)]);

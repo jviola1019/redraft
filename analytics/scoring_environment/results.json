@@ -1,0 +1,566 @@
+{
+  "sourceSha256": "369967042aac4f7b431c8644c197c6829e8428f7776058e4a058506ea4dece76",
+  "seed": 20261120,
+  "draws": 4096,
+  "passesPrimaryScreen": false,
+  "windows": [
+    {
+      "years": [
+        2013,
+        2015
+      ],
+      "games": 768,
+      "fitted": {
+        "2013": {
+          "pace": 0.7339165208686598,
+          "gameSd": 13.928495504423788,
+          "seasonSd": 0.46332288572824887,
+          "center": 21.28981014784946,
+          "intercept": -4.418084855167448,
+          "slope": -2.6351627392787247
+        },
+        "2014": {
+          "pace": 0.7246124710345143,
+          "gameSd": 13.95682219798885,
+          "seasonSd": 0.5658387539618904,
+          "center": 21.38384729349951,
+          "intercept": -4.473579727215617,
+          "slope": -2.6305839477390474
+        },
+        "2015": {
+          "pace": 0.7334188250518168,
+          "gameSd": 13.922739671450644,
+          "seasonSd": 0.5522485283091269,
+          "center": 21.500297519041215,
+          "intercept": -4.4813657486191225,
+          "slope": -2.598598927646235
+        }
+      },
+      "passed": true,
+      "baseline": {
+        "score": {
+          "total": {
+            "crps": 7.874446365594243,
+            "mae": 11.189117749532064,
+            "bias": -0.3268893559773763,
+            "coverage": 0.9166666666666666
+          },
+          "margin": {
+            "crps": 7.9543525568054365,
+            "mae": 11.040555000305176,
+            "bias": 0.12314891815185547,
+            "coverage": 0.90234375
+          },
+          "home": {
+            "crps": 5.824414023663849,
+            "mae": 8.174127578735352,
+            "bias": -0.10187021891276042,
+            "coverage": 0.8919270833333334
+          },
+          "away": {
+            "crps": 5.392371996693934,
+            "mae": 7.643209139506022,
+            "bias": -0.22501913706461588,
+            "coverage": 0.9244791666666666
+          },
+          "shutouts": {
+            "brier": 0.01570780451099078,
+            "predicted": 0.03205998738606771,
+            "observed": 0.015625
+          }
+        },
+        "season": {
+          "meanTeamWinsSd": 2.7761387221417038,
+          "meanTeamPointsSd": 54.526452396014264,
+          "sameTeamResidualCorrelation": 0.11218891883559272
+        }
+      },
+      "candidate": {
+        "score": {
+          "total": {
+            "crps": 7.795700232808788,
+            "mae": 11.050409317016602,
+            "bias": 0.09168942769368489,
+            "coverage": 0.91015625
+          },
+          "margin": {
+            "crps": 7.95293904390807,
+            "mae": 11.03932253519694,
+            "bias": 0.0504754384358724,
+            "coverage": 0.890625
+          },
+          "home": {
+            "crps": 5.783343851100653,
+            "mae": 8.125780741373697,
+            "bias": 0.07108243306477864,
+            "coverage": 0.8854166666666666
+          },
+          "away": {
+            "crps": 5.387213837044935,
+            "mae": 7.644144058227539,
+            "bias": 0.02060699462890625,
+            "coverage": 0.9140625
+          },
+          "shutouts": {
+            "brier": 0.015458644988636175,
+            "predicted": 0.020147959391276043,
+            "observed": 0.015625
+          }
+        },
+        "season": {
+          "meanTeamWinsSd": 2.778570042142933,
+          "meanTeamPointsSd": 53.39100373429694,
+          "sameTeamResidualCorrelation": 0.11220114419134115
+        }
+      },
+      "criteria": {
+        "totalCrpsImproves": true,
+        "shutoutBrierImproves": true,
+        "otherCrps": {
+          "margin": true,
+          "home": true,
+          "away": true
+        },
+        "mae": {
+          "total": true,
+          "margin": true,
+          "home": true,
+          "away": true
+        },
+        "coverage": {
+          "total": true,
+          "margin": true,
+          "home": true,
+          "away": true
+        },
+        "dispersion": {
+          "meanTeamWinsSd": true,
+          "meanTeamPointsSd": true
+        },
+        "positiveSharedDependence": true
+      }
+    },
+    {
+      "years": [
+        2016,
+        2017
+      ],
+      "games": 512,
+      "fitted": {
+        "2016": {
+          "pace": 0.7058826544326163,
+          "gameSd": 13.904673121742018,
+          "seasonSd": 0.501428415129582,
+          "center": 21.60929907206369,
+          "intercept": -4.564606440571603,
+          "slope": -2.7776040158397186
+        },
+        "2017": {
+          "pace": 0.7048222779002504,
+          "gameSd": 13.865574107778844,
+          "seasonSd": 0.464456565691951,
+          "center": 21.7040775609639,
+          "intercept": -4.607035833988573,
+          "slope": -2.7775415566305677
+        }
+      },
+      "passed": false,
+      "baseline": {
+        "score": {
+          "total": {
+            "crps": 7.773490846739151,
+            "mae": 10.93947458267212,
+            "bias": 1.3381867408752441,
+            "coverage": 0.900390625
+          },
+          "margin": {
+            "crps": 7.493859478854574,
+            "mae": 10.385016918182373,
+            "bias": -0.04288625717163086,
+            "coverage": 0.9140625
+          },
+          "home": {
+            "crps": 5.543576344498433,
+            "mae": 7.743605136871338,
+            "bias": 0.6476502418518066,
+            "coverage": 0.916015625
+          },
+          "away": {
+            "crps": 5.302068913821131,
+            "mae": 7.458121299743652,
+            "bias": 0.6905364990234375,
+            "coverage": 0.923828125
+          },
+          "shutouts": {
+            "brier": 0.026638394338078797,
+            "predicted": 0.02947092056274414,
+            "observed": 0.02734375
+          }
+        },
+        "season": {
+          "meanTeamWinsSd": 2.7779095403717946,
+          "meanTeamPointsSd": 54.03498363787921,
+          "sameTeamResidualCorrelation": 0.11035096083486677
+        }
+      },
+      "candidate": {
+        "score": {
+          "total": {
+            "crps": 7.843858601641841,
+            "mae": 11.013061046600342,
+            "bias": 1.7480225563049316,
+            "coverage": 0.888671875
+          },
+          "margin": {
+            "crps": 7.490137043292634,
+            "mae": 10.390299320220947,
+            "bias": -0.10075712203979492,
+            "coverage": 0.912109375
+          },
+          "home": {
+            "crps": 5.562718485132791,
+            "mae": 7.789984226226807,
+            "bias": 0.8236327171325684,
+            "coverage": 0.91015625
+          },
+          "away": {
+            "crps": 5.321691189659759,
+            "mae": 7.516887664794922,
+            "bias": 0.9243898391723633,
+            "coverage": 0.916015625
+          },
+          "shutouts": {
+            "brier": 0.026668442762456834,
+            "predicted": 0.017920970916748047,
+            "observed": 0.02734375
+          }
+        },
+        "season": {
+          "meanTeamWinsSd": 2.779347752159605,
+          "meanTeamPointsSd": 52.89149397642555,
+          "sameTeamResidualCorrelation": 0.11037765487089102
+        }
+      },
+      "criteria": {
+        "totalCrpsImproves": false,
+        "shutoutBrierImproves": false,
+        "otherCrps": {
+          "margin": true,
+          "home": true,
+          "away": true
+        },
+        "mae": {
+          "total": true,
+          "margin": true,
+          "home": true,
+          "away": true
+        },
+        "coverage": {
+          "total": false,
+          "margin": true,
+          "home": true,
+          "away": true
+        },
+        "dispersion": {
+          "meanTeamWinsSd": true,
+          "meanTeamPointsSd": true
+        },
+        "positiveSharedDependence": true
+      }
+    },
+    {
+      "years": [
+        2018,
+        2022
+      ],
+      "games": 1311,
+      "fitted": {
+        "2018": {
+          "pace": 0.6592846795116495,
+          "gameSd": 13.894941738836481,
+          "seasonSd": 0.7378054283237276,
+          "center": 21.772156418010752,
+          "intercept": -4.498052911959637,
+          "slope": -2.4381215983489484
+        },
+        "2019": {
+          "pace": 0.6679344898017074,
+          "gameSd": 13.930355781838461,
+          "seasonSd": 0.7577213528823621,
+          "center": 21.813618321572577,
+          "intercept": -4.481075280358721,
+          "slope": -2.3981062757778386
+        },
+        "2020": {
+          "pace": 0.659668593100819,
+          "gameSd": 13.922153503065585,
+          "seasonSd": 0.6901498573755547,
+          "center": 21.8606190207938,
+          "intercept": -4.509612959096557,
+          "slope": -2.4298010513164945
+        },
+        "2021": {
+          "pace": 0.6397092972563349,
+          "gameSd": 13.912302749726445,
+          "seasonSd": 1.1128903442737816,
+          "center": 21.9030846307497,
+          "intercept": -4.541752357869513,
+          "slope": -2.4703616049723505
+        },
+        "2022": {
+          "pace": 0.633732649471605,
+          "gameSd": 13.899386819353749,
+          "seasonSd": 1.1499935572811657,
+          "center": 22.000366593953814,
+          "intercept": -4.515968620098211,
+          "slope": -2.3192863876925944
+        }
+      },
+      "passed": true,
+      "baseline": {
+        "score": {
+          "total": {
+            "crps": 7.983441208129071,
+            "mae": 11.31097798525696,
+            "bias": -0.15291676350352784,
+            "coverage": 0.9069412662090007
+          },
+          "margin": {
+            "crps": 7.7014803594982775,
+            "mae": 10.68008285510822,
+            "bias": 1.1581165304991419,
+            "coverage": 0.9084668192219679
+          },
+          "home": {
+            "crps": 5.575781835343982,
+            "mae": 7.891237865596396,
+            "bias": 0.502599883497807,
+            "coverage": 0.9176201372997712
+          },
+          "away": {
+            "crps": 5.597215623731926,
+            "mae": 7.947488722230168,
+            "bias": -0.6555166470013348,
+            "coverage": 0.9107551487414187
+          },
+          "shutouts": {
+            "brier": 0.02025892546302394,
+            "predicted": 0.02864750935593059,
+            "observed": 0.020594965675057208
+          }
+        },
+        "season": {
+          "meanTeamWinsSd": 2.8063984615998323,
+          "meanTeamPointsSd": 54.72314370094159,
+          "sameTeamResidualCorrelation": 0.1088850633425463
+        }
+      },
+      "candidate": {
+        "score": {
+          "total": {
+            "crps": 7.948070666428107,
+            "mae": 11.28320610459573,
+            "bias": 0.19127514778794813,
+            "coverage": 0.897025171624714
+          },
+          "margin": {
+            "crps": 7.697510735575794,
+            "mae": 10.67310184854119,
+            "bias": 1.1056285308209381,
+            "coverage": 0.9023646071700991
+          },
+          "home": {
+            "crps": 5.565636396089826,
+            "mae": 7.873384127991514,
+            "bias": 0.6484518393044432,
+            "coverage": 0.9077040427154843
+          },
+          "away": {
+            "crps": 5.559401677138563,
+            "mae": 7.867321768032514,
+            "bias": -0.45717669151649504,
+            "coverage": 0.9000762776506483
+          },
+          "shutouts": {
+            "brier": 0.020221656238096165,
+            "predicted": 0.019727717093344775,
+            "observed": 0.020594965675057208
+          }
+        },
+        "season": {
+          "meanTeamWinsSd": 2.8094206689477055,
+          "meanTeamPointsSd": 54.08827934744195,
+          "sameTeamResidualCorrelation": 0.10889580543854058
+        }
+      },
+      "criteria": {
+        "totalCrpsImproves": true,
+        "shutoutBrierImproves": true,
+        "otherCrps": {
+          "margin": true,
+          "home": true,
+          "away": true
+        },
+        "mae": {
+          "total": true,
+          "margin": true,
+          "home": true,
+          "away": true
+        },
+        "coverage": {
+          "total": true,
+          "margin": true,
+          "home": true,
+          "away": true
+        },
+        "dispersion": {
+          "meanTeamWinsSd": true,
+          "meanTeamPointsSd": true
+        },
+        "positiveSharedDependence": true
+      }
+    },
+    {
+      "years": [
+        2023,
+        2025
+      ],
+      "games": 816,
+      "fitted": {
+        "2023": {
+          "pace": 0.6361230986216391,
+          "gameSd": 13.889899214073615,
+          "seasonSd": 1.391196197608828,
+          "center": 22.080640577740727,
+          "intercept": -4.547678158954066,
+          "slope": -2.3934210868384285
+        },
+        "2024": {
+          "pace": 0.6370941612699266,
+          "gameSd": 13.874886010113109,
+          "seasonSd": 1.5143878089588891,
+          "center": 22.13781114826769,
+          "intercept": -4.518749017173815,
+          "slope": -2.239189971404538
+        },
+        "2025": {
+          "pace": 0.6329263750844455,
+          "gameSd": 13.840420451627628,
+          "seasonSd": 1.4869421857512874,
+          "center": 22.141289088216634,
+          "intercept": -4.552323589108618,
+          "slope": -2.259617007524312
+        }
+      },
+      "passed": true,
+      "baseline": {
+        "score": {
+          "total": {
+            "crps": 7.6638380948673275,
+            "mae": 10.755017748066024,
+            "bias": 0.10568446739047181,
+            "coverage": 0.9166666666666666
+          },
+          "margin": {
+            "crps": 7.84265957224895,
+            "mae": 10.833431767482384,
+            "bias": -0.04507835238587623,
+            "coverage": 0.8958333333333334
+          },
+          "home": {
+            "crps": 5.587138377056987,
+            "mae": 7.848396750057445,
+            "bias": 0.030303057502297795,
+            "coverage": 0.9105392156862745
+          },
+          "away": {
+            "crps": 5.432862980108635,
+            "mae": 7.717125986136642,
+            "bias": 0.07538140988817402,
+            "coverage": 0.9191176470588235
+          },
+          "shutouts": {
+            "brier": 0.02058115155965674,
+            "predicted": 0.030544804591758578,
+            "observed": 0.020833333333333332
+          }
+        },
+        "season": {
+          "meanTeamWinsSd": 2.890976884983965,
+          "meanTeamPointsSd": 55.63235290947157,
+          "sameTeamResidualCorrelation": 0.10678727925217328
+        }
+      },
+      "candidate": {
+        "score": {
+          "total": {
+            "crps": 7.579168349650561,
+            "mae": 10.66909371170343,
+            "bias": 0.4677895938648897,
+            "coverage": 0.9105392156862745
+          },
+          "margin": {
+            "crps": 7.840394581503728,
+            "mae": 10.827609791475183,
+            "bias": -0.09928624770220588,
+            "coverage": 0.8884803921568627
+          },
+          "home": {
+            "crps": 5.563755808142471,
+            "mae": 7.8286979525697,
+            "bias": 0.1842516730813419,
+            "coverage": 0.9068627450980392
+          },
+          "away": {
+            "crps": 5.39521510395057,
+            "mae": 7.6764493456073835,
+            "bias": 0.2835379207835478,
+            "coverage": 0.9129901960784313
+          },
+          "shutouts": {
+            "brier": 0.020470930299922533,
+            "predicted": 0.021686927945006127,
+            "observed": 0.020833333333333332
+          }
+        },
+        "season": {
+          "meanTeamWinsSd": 2.893920766480651,
+          "meanTeamPointsSd": 55.85279814517187,
+          "sameTeamResidualCorrelation": 0.10685248255188136
+        }
+      },
+      "criteria": {
+        "totalCrpsImproves": true,
+        "shutoutBrierImproves": true,
+        "otherCrps": {
+          "margin": true,
+          "home": true,
+          "away": true
+        },
+        "mae": {
+          "total": true,
+          "margin": true,
+          "home": true,
+          "away": true
+        },
+        "coverage": {
+          "total": true,
+          "margin": true,
+          "home": true,
+          "away": true
+        },
+        "dispersion": {
+          "meanTeamWinsSd": true,
+          "meanTeamPointsSd": true
+        },
+        "positiveSharedDependence": true
+      }
+    }
+  ],
+  "methodHashes": {
+    "analytics/scoring_environment/review.py": "37e10ae181c0389f548f8e5f6b9f74527f44d398919b18787f3ccd13b4974937",
+    "analytics/scoring_environment/PROTOCOL.md": "2221ddae2750a238a98b4c52dff8adacd18b8899d47c81c6865ab0ebdf46159a",
+    "analytics/score_marginal.py": "fe088ad678b4e314943e431dff165e7f3d360529630a23c17de42d9021c05c45",
+    "analytics/score_distribution.py": "bb60fc8d4d29fe8b8eda644f9461c51372d3aa88eb43a9fb5d97c7826ee2fb79"
+  }
+}

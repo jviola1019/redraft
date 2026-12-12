@@ -1,0 +1,3397 @@
+{
+  "seed": 20261120,
+  "draws": 8192,
+  "support": {
+    "2016": [
+      33,
+      29,
+      30,
+      30
+    ],
+    "2017": [
+      45,
+      47,
+      45,
+      44
+    ],
+    "2018": [
+      62,
+      59,
+      63,
+      59
+    ],
+    "2019": [
+      77,
+      76,
+      75,
+      77
+    ],
+    "2020": [
+      93,
+      91,
+      92,
+      89
+    ],
+    "2021": [
+      110,
+      107,
+      107,
+      106
+    ]
+  },
+  "early": {
+    "snaps": {
+      "candidate": {
+        "n": 32,
+        "mae": 1130.4609451293945,
+        "rmse": 1603.7484643280343,
+        "meanCrps": 755.3117128890008,
+        "outsideDonorSupport": 0,
+        "interval80": {
+          "coverage": 0.8125,
+          "covered": 26,
+          "wilson95": [
+            0.6469084479862404,
+            0.9111045531043405
+          ],
+          "meanWidth": 2563.65625,
+          "meanIntervalScore": 5463.03125
+        },
+        "interval95": {
+          "coverage": 0.90625,
+          "covered": 29,
+          "wilson95": [
+            0.7578184527161212,
+            0.9675984487016337
+          ],
+          "meanWidth": 4585.15625,
+          "meanIntervalScore": 5758.906249999999
+        }
+      },
+      "baseline": {
+        "n": 32,
+        "mae": 1192.74467086792,
+        "rmse": 1588.0744529027113,
+        "meanCrps": 747.594347700011,
+        "outsideDonorSupport": 0,
+        "interval80": {
+          "coverage": 0.90625,
+          "covered": 29,
+          "wilson95": [
+            0.7578184527161212,
+            0.9675984487016337
+          ],
+          "meanWidth": 4210.0,
+          "meanIntervalScore": 4583.125
+        },
+        "interval95": {
+          "coverage": 1.0,
+          "covered": 32,
+          "wilson95": [
+            0.8928208017449293,
+            1.0
+          ],
+          "meanWidth": 5181.71875,
+          "meanIntervalScore": 5181.71875
+        }
+      },
+      "pairedCrps": 7.717365188989788,
+      "paired95": [
+        -31.603846816625445,
+        49.59497158089651
+      ]
+    },
+    "games": {
+      "candidate": {
+        "n": 32,
+        "mae": 18.247268676757812,
+        "rmse": 24.347926787371744,
+        "meanCrps": 12.264481556601822,
+        "outsideDonorSupport": 0,
+        "interval80": {
+          "coverage": 0.78125,
+          "covered": 25,
+          "wilson95": [
+            0.6124500635075647,
+            0.8897616374739581
+          ],
+          "meanWidth": 43.34375,
+          "meanIntervalScore": 83.03125
+        },
+        "interval95": {
+          "coverage": 0.90625,
+          "covered": 29,
+          "wilson95": [
+            0.7578184527161212,
+            0.9675984487016337
+          ],
+          "meanWidth": 71.21875,
+          "meanIntervalScore": 77.46875
+        }
+      },
+      "baseline": {
+        "n": 32,
+        "mae": 19.161212921142578,
+        "rmse": 24.15697012970225,
+        "meanCrps": 12.210824213456362,
+        "outsideDonorSupport": 0,
+        "interval80": {
+          "coverage": 0.90625,
+          "covered": 29,
+          "wilson95": [
+            0.7578184527161212,
+            0.9675984487016337
+          ],
+          "meanWidth": 65.0,
+          "meanIntervalScore": 68.4375
+        },
+        "interval95": {
+          "coverage": 1.0,
+          "covered": 32,
+          "wilson95": [
+            0.8928208017449293,
+            1.0
+          ],
+          "meanWidth": 80.0,
+          "meanIntervalScore": 80.0
+        }
+      },
+      "pairedCrps": 0.05365734314545989,
+      "paired95": [
+        -0.79025192046538,
+        0.9641565344296382
+      ]
+    }
+  },
+  "later": {
+    "snaps": {
+      "candidate": {
+        "n": 66,
+        "mae": 1281.2557435469193,
+        "rmse": 1681.790763270767,
+        "meanCrps": 809.2951857425047,
+        "outsideDonorSupport": 0,
+        "interval80": {
+          "coverage": 0.8636363636363636,
+          "covered": 57,
+          "wilson95": [
+            0.7607040702832047,
+            0.9265667973433106
+          ],
+          "meanWidth": 3835.4545454545455,
+          "meanIntervalScore": 4769.157196969697
+        },
+        "interval95": {
+          "coverage": 0.9696969696969697,
+          "covered": 64,
+          "wilson95": [
+            0.8960747808829028,
+            0.9916500898013463
+          ],
+          "meanWidth": 4970.636363636364,
+          "meanIntervalScore": 5213.060606060606
+        }
+      },
+      "baseline": {
+        "n": 66,
+        "mae": 1211.1674251681034,
+        "rmse": 1733.5640344079231,
+        "meanCrps": 853.8865167801916,
+        "outsideDonorSupport": 5,
+        "interval80": {
+          "coverage": 0.803030303030303,
+          "covered": 53,
+          "wilson95": [
+            0.6916121200582055,
+            0.8811136029638906
+          ],
+          "meanWidth": 2317.5757575757575,
+          "meanIntervalScore": 6477.945075757576
+        },
+        "interval95": {
+          "coverage": 0.9242424242424242,
+          "covered": 61,
+          "wilson95": [
+            0.8346080497938948,
+            0.9672079624370398
+          ],
+          "meanWidth": 4315.015151515152,
+          "meanIntervalScore": 10102.287878787873
+        }
+      },
+      "pairedCrps": -44.591331037686885,
+      "paired95": [
+        -90.82552489551243,
+        -3.058635907264596
+      ]
+    },
+    "games": {
+      "candidate": {
+        "n": 66,
+        "mae": 21.3794638893821,
+        "rmse": 27.23269014116908,
+        "meanCrps": 14.013039865502805,
+        "outsideDonorSupport": 0,
+        "interval80": {
+          "coverage": 0.8636363636363636,
+          "covered": 57,
+          "wilson95": [
+            0.7607040702832047,
+            0.9265667973433106
+          ],
+          "meanWidth": 61.696969696969695,
+          "meanIntervalScore": 76.10984848484848
+        },
+        "interval95": {
+          "coverage": 0.9545454545454546,
+          "covered": 63,
+          "wilson95": [
+            0.8746668588675778,
+            0.9844217256655664
+          ],
+          "meanWidth": 76.89393939393939,
+          "meanIntervalScore": 79.92424242424242
+        }
+      },
+      "baseline": {
+        "n": 66,
+        "mae": 20.969048747494494,
+        "rmse": 27.518953754964016,
+        "meanCrps": 14.240615540110783,
+        "outsideDonorSupport": 4,
+        "interval80": {
+          "coverage": 0.8181818181818182,
+          "covered": 54,
+          "wilson95": [
+            0.7085480732292817,
+            0.8928139359439193
+          ],
+          "meanWidth": 49.43939393939394,
+          "meanIntervalScore": 88.53977272727273
+        },
+        "interval95": {
+          "coverage": 0.9242424242424242,
+          "covered": 61,
+          "wilson95": [
+            0.8346080497938948,
+            0.9672079624370398
+          ],
+          "meanWidth": 73.51515151515152,
+          "meanIntervalScore": 98.96969696969694
+        }
+      },
+      "pairedCrps": -0.22757567460797826,
+      "paired95": [
+        -0.5633220546680762,
+        0.08279401876728394
+      ]
+    }
+  },
+  "frozen2018": {
+    "snaps": {
+      "candidate": {
+        "n": 16,
+        "mae": 1350.1651153564453,
+        "rmse": 1839.3386846713845,
+        "meanCrps": 905.6819867640734,
+        "outsideDonorSupport": 0,
+        "interval80": {
+          "coverage": 0.8125,
+          "covered": 13,
+          "wilson95": [
+            0.5699111903802586,
+            0.9340840092857187
+          ],
+          "meanWidth": 3679.0,
+          "meanIntervalScore": 5209.0
+        },
+        "interval95": {
+          "coverage": 0.9375,
+          "covered": 15,
+          "wilson95": [
+            0.7167126242970107,
+            0.9888806552353576
+          ],
+          "meanWidth": 4951.0,
+          "meanIntervalScore": 4983.5
+        }
+      },
+      "baseline": {
+        "n": 16,
+        "mae": 1234.6698246359592,
+        "rmse": 1977.0736082507497,
+        "meanCrps": 1024.5252685466912,
+        "outsideDonorSupport": 4,
+        "interval80": {
+          "coverage": 0.75,
+          "covered": 12,
+          "wilson95": [
+            0.5050168346449122,
+            0.8981793250878696
+          ],
+          "meanWidth": 1401.45703125,
+          "meanIntervalScore": 8572.62890625
+        },
+        "interval95": {
+          "coverage": 0.75,
+          "covered": 12,
+          "wilson95": [
+            0.5050168346449122,
+            0.8981793250878696
+          ],
+          "meanWidth": 1971.1875,
+          "meanIntervalScore": 24814.31249999998
+        }
+      },
+      "pairedCrps": -118.84328178261785,
+      "paired95": [
+        -294.1998081666807,
+        31.31231984940871
+      ]
+    },
+    "games": {
+      "candidate": {
+        "n": 16,
+        "mae": 22.045684814453125,
+        "rmse": 28.987259397139443,
+        "meanCrps": 14.866563811898232,
+        "outsideDonorSupport": 0,
+        "interval80": {
+          "coverage": 0.8125,
+          "covered": 13,
+          "wilson95": [
+            0.5699111903802586,
+            0.9340840092857187
+          ],
+          "meanWidth": 59.0,
+          "meanIntervalScore": 85.25
+        },
+        "interval95": {
+          "coverage": 0.9375,
+          "covered": 15,
+          "wilson95": [
+            0.7167126242970107,
+            0.9888806552353576
+          ],
+          "meanWidth": 76.0,
+          "meanIntervalScore": 78.5
+        }
+      },
+      "baseline": {
+        "n": 16,
+        "mae": 20.953197227430554,
+        "rmse": 29.81003455349742,
+        "meanCrps": 15.49352424392241,
+        "outsideDonorSupport": 3,
+        "interval80": {
+          "coverage": 0.75,
+          "covered": 12,
+          "wilson95": [
+            0.5050168346449122,
+            0.8981793250878696
+          ],
+          "meanWidth": 35.0,
+          "meanIntervalScore": 119.375
+        },
+        "interval95": {
+          "coverage": 0.8125,
+          "covered": 13,
+          "wilson95": [
+            0.5699111903802586,
+            0.9340840092857187
+          ],
+          "meanWidth": 63.0,
+          "meanIntervalScore": 137.99999999999994
+        }
+      },
+      "pairedCrps": -0.6269604320241778,
+      "paired95": [
+        -1.9753367305650833,
+        0.5952181263595092
+      ]
+    }
+  },
+  "criteria": {
+    "snaps": {
+      "earlyCrps": false,
+      "laterCrps": true,
+      "coverage": true,
+      "intervalScore": true
+    },
+    "games": {
+      "earlyCrps": false,
+      "laterCrps": false,
+      "coverage": true,
+      "intervalScore": true
+    }
+  },
+  "advance": false,
+  "inputs": {
+    "analytics/qb_age_transitions/PROTOCOL.md": "5f750044f3ff54dcef4dff68866168dce028a6d151c2d41039bba870f3476fc5",
+    "analytics/qb_age_transitions/review.py": "d4c5f609279d06982502d51183df7eb9ffdd422ce99b00420bc0a001346b21a9",
+    "analytics/qb_rank_hindcast_predictions.json": "21633fc22a0dc1ff780f68f5f07e72d51254564ea396f92f6310b0ecbb071b8f",
+    "analytics/forecast_audit.json": "dda408b9e15b8160c73dca346e600e35968d63d1f29878963ba986bdea20bd38",
+    "analytics/qb_rank_hindcast.py": "26a638b16fa0d3a149bf62fc6b7e3822a180903d3c4424e1fd68744d37b19d79",
+    "analytics/qb_five_year_hindcast.py": "7c31d21145f7c03c85f361f8205c9e3e04fd314e173bef39b3f5f24eb3df6d64",
+    "analytics/forecast_audit.py": "152b7587d4c8255e6f51e7198a7136d3b2405ad83eb18ae8fcf9ad45f6488197",
+    "analytics/five_year.py": "f66e57954eeafb6258f88ec558a643f4c02c1d8379fa72d5c1a58ccf9b7dc06e",
+    "data/raw/combine.csv": "5648886b1bb9de8a0c42b05ee7b1d9cbe58897676caaa2f6a4a3d3c9228235bb",
+    "data/raw/games.csv": "369967042aac4f7b431c8644c197c6829e8428f7776058e4a058506ea4dece76",
+    "data/raw/snap_counts_2012.csv": "802475aec59f0b125de85a6c35eb69e289a512bcf62d6be007d385ea8d613ebd",
+    "data/raw/snap_counts_2013.csv": "9d1fdd557875b9a2c71d88e583da24a739dfca671edf8223d6171e39a421000e",
+    "data/raw/snap_counts_2014.csv": "84540709d9483552185c8ca3ef30b2f66fb94b30c3e6c21e7a27205f337f21d3",
+    "data/raw/snap_counts_2015.csv": "841496252ada825c3c50d3ba9b4b26d3f4fabd0fedc5fb44f286ddaaa5bdb7e0",
+    "data/raw/snap_counts_2016.csv": "a778e24e9eb665ffe8f16093b03c5a263dca0250b3aa92bd6002f61f534bea59",
+    "data/raw/snap_counts_2017.csv": "eab2fad2df99249d4061ed9c5c34d312cdba07cf3159d027d255bdc9b6526917",
+    "data/raw/snap_counts_2018.csv": "9a408b78a55f799110aed70de3564e157faf089ce9bed780d0368bf49ae13e0b",
+    "data/raw/snap_counts_2019.csv": "0cd52be8fa57f18503b670cb8263246c4f548375b768cbcad1c7a7462c98970d",
+    "data/raw/snap_counts_2020.csv": "512e35f17d076eb5d99b933c4a144eb95dcddf40c0320dbb397cae3c35683716",
+    "data/raw/snap_counts_2021.csv": "8e4dae054a4749cf2d4919508d9161a6068fd67509979aefa385bfb3803d0ee5",
+    "data/raw/snap_counts_2022.csv": "0018a4833fbf0f825286c1c27450c6254391b548d6c55bcde728e93e4816815a",
+    "data/raw/snap_counts_2023.csv": "303b61aa5c33ffda863f93a750fc14483f397f9187ad502b1ce71e9b516a64c0",
+    "data/raw/snap_counts_2024.csv": "a2aa58efe093f8aa0ad5aadf09f81d8ec690a1183bd2dde68d20e7f109a9c335",
+    "data/raw/snap_counts_2025.csv": "3fc2deb0e9ad86d34d4578cb80bb21c95253e088ee22ca028adf46f7485eff1f"
+  },
+  "predictions": [
+    {
+      "cohort": 2016,
+      "pfrId": "AlleBr00",
+      "candidate": {
+        "snaps": {
+          "actual": 453.0,
+          "mean": 726.9781494140625,
+          "crps": 211.95203699171543,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 8.0,
+          "mean": 14.11083984375,
+          "crps": 3.4694802463054657,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "BoykTr00",
+      "candidate": {
+        "snaps": {
+          "actual": 53.0,
+          "mean": 726.9781494140625,
+          "crps": 185.54236902296543,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 5.0,
+          "mean": 14.11083984375,
+          "crps": 3.6132790744304657,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "BrisJa00",
+      "candidate": {
+        "snaps": {
+          "actual": 2157.0,
+          "mean": 726.9781494140625,
+          "crps": 1218.9354354292154,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 49.0,
+          "mean": 14.11083984375,
+          "crps": 28.038816183805466,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 121.00000000000001,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "CookCo00",
+      "candidate": {
+        "snaps": {
+          "actual": 32.0,
+          "mean": 726.9781494140625,
+          "crps": 191.26356042921543,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 1.0,
+          "mean": 14.11083984375,
+          "crps": 4.709470480680466,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "DougBr00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 726.9781494140625,
+          "crps": 203.08826746046543,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 14.11083984375,
+          "crps": 5.154538840055466,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "DrisJe00",
+      "candidate": {
+        "snaps": {
+          "actual": 705.0,
+          "mean": 726.9781494140625,
+          "crps": 301.44935144484043,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 15.0,
+          "mean": 14.11083984375,
+          "crps": 5.080320090055466,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "GoffJa00",
+      "candidate": {
+        "snaps": {
+          "actual": 4530.0,
+          "mean": 726.9781494140625,
+          "crps": 3289.0387069135904,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 23556.000000000004,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 13694.99999999999
+        },
+        "games": {
+          "actual": 69.0,
+          "mean": 14.11083984375,
+          "crps": 46.137204855680466,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 321.00000000000006,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 146.99999999999994
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "HackCh01",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 726.9781494140625,
+          "crps": 203.08826746046543,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 14.11083984375,
+          "crps": 5.154538840055466,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "HogaKe00",
+      "candidate": {
+        "snaps": {
+          "actual": 184.0,
+          "mean": 726.9781494140625,
+          "crps": 170.94300378859043,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 8.0,
+          "mean": 14.11083984375,
+          "crps": 3.4694802463054657,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "JoneCa01",
+      "candidate": {
+        "snaps": {
+          "actual": 19.0,
+          "mean": 726.9781494140625,
+          "crps": 195.22547449171543,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 1.0,
+          "mean": 14.11083984375,
+          "crps": 4.709470480680466,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "KessCo00",
+      "candidate": {
+        "snaps": {
+          "actual": 660.0,
+          "mean": 726.9781494140625,
+          "crps": 282.05164636671543,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 17.0,
+          "mean": 14.11083984375,
+          "crps": 5.840818136930466,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "LyncPa00",
+      "candidate": {
+        "snaps": {
+          "actual": 274.0,
+          "mean": 726.9781494140625,
+          "crps": 177.52234949171543,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 5.0,
+          "mean": 14.11083984375,
+          "crps": 3.6132790744304657,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "PresDa01",
+      "candidate": {
+        "snaps": {
+          "actual": 4607.0,
+          "mean": 726.9781494140625,
+          "crps": 3363.4998885542154,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 24326.000000000004,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 16774.99999999999
+        },
+        "games": {
+          "actual": 69.0,
+          "mean": 14.11083984375,
+          "crps": 46.137204855680466,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 321.00000000000006,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 146.99999999999994
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "StavJo01",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 726.9781494140625,
+          "crps": 203.08826746046543,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 14.11083984375,
+          "crps": 5.154538840055466,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "SudfNa00",
+      "candidate": {
+        "snaps": {
+          "actual": 69.0,
+          "mean": 726.9781494140625,
+          "crps": 181.39612878859043,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 4.0,
+          "mean": 14.11083984375,
+          "crps": 3.7329079806804657,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "WentCa00",
+      "candidate": {
+        "snaps": {
+          "actual": 4687.0,
+          "mean": 726.9781494140625,
+          "crps": 3441.3341170698404,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 25126.000000000004,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 19974.999999999985
+        },
+        "games": {
+          "actual": 68.0,
+          "mean": 14.11083984375,
+          "crps": 45.182370871305466,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 311.00000000000006,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 106.99999999999997
+        }
+      }
+    },
+    {
+      "cohort": 2016,
+      "pfrId": "WoodJo01",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 726.9781494140625,
+          "crps": 203.08826746046543,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2416.0,
+          "intervalScore80": 2416.0,
+          "lower95": 0.0,
+          "upper95": 4295.0,
+          "intervalScore95": 4295.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 14.11083984375,
+          "crps": 5.154538840055466,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 41.0,
+          "intervalScore80": 41.0,
+          "lower95": 0.0,
+          "upper95": 67.0,
+          "intervalScore95": 67.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "BeatC.00",
+      "candidate": {
+        "snaps": {
+          "actual": 925.0,
+          "mean": 754.9893798828125,
+          "crps": 435.4259373694658,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 2731.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 21.0,
+          "mean": 14.4716796875,
+          "crps": 8.232930958271027,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 46.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "DobbJo00",
+      "candidate": {
+        "snaps": {
+          "actual": 39.0,
+          "mean": 754.9893798828125,
+          "crps": 178.00137682259083,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 2731.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 6.0,
+          "mean": 14.4716796875,
+          "crps": 3.2656458020210266,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 46.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "EvanJe01",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 754.9893798828125,
+          "crps": 192.87784166634083,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 2731.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 14.4716796875,
+          "crps": 4.967061817646027,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 46.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "KaayBr00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 754.9893798828125,
+          "crps": 192.87784166634083,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 2731.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 14.4716796875,
+          "crps": 4.967061817646027,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 46.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "KizeDe00",
+      "candidate": {
+        "snaps": {
+          "actual": 948.0,
+          "mean": 754.9893798828125,
+          "crps": 448.6236912757158,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 2731.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 18.0,
+          "mean": 14.4716796875,
+          "crps": 6.631368458271027,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 46.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "KnigTr00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 754.9893798828125,
+          "crps": 192.87784166634083,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 2731.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 14.4716796875,
+          "crps": 4.967061817646027,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 46.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "LeidMi00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 754.9893798828125,
+          "crps": 192.87784166634083,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 2731.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 14.4716796875,
+          "crps": 4.967061817646027,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 46.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "LiufSe00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 754.9893798828125,
+          "crps": 192.87784166634083,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 2731.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 14.4716796875,
+          "crps": 4.967061817646027,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 46.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "MahoPa00",
+      "candidate": {
+        "snaps": {
+          "actual": 4165.0,
+          "mean": 754.9893798828125,
+          "crps": 2927.256259635091,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 17071.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 63.0,
+          "mean": 14.4716796875,
+          "crps": 40.41090947389603,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 216.00000000000003,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "PeteNa00",
+      "candidate": {
+        "snaps": {
+          "actual": 261.0,
+          "mean": 754.9893798828125,
+          "crps": 164.30557604134083,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 2731.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 10.0,
+          "mean": 14.4716796875,
+          "crps": 3.6865442395210266,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 46.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "RushCo00",
+      "candidate": {
+        "snaps": {
+          "actual": 139.0,
+          "mean": 754.9893798828125,
+          "crps": 161.42276354134083,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 2731.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 10.0,
+          "mean": 14.4716796875,
+          "crps": 3.6865442395210266,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 46.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "RussSe00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 754.9893798828125,
+          "crps": 192.87784166634083,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 2731.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 14.4716796875,
+          "crps": 4.967061817646027,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 46.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "TrubMi00",
+      "candidate": {
+        "snaps": {
+          "actual": 3198.0,
+          "mean": 754.9893798828125,
+          "crps": 2102.526035025716,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 7401.000000000001,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 57.0,
+          "mean": 14.4716796875,
+          "crps": 35.24098759889603,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 156.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "WatsDe00",
+      "candidate": {
+        "snaps": {
+          "actual": 3532.0,
+          "mean": 754.9893798828125,
+          "crps": 2381.772861197591,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 10741.000000000002,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 54.0,
+          "mean": 14.4716796875,
+          "crps": 32.68971806764603,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 126.00000000000001,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2017,
+      "pfrId": "WebbDa00",
+      "candidate": {
+        "snaps": {
+          "actual": 4.0,
+          "mean": 754.9893798828125,
+          "crps": 190.86612291634083,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 2731.0,
+          "intervalScore80": 2731.0,
+          "lower95": 0.0,
+          "upper95": 4914.0,
+          "intervalScore95": 4914.0
+        },
+        "games": {
+          "actual": 1.0,
+          "mean": 14.4716796875,
+          "crps": 4.464132130146027,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 46.0,
+          "intervalScore80": 46.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "AlleJo02",
+      "candidate": {
+        "snaps": {
+          "actual": 4964.0,
+          "mean": 829.4403076171875,
+          "crps": 3516.900416329503,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 16529.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 5471.0
+        },
+        "games": {
+          "actual": 77.0,
+          "mean": 15.6827392578125,
+          "crps": 50.75680734217167,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 239.00000000000003,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 115.99999999999997
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "BarrJ.00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 829.4403076171875,
+          "crps": 204.83376593887806,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 15.6827392578125,
+          "crps": 5.068330779671669,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "BenkKu01",
+      "candidate": {
+        "snaps": {
+          "actual": 2.0,
+          "mean": 829.4403076171875,
+          "crps": 203.91140265762806,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 1.0,
+          "mean": 15.6827392578125,
+          "crps": 4.607149139046669,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "DarnSa00",
+      "candidate": {
+        "snaps": {
+          "actual": 3537.0,
+          "mean": 829.4403076171875,
+          "crps": 2304.802027657628,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 56.0,
+          "mean": 15.6827392578125,
+          "crps": 32.95504952967167,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "EtliDa00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 829.4403076171875,
+          "crps": 204.83376593887806,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 15.6827392578125,
+          "crps": 5.068330779671669,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "FalkLu00",
+      "candidate": {
+        "snaps": {
+          "actual": 150.0,
+          "mean": 829.4403076171875,
+          "crps": 182.47756476700306,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 3.0,
+          "mean": 15.6827392578125,
+          "crps": 4.035860076546669,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "FergRi00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 829.4403076171875,
+          "crps": 204.83376593887806,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 15.6827392578125,
+          "crps": 5.068330779671669,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "JackLa00",
+      "candidate": {
+        "snaps": {
+          "actual": 4009.0,
+          "mean": 829.4403076171875,
+          "crps": 2683.980494454503,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 6979.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 70.0,
+          "mean": 15.6827392578125,
+          "crps": 44.39840890467167,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 169.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "LaulKy00",
+      "candidate": {
+        "snaps": {
+          "actual": 19.0,
+          "mean": 829.4403076171875,
+          "crps": 197.29690070450306,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 2.0,
+          "mean": 15.6827392578125,
+          "crps": 4.280244842171669,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "LeexTa00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 829.4403076171875,
+          "crps": 204.83376593887806,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 15.6827392578125,
+          "crps": 5.068330779671669,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "LittCh01",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 829.4403076171875,
+          "crps": 204.83376593887806,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 15.6827392578125,
+          "crps": 5.068330779671669,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "MayfBa00",
+      "candidate": {
+        "snaps": {
+          "actual": 4512.0,
+          "mean": 829.4403076171875,
+          "crps": 3105.531763985753,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 12009.000000000002,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 72.0,
+          "mean": 15.6827392578125,
+          "crps": 46.14474679529667,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 189.00000000000003,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "RoseJo01",
+      "candidate": {
+        "snaps": {
+          "actual": 1004.0,
+          "mean": 829.4403076171875,
+          "crps": 491.71486945450306,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 24.0,
+          "mean": 15.6827392578125,
+          "crps": 10.046846404671669,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "RudoMa00",
+      "candidate": {
+        "snaps": {
+          "actual": 699.0,
+          "mean": 829.4403076171875,
+          "crps": 335.34792609512806,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 17.0,
+          "mean": 15.6827392578125,
+          "crps": 6.537813201546669,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "WhitMi01",
+      "candidate": {
+        "snaps": {
+          "actual": 496.0,
+          "mean": 829.4403076171875,
+          "crps": 251.35818000137806,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 8.0,
+          "mean": 15.6827392578125,
+          "crps": 3.983125701546669,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2018,
+      "pfrId": "WoodLo00",
+      "candidate": {
+        "snaps": {
+          "actual": 34.0,
+          "mean": 829.4403076171875,
+          "crps": 193.42141242325306,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3679.0,
+          "intervalScore80": 3679.0,
+          "lower95": 0.0,
+          "upper95": 4951.0,
+          "intervalScore95": 4951.0
+        },
+        "games": {
+          "actual": 12.0,
+          "mean": 15.6827392578125,
+          "crps": 4.777315154671669,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 59.0,
+          "intervalScore80": 59.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "BrowJa08",
+      "candidate": {
+        "snaps": {
+          "actual": 469.0,
+          "mean": 841.947021484375,
+          "crps": 254.7070111334324,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 9.0,
+          "mean": 15.7706298828125,
+          "crps": 4.382897779345512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "FinlRy00",
+      "candidate": {
+        "snaps": {
+          "actual": 280.0,
+          "mean": 841.947021484375,
+          "crps": 208.4521283209324,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 8.0,
+          "mean": 15.7706298828125,
+          "crps": 4.235680982470512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "FitzNi01",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 841.947021484375,
+          "crps": 208.8554486334324,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 15.7706298828125,
+          "crps": 4.999108716845512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "GrieWi00",
+      "candidate": {
+        "snaps": {
+          "actual": 87.0,
+          "mean": 841.947021484375,
+          "crps": 194.6069134771824,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 2.0,
+          "mean": 15.7706298828125,
+          "crps": 4.341882154345512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "HaskDw00",
+      "candidate": {
+        "snaps": {
+          "actual": 861.0,
+          "mean": 841.947021484375,
+          "crps": 418.0976361334324,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 16.0,
+          "mean": 15.7706298828125,
+          "crps": 6.317712232470512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "JackTy01",
+      "candidate": {
+        "snaps": {
+          "actual": 223.0,
+          "mean": 841.947021484375,
+          "crps": 200.2809857428074,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 16.0,
+          "mean": 15.7706298828125,
+          "crps": 6.317712232470512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "JoneDa05",
+      "candidate": {
+        "snaps": {
+          "actual": 3722.0,
+          "mean": 841.947021484375,
+          "crps": 2414.1154583990574,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 4271.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 60.0,
+          "mean": 15.7706298828125,
+          "crps": 35.78157941997051,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 78.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "LockDr00",
+      "candidate": {
+        "snaps": {
+          "actual": 1520.0,
+          "mean": 841.947021484375,
+          "crps": 789.2385052740574,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 28.0,
+          "mean": 15.7706298828125,
+          "crps": 12.346032544970512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "McSoTr00",
+      "candidate": {
+        "snaps": {
+          "actual": 169.0,
+          "mean": 841.947021484375,
+          "crps": 195.3715619146824,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 9.0,
+          "mean": 15.7706298828125,
+          "crps": 4.382897779345512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "MinsGa00",
+      "candidate": {
+        "snaps": {
+          "actual": 2753.0,
+          "mean": 841.947021484375,
+          "crps": 1658.8141888678074,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 48.0,
+          "mean": 15.7706298828125,
+          "crps": 26.373132154345512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "MurrKy00",
+      "candidate": {
+        "snaps": {
+          "actual": 4308.0,
+          "mean": 841.947021484375,
+          "crps": 2899.0375775396824,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 10131.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 65.0,
+          "mean": 15.7706298828125,
+          "crps": 39.85897199809551,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 128.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "RypiBr00",
+      "candidate": {
+        "snaps": {
+          "actual": 339.0,
+          "mean": 841.947021484375,
+          "crps": 220.6659955084324,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 10.0,
+          "mean": 15.7706298828125,
+          "crps": 4.558190748095512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "ShurKy01",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 841.947021484375,
+          "crps": 208.8554486334324,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 15.7706298828125,
+          "crps": 4.999108716845512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "SticEa00",
+      "candidate": {
+        "snaps": {
+          "actual": 322.0,
+          "mean": 841.947021484375,
+          "crps": 216.8234662115574,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 6.0,
+          "mean": 15.7706298828125,
+          "crps": 4.036950513720512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "StidJa00",
+      "candidate": {
+        "snaps": {
+          "actual": 390.0,
+          "mean": 841.947021484375,
+          "crps": 232.7658490240574,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 16.0,
+          "mean": 15.7706298828125,
+          "crps": 6.317712232470512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "TaamJo01",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 841.947021484375,
+          "crps": 208.8554486334324,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 15.7706298828125,
+          "crps": 4.999108716845512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2019,
+      "pfrId": "ThorCl00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 841.947021484375,
+          "crps": 208.8554486334324,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3661.0,
+          "intervalScore80": 3661.0,
+          "lower95": 0.0,
+          "upper95": 4882.0,
+          "intervalScore95": 4882.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 15.7706298828125,
+          "crps": 4.999108716845512,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 58.0,
+          "intervalScore80": 58.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "BryaKe01",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 890.1217041015625,
+          "crps": 225.87938229739666,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.388427734375,
+          "crps": 5.258310824632645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "BurrJo01",
+      "candidate": {
+        "snaps": {
+          "actual": 4541.0,
+          "mean": 890.1217041015625,
+          "crps": 3031.1598998755217,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 8996.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 69.0,
+          "mean": 16.388427734375,
+          "crps": 42.347178012132645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 114.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "DaviKe04",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 890.1217041015625,
+          "crps": 225.87938229739666,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.388427734375,
+          "crps": 5.258310824632645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "EasoJa00",
+      "candidate": {
+        "snaps": {
+          "actual": 12.0,
+          "mean": 890.1217041015625,
+          "crps": 221.52342526614666,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 2.0,
+          "mean": 16.388427734375,
+          "crps": 4.565928012132645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "FromJa00",
+      "candidate": {
+        "snaps": {
+          "actual": 113.0,
+          "mean": 890.1217041015625,
+          "crps": 209.79222409427166,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 3.0,
+          "mean": 16.388427734375,
+          "crps": 4.354502230882645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "GordAn01",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 890.1217041015625,
+          "crps": 225.87938229739666,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.388427734375,
+          "crps": 5.258310824632645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "HerbJu00",
+      "candidate": {
+        "snaps": {
+          "actual": 5333.0,
+          "mean": 890.1217041015625,
+          "crps": 3778.8412963598967,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 16916.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 20425.999999999985
+        },
+        "games": {
+          "actual": 79.0,
+          "mean": 16.388427734375,
+          "crps": 51.493174105882645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 214.00000000000003,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 195.9999999999999
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "HurtJa00",
+      "candidate": {
+        "snaps": {
+          "actual": 4353.0,
+          "mean": 890.1217041015625,
+          "crps": 2870.0358764380217,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 7116.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 77.0,
+          "mean": 16.388427734375,
+          "crps": 49.541269809007645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 194.00000000000003,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 115.99999999999997
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "LeweBr00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 890.1217041015625,
+          "crps": 225.87938229739666,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.388427734375,
+          "crps": 5.258310824632645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "LoveJo03",
+      "candidate": {
+        "snaps": {
+          "actual": 2108.0,
+          "mean": 890.1217041015625,
+          "crps": 1158.0219604223967,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 42.0,
+          "mean": 16.388427734375,
+          "crps": 21.531992465257645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "LutoJa00",
+      "candidate": {
+        "snaps": {
+          "actual": 191.0,
+          "mean": 890.1217041015625,
+          "crps": 211.06151120364666,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 3.0,
+          "mean": 16.388427734375,
+          "crps": 4.354502230882645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "McDoCo00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 890.1217041015625,
+          "crps": 225.87938229739666,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.388427734375,
+          "crps": 5.258310824632645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "MontSt01",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 890.1217041015625,
+          "crps": 225.87938229739666,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.388427734375,
+          "crps": 5.258310824632645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "MorgJa00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 890.1217041015625,
+          "crps": 225.87938229739666,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.388427734375,
+          "crps": 5.258310824632645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "PattSh00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 890.1217041015625,
+          "crps": 225.87938229739666,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.388427734375,
+          "crps": 5.258310824632645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "StanNa00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 890.1217041015625,
+          "crps": 225.87938229739666,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.388427734375,
+          "crps": 5.258310824632645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2020,
+      "pfrId": "TagoTu00",
+      "candidate": {
+        "snaps": {
+          "actual": 3815.0,
+          "mean": 890.1217041015625,
+          "crps": 2436.3061401098967,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 4046.0,
+          "intervalScore80": 4046.0,
+          "lower95": 0.0,
+          "upper95": 4946.0,
+          "intervalScore95": 4946.0
+        },
+        "games": {
+          "actual": 64.0,
+          "mean": 16.388427734375,
+          "crps": 38.256601840257645,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 64.0,
+          "intervalScore80": 64.0,
+          "lower95": 0.0,
+          "upper95": 76.0,
+          "intervalScore95": 76.0
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "BookIa00",
+      "candidate": {
+        "snaps": {
+          "actual": 50.0,
+          "mean": 886.959358215332,
+          "crps": 206.4446396017447,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 1.0,
+          "mean": 16.570693969726562,
+          "crps": 4.755323510617018,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "EhliSa00",
+      "candidate": {
+        "snaps": {
+          "actual": 243.0,
+          "mean": 886.959358215332,
+          "crps": 215.74670259002596,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 8.0,
+          "mean": 16.570693969726562,
+          "crps": 4.441343408077955,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "FielJu00",
+      "candidate": {
+        "snaps": {
+          "actual": 3290.0,
+          "mean": 886.959358215332,
+          "crps": 2048.7588485861197,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 59.0,
+          "mean": 16.570693969726562,
+          "crps": 34.48017702624202,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "FranFe00",
+      "candidate": {
+        "snaps": {
+          "actual": 128.0,
+          "mean": 886.959358215332,
+          "crps": 205.06725923065096,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 53.0,
+          "mean": 16.570693969726562,
+          "crps": 29.860120873898268,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "JoneMa05",
+      "candidate": {
+        "snaps": {
+          "actual": 3573.0,
+          "mean": 886.959358215332,
+          "crps": 2267.521879591979,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 63.0,
+          "mean": 16.570693969726562,
+          "crps": 37.61070070788264,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "LancTr00",
+      "candidate": {
+        "snaps": {
+          "actual": 460.0,
+          "mean": 886.959358215332,
+          "crps": 266.8444198751822,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 16.0,
+          "mean": 16.570693969726562,
+          "crps": 6.503156762570143,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "LawrTr00",
+      "candidate": {
+        "snaps": {
+          "actual": 4871.0,
+          "mean": 886.959358215332,
+          "crps": 3341.917326369323,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 13127.937500000002,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 77.0,
+          "mean": 16.570693969726562,
+          "crps": 49.29096804186702,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 177.125,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "MillDa02",
+      "candidate": {
+        "snaps": {
+          "actual": 2015.0,
+          "mean": 886.959358215332,
+          "crps": 1107.450071730651,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 44.0,
+          "mean": 16.570693969726562,
+          "crps": 23.124860864132643,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "NewmJa00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 886.959358215332,
+          "crps": 216.19718781951815,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.570693969726562,
+          "crps": 5.127149682492018,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "RamsPe00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 886.959358215332,
+          "crps": 216.19718781951815,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.570693969726562,
+          "crps": 5.127149682492018,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "SmitZa01",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 886.959358215332,
+          "crps": 216.19718781951815,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.570693969726562,
+          "crps": 5.127149682492018,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "ThomKe05",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 886.959358215332,
+          "crps": 216.19718781951815,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.570693969726562,
+          "crps": 5.127149682492018,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "ThomZa03",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 886.959358215332,
+          "crps": 216.19718781951815,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.570693969726562,
+          "crps": 5.127149682492018,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "TrasKy00",
+      "candidate": {
+        "snaps": {
+          "actual": 32.0,
+          "mean": 886.959358215332,
+          "crps": 208.3581833029166,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 7.0,
+          "mean": 16.570693969726562,
+          "crps": 4.31149111315608,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "WhitBr00",
+      "candidate": {
+        "snaps": {
+          "actual": 0.0,
+          "mean": 886.959358215332,
+          "crps": 216.19718781951815,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 0.0,
+          "mean": 16.570693969726562,
+          "crps": 5.127149682492018,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    },
+    {
+      "cohort": 2021,
+      "pfrId": "WilsZa00",
+      "candidate": {
+        "snaps": {
+          "actual": 1959.0,
+          "mean": 886.959358215332,
+          "crps": 1069.2221664572135,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 3953.5625,
+          "intervalScore80": 3953.5625,
+          "lower95": 0.0,
+          "upper95": 5110.625,
+          "intervalScore95": 5110.625
+        },
+        "games": {
+          "actual": 38.0,
+          "mean": 16.570693969726562,
+          "crps": 18.836835961788893,
+          "outsideSupport": false,
+          "lower80": 0.0,
+          "upper80": 65.875,
+          "intervalScore80": 65.875,
+          "lower95": 0.0,
+          "upper95": 79.6875,
+          "intervalScore95": 79.6875
+        }
+      }
+    }
+  ]
+}

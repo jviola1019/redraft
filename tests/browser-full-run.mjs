@@ -1,5 +1,6 @@
 /** Full UI lifecycle: seven rounds, five seasons and official daily publication. No direct API mutations or response mocks. */
 import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, existsSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -22,6 +23,17 @@ async function settledEntry(page) {
       .filter(animation => Number.isFinite(animation.effect?.getComputedTiming().endTime));
     await Promise.all(animations.map(animation => animation.finished.catch(() => {})));
   });
+}
+const accessibility = [];
+async function audit(page, surface, selector) {
+  await page.addScriptTag({path:createRequire(import.meta.url).resolve('axe-core/axe.min.js')});
+  const report = await page.evaluate(async selector => {
+    const {violations} = await window.axe.run(selector, {runOnly:{
+      type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']
+    }});
+    return violations.map(rule=>({id:rule.id, nodes:rule.nodes.map(n=>({target:n.target, reason:n.failureSummary}))}));
+  }, selector);
+  accessibility.push({surface,violations:report});
 }
 try {
   if (process.argv.includes('--start-server')) {
@@ -126,6 +138,32 @@ try {
       assert.ok(statuses.includes('Recorded'),'Historical fixture includes observed wins');
       assert.ok(statuses.some(value=>value==='Projection'||value==='Incomplete'),'Historical fixture crosses the history boundary');
     }
+    await page.getByRole('button',{name:'Season book',exact:true}).click();
+    const book = page.getByRole('region',{name:'The season book'});
+    assert.equal(await book.locator('details').count(),5);
+    await book.locator('summary').first().focus();
+    await page.keyboard.press('Enter');
+    for(const world of ['alternate','baseline']){
+      await book.getByLabel('Timeline').selectOption(world);
+      const games = latestGame.results.replicates[0][world].seasons[0].games.filter(g=>g.home===latestGame.team||g.away===latestGame.team);
+      const scores = await book.locator('details').first().locator('tbody td:last-child').allTextContents();
+      assert.deepEqual(scores,games.map(g=>g.awayScore+'–'+g.homeScore));
+      assert.ok(scores.length>=16);
+    }
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    await audit(page,latestGame.mode+' season book','.season-ledger');
+    if(latestGame.mode==='historical'){
+      await book.locator('summary').first().evaluate(el=>el.scrollIntoView({block:'start'}));
+      await page.screenshot({path:out+'/season-book.png',animations:'disabled'});
+    }
+    const exportButton=book.getByRole('button',{name:'Download outcome JSON'});
+    if(latestGame.mode==='historical'){
+      const pending=page.waitForEvent('download');
+      await exportButton.click();
+      const receipt=JSON.parse(readFileSync(await (await pending).path(),'utf8'));
+      assert.deepEqual(receipt.results,latestGame.results);
+      assert.equal(receipt.picks.length,latestGame.selections.length);
+    }else assert.equal(await exportButton.count(),0);
     await page.getByRole('button',{name:'Your draft class',exact:true}).click();
     await page.getByRole('heading',{name:'The class you built',exact:true}).waitFor();
     await page.getByRole('heading',{name:'Player development',exact:true}).waitFor();
@@ -135,6 +173,10 @@ try {
   }
   stage='historical seven-round UI draft';
   await page.goto(`${base}/signin-with-chatgpt?return_to=/`,{waitUntil:'networkidle'});
+  await page.getByRole('button',{name:'Start a draft',exact:true}).waitFor();
+  await settledEntry(page);
+  await audit(page,'entry','body');
+  await page.screenshot({path:out+'/press-box-phone.png',animations:'disabled'});
   await page.getByRole('button',{name:'Start a draft',exact:true}).click();
   await page.getByLabel('Historical franchise').selectOption('CLE');
   await page.getByLabel('Draft class',{exact:true}).selectOption('2025');
@@ -151,6 +193,15 @@ try {
   historical.gameId=await simulateAndInspect();
   results.push({mode:'historical',status:'passed',...historical});
 
+  await page.getByRole('button',{name:'Draft again',exact:true}).click();
+  const pass=page.getByRole('region',{name:'Unlimited drafts'});
+  await pass.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await pass.getByRole('button',{name:'Confirm $0 demo pass'}).click();
+  await pass.getByRole('status').getByText('Demo pass confirmed. Amount charged $0.00.').waitFor();
+  assert.ok(await page.getByRole('button',{name:'Enter the draft room'}).isEnabled());
+  await audit(page,'confirmed replay pass','.replay-ticket');
+  await page.screenshot({path:out+'/replay-pass.png',fullPage:false,animations:'disabled'});
   stage='daily seven-round UI draft';
   await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('button',{name:'Daily challenge',exact:true}).click();
   const accept=page.getByRole('button',{name:'Accept today’s challenge',exact:true});
@@ -173,6 +224,7 @@ try {
   await page.locator('.leaderboard tbody').getByText(published.user.alias,{exact:true}).waitFor();
   results.push({mode:'daily',status:'passed',...daily,officialScore:entry.score});
   await context.close();
+  assert.deepEqual(accessibility.flatMap(row=>row.violations),[],'Automated accessibility checks');
 } catch (error) {
   results.push({ engine, stage, status: 'failed', message: error.message });
   console.error(error);
@@ -181,6 +233,6 @@ try {
   await browser?.close();
   server?.kill('SIGTERM');
   if (server) writeFileSync(`${out}/server.log`, log);
-  writeFileSync(`${out}/${process.env.REDRAFT_BROWSER || 'chromium'}-report.json`, JSON.stringify({ at: new Date().toISOString(), engine, executablePath: process.env.REDRAFT_BROWSER_EXECUTABLE || 'Playwright default', baseUrl: base, results, limitation: '390px mobile viewport is browser emulation, not a physical-device test. This suite uses full configured ensembles and can take several minutes. Screenshots require human review.' }, null, 2));
+  writeFileSync(`${out}/${process.env.REDRAFT_BROWSER || 'chromium'}-report.json`, JSON.stringify({ at: new Date().toISOString(), engine, accessibility, executablePath: process.env.REDRAFT_BROWSER_EXECUTABLE || 'Playwright default', baseUrl: base, results, limitation: '390px mobile viewport is browser emulation, not a physical-device test. This suite uses full configured ensembles and can take several minutes. Screenshots require human review.' }, null, 2));
   console.log(JSON.stringify(results));
 }

@@ -1,6 +1,7 @@
 import type { GameState, Team, Prospect, TradeEvaluation, Selection, PriorSeasonTeamContext } from '@/lib/types';
 export type MeasurementKey = 'height'|'weight'|'forty'|'vertical'|'broad'|'bench'|'cone'|'shuttle';
 export type ProspectView = Prospect & {
+  identityRevealed?: boolean;
   blindName?: string;
   displayMeasurements?: Partial<Record<MeasurementKey,string>>;
   profileNotes?: string | string[];

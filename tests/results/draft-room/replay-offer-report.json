@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-12T09:26:34.277Z",
+  "owner": "local fixture",
+  "steps": [
+    {
+      "step": "offer shown",
+      "variant": "compact"
+    },
+    {
+      "step": "confirmed",
+      "charged": "$0.00"
+    },
+    {
+      "step": "dismissed and reopened",
+      "confirmationKept": true
+    },
+    {
+      "step": "refreshed",
+      "variant": "compact",
+      "confirmationReset": true
+    },
+    {
+      "step": "exposure diagnostics",
+      "shownCount": 36,
+      "opened": true,
+      "confirmed": true
+    },
+    {
+      "step": "server",
+      "offerRows": 1,
+      "offerPosts": 2,
+      "eventPosts": [
+        "shown",
+        "opened",
+        "confirmed",
+        "shown",
+        "opened"
+      ],
+      "externalRequests": 0
+    }
+  ],
+  "limitation": "Fixture identity on a local database; not live user behavior. The offer has no dismiss button: closing the disclosure is the only dismissal."
+}

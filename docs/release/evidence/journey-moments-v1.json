@@ -1,0 +1,511 @@
+{
+  "at": "2026-12-12T07:34:22.836Z",
+  "gameId": "4cc56a0f-d3e2-4949-b855-8c2f3e129686",
+  "seed": "moments-v1",
+  "team": "CLE",
+  "year": 2018,
+  "engineVersion": "redraft-research-0.10-team-cpu-prior",
+  "datasetVersion": "nflverse-2018-combine-only-v2",
+  "decisionScore": 37,
+  "summary": {
+    "mean": -0.1484375,
+    "median": 0,
+    "lower": -5,
+    "upper": 4.5,
+    "probabilityImprovement": 0.40234375,
+    "standardError": 0.2296349729854203,
+    "samples": 256
+  },
+  "followedPlayer": {
+    "overall": 1,
+    "round": 1,
+    "name": "Van Smith",
+    "position": "S",
+    "college": "Clemson",
+    "scoutedBeforePick": false,
+    "inRecordedDraft": false,
+    "seasons": [
+      {
+        "year": 2018,
+        "prospectId": "p2018-7f4c634270",
+        "team": "CLE",
+        "season": 2018,
+        "contribution": 0.16125,
+        "games": 12,
+        "starts": 1,
+        "teamRecord": "6–10",
+        "award": null
+      },
+      {
+        "year": 2019,
+        "prospectId": "p2018-7f4c634270",
+        "team": "CLE",
+        "season": 2019,
+        "contribution": 0.0359375,
+        "games": 16,
+        "starts": 0,
+        "teamRecord": "0–16",
+        "award": null
+      },
+      {
+        "year": 2020,
+        "prospectId": "p2018-7f4c634270",
+        "team": "CLE",
+        "season": 2020,
+        "contribution": 0.53,
+        "games": 14,
+        "starts": 6,
+        "teamRecord": "2–14",
+        "award": null
+      },
+      {
+        "year": 2021,
+        "prospectId": "p2018-7f4c634270",
+        "team": "CLE",
+        "season": 2021,
+        "contribution": 0.4425,
+        "games": 6,
+        "starts": 2,
+        "teamRecord": "3–14",
+        "award": null
+      },
+      {
+        "year": 2022,
+        "prospectId": "p2018-7f4c634270",
+        "team": "CLE",
+        "season": 2022,
+        "contribution": 1.2975,
+        "games": 16,
+        "starts": 16,
+        "teamRecord": "4–13",
+        "award": null
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "row metadata matches saved state",
+      "status": "pass",
+      "detail": {
+        "owner": "local_seedy",
+        "status": "complete",
+        "revision": 82
+      }
+    },
+    {
+      "name": "seven rounds, every slot filled once, in order",
+      "status": "pass",
+      "detail": {
+        "slots": 256
+      }
+    },
+    {
+      "name": "no player drafted twice; every pick is a recorded playable prospect",
+      "status": "pass",
+      "detail": {
+        "unique": 256
+      }
+    },
+    {
+      "name": "pick ownership: original allocation + recorded trades = final owners = selecting team",
+      "status": "pass",
+      "detail": {
+        "trades": 18,
+        "userTrades": 0
+      }
+    },
+    {
+      "name": "baseline allocation is the recorded draft with no duplicates",
+      "status": "pass",
+      "detail": {
+        "recordedPicks": 256
+      }
+    },
+    {
+      "name": "baseline 2018: standings equal the regular-season game rows",
+      "status": "pass"
+    },
+    {
+      "name": "baseline 2018: playoff field, seeding, reseeding and champion",
+      "status": "pass",
+      "detail": {
+        "champion": "DAL"
+      }
+    },
+    {
+      "name": "baseline 2018: player seasons respect schedule limits; award matches the records",
+      "status": "pass",
+      "detail": {
+        "draftClassMvp": "Bradley Bozeman",
+        "team": "BAL"
+      }
+    },
+    {
+      "name": "baseline 2019: standings equal the regular-season game rows",
+      "status": "pass"
+    },
+    {
+      "name": "baseline 2019: playoff field, seeding, reseeding and champion",
+      "status": "pass",
+      "detail": {
+        "champion": "SF"
+      }
+    },
+    {
+      "name": "baseline 2019: player seasons respect schedule limits; award matches the records",
+      "status": "pass",
+      "detail": {
+        "draftClassMvp": "Mike McGlinchey",
+        "team": "SF"
+      }
+    },
+    {
+      "name": "baseline 2020: standings equal the regular-season game rows",
+      "status": "pass"
+    },
+    {
+      "name": "baseline 2020: playoff field, seeding, reseeding and champion",
+      "status": "pass",
+      "detail": {
+        "champion": "BAL"
+      }
+    },
+    {
+      "name": "baseline 2020: player seasons respect schedule limits; award matches the records",
+      "status": "pass",
+      "detail": {
+        "draftClassMvp": "Bradley Bozeman",
+        "team": "BAL"
+      }
+    },
+    {
+      "name": "baseline 2021: standings equal the regular-season game rows",
+      "status": "pass"
+    },
+    {
+      "name": "baseline 2021: playoff field, seeding, reseeding and champion",
+      "status": "pass",
+      "detail": {
+        "champion": "CAR"
+      }
+    },
+    {
+      "name": "baseline 2021: player seasons respect schedule limits; award matches the records",
+      "status": "pass",
+      "detail": {
+        "draftClassMvp": "Leighton Vander Esch",
+        "team": "DAL"
+      }
+    },
+    {
+      "name": "baseline 2022: standings equal the regular-season game rows",
+      "status": "pass"
+    },
+    {
+      "name": "baseline 2022: playoff field, seeding, reseeding and champion",
+      "status": "pass",
+      "detail": {
+        "champion": "CAR"
+      }
+    },
+    {
+      "name": "baseline 2022: player seasons respect schedule limits; award matches the records",
+      "status": "pass",
+      "detail": {
+        "draftClassMvp": "Isaiah Oliver",
+        "team": "ATL"
+      }
+    },
+    {
+      "name": "baseline: five-season totals equal the season rows",
+      "status": "pass",
+      "detail": {
+        "record": "6–10, 0–16, 2–14, 3–14, 3–14"
+      }
+    },
+    {
+      "name": "alternate 2018: standings equal the regular-season game rows",
+      "status": "pass"
+    },
+    {
+      "name": "alternate 2018: playoff field, seeding, reseeding and champion",
+      "status": "pass",
+      "detail": {
+        "champion": "LAR"
+      }
+    },
+    {
+      "name": "alternate 2018: player seasons respect schedule limits; award matches the records",
+      "status": "pass",
+      "detail": {
+        "draftClassMvp": "K.J. Malone",
+        "team": "NYJ"
+      }
+    },
+    {
+      "name": "alternate 2019: standings equal the regular-season game rows",
+      "status": "pass"
+    },
+    {
+      "name": "alternate 2019: playoff field, seeding, reseeding and champion",
+      "status": "pass",
+      "detail": {
+        "champion": "JAX"
+      }
+    },
+    {
+      "name": "alternate 2019: player seasons respect schedule limits; award matches the records",
+      "status": "pass",
+      "detail": {
+        "draftClassMvp": "Mike McGlinchey",
+        "team": "WAS"
+      }
+    },
+    {
+      "name": "alternate 2020: standings equal the regular-season game rows",
+      "status": "pass"
+    },
+    {
+      "name": "alternate 2020: playoff field, seeding, reseeding and champion",
+      "status": "pass",
+      "detail": {
+        "champion": "TB"
+      }
+    },
+    {
+      "name": "alternate 2020: player seasons respect schedule limits; award matches the records",
+      "status": "pass",
+      "detail": {
+        "draftClassMvp": "Jordan Lasley",
+        "team": "TEN"
+      }
+    },
+    {
+      "name": "alternate 2021: standings equal the regular-season game rows",
+      "status": "pass"
+    },
+    {
+      "name": "alternate 2021: playoff field, seeding, reseeding and champion",
+      "status": "pass",
+      "detail": {
+        "champion": "CAR"
+      }
+    },
+    {
+      "name": "alternate 2021: player seasons respect schedule limits; award matches the records",
+      "status": "pass",
+      "detail": {
+        "draftClassMvp": "Leighton Vander Esch",
+        "team": "OAK"
+      }
+    },
+    {
+      "name": "alternate 2022: standings equal the regular-season game rows",
+      "status": "pass"
+    },
+    {
+      "name": "alternate 2022: playoff field, seeding, reseeding and champion",
+      "status": "pass",
+      "detail": {
+        "champion": "CAR"
+      }
+    },
+    {
+      "name": "alternate 2022: player seasons respect schedule limits; award matches the records",
+      "status": "pass",
+      "detail": {
+        "draftClassMvp": "Tony Brown",
+        "team": "LAC"
+      }
+    },
+    {
+      "name": "alternate: five-season totals equal the season rows",
+      "status": "pass",
+      "detail": {
+        "record": "6–10, 0–16, 2–14, 3–14, 4–13"
+      }
+    },
+    {
+      "name": "career totals for the user’s class equal the sum of saved player seasons",
+      "status": "pass",
+      "detail": [
+        {
+          "overall": 1,
+          "name": "Van Smith",
+          "position": "S",
+          "games": 64,
+          "starts": 25,
+          "perSeason": [
+            "12g/1s",
+            "16g/0s",
+            "14g/6s",
+            "6g/2s",
+            "16g/16s"
+          ]
+        },
+        {
+          "overall": 4,
+          "name": "Donte Jackson",
+          "position": "CB",
+          "games": 59,
+          "starts": 12,
+          "perSeason": [
+            "16g/0s",
+            "16g/8s",
+            "16g/4s",
+            "11g/0s",
+            "0g/0s"
+          ]
+        },
+        {
+          "overall": 33,
+          "name": "Taron Johnson",
+          "position": "CB",
+          "games": 20,
+          "starts": 1,
+          "perSeason": [
+            "5g/0s",
+            "10g/1s",
+            "2g/0s",
+            "3g/0s",
+            "0g/0s"
+          ]
+        },
+        {
+          "overall": 35,
+          "name": "Levi Wallace",
+          "position": "CB",
+          "games": 9,
+          "starts": 1,
+          "perSeason": [
+            "0g/0s",
+            "0g/0s",
+            "0g/0s",
+            "9g/1s",
+            "0g/0s"
+          ]
+        },
+        {
+          "overall": 64,
+          "name": "Greg Stroman",
+          "position": "CB",
+          "games": 68,
+          "starts": 50,
+          "perSeason": [
+            "13g/10s",
+            "13g/5s",
+            "14g/12s",
+            "11g/6s",
+            "17g/17s"
+          ]
+        },
+        {
+          "overall": 114,
+          "name": "Tracy Walker",
+          "position": "S",
+          "games": 0,
+          "starts": 0,
+          "perSeason": [
+            "0g/0s",
+            "0g/0s",
+            "0g/0s",
+            "0g/0s",
+            "0g/0s"
+          ]
+        },
+        {
+          "overall": 150,
+          "name": "Sean Chandler",
+          "position": "S",
+          "games": 49,
+          "starts": 15,
+          "perSeason": [
+            "16g/1s",
+            "16g/13s",
+            "14g/1s",
+            "0g/0s",
+            "3g/0s"
+          ]
+        },
+        {
+          "overall": 175,
+          "name": "Kamrin Moore",
+          "position": "CB",
+          "games": 42,
+          "starts": 19,
+          "perSeason": [
+            "11g/4s",
+            "6g/0s",
+            "15g/10s",
+            "10g/5s",
+            "0g/0s"
+          ]
+        },
+        {
+          "overall": 188,
+          "name": "Isaiah Oliver",
+          "position": "CB",
+          "games": 81,
+          "starts": 56,
+          "perSeason": [
+            "16g/3s",
+            "16g/10s",
+            "16g/12s",
+            "16g/14s",
+            "17g/17s"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ensemble summary recomputes from 256 paired differences",
+      "status": "pass",
+      "detail": {
+        "mean": -0.1484375,
+        "mcse": 0.2296349729854203,
+        "p10": -5,
+        "p90": 4.5,
+        "improved": 0.40234375
+      }
+    },
+    {
+      "name": "recorded-history rows equal the scenario’s game records",
+      "status": "pass",
+      "detail": [
+        {
+          "year": 2018,
+          "state": "recorded",
+          "record": "7–8–1"
+        },
+        {
+          "year": 2019,
+          "state": "recorded",
+          "record": "6–10"
+        },
+        {
+          "year": 2020,
+          "state": "recorded",
+          "record": "11–5"
+        },
+        {
+          "year": 2021,
+          "state": "recorded",
+          "record": "8–9"
+        },
+        {
+          "year": 2022,
+          "state": "recorded",
+          "record": "7–10"
+        }
+      ]
+    }
+  ],
+  "notProduced": [
+    "Individual box scores, play-by-play and overtime detail (scores are rounded continuous draws).",
+    "League-wide MVP or All-Pro awards; only a cohort-only Draft-class MVP is simulated.",
+    "Contracts, veteran transactions, injuries and future draft intake (aggregate team-strength process only).",
+    "Future-year or conditional pick trades; only current-year picks trade.",
+    "Player-level outcomes for compacted pairs 1–255; only pair 0 retains player seasons.",
+    "Net-touchdown tiebreak step and full final tie resolution (approximated)."
+  ]
+}

@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { ArrowRight, Bookmark, Check, Eye, Shuffle } from 'lucide-react';
+import { useId, useState } from 'react';
+import { ArrowRight, Bookmark, Eye } from 'lucide-react';
 import { measurement, positionHelp, roleLabel, type ProspectView } from './types';
 
 export const positionNames: Record<string, string> = {
@@ -23,101 +23,117 @@ type Props = {
   draftCounts: { position: string; count: number }[];
 };
 
+type Order = 'mixed' | 'outlook';
+const PAGE = 8;
+
+/** Interleave roles so the first screen shows one profile from each football role. */
+export function mixedOrder(prospects: ProspectView[]) {
+  const groups = new Map<string, ProspectView[]>();
+  for (const prospect of prospects) groups.set(prospect.position, [...(groups.get(prospect.position) ?? []), prospect]);
+  const queues = [...groups.values()], ordered: ProspectView[] = [];
+  for (let depth = 0; ordered.length < prospects.length; depth++) for (const queue of queues) if (queue[depth]) ordered.push(queue[depth]);
+  return ordered;
+}
+/** Scouted shared-group bands first, highest midpoint first; unscouted profiles keep mixed order. */
+export function outlookOrder(prospects: ProspectView[]) {
+  const mixed = mixedOrder(prospects);
+  const value = (p: ProspectView) => p.scouted && p.projection?.roleProbability != null ? p.projection.roleProbability : -1;
+  return mixed.map((p, i) => ({ p, i })).sort((a, b) => value(b.p) - value(a.p) || a.i - b.i).map(({ p }) => p);
+}
+
+/**
+ * The prospect ledger: one dense, scannable row per blind profile.
+ * Rows carry the decision evidence (role, shared measurement ranges, scouted rookie-role band)
+ * next to the two actions, so a player can answer "who and why" without opening every card.
+ */
 export default function GuidedBoard({
   prospects, board, compareIds, busy, scoutingPoints, myTurn,
   onDetail, onScout, onCompare, draftCounts,
 }: Props) {
-  const [startId, setStartId] = useState<string>();
-  const [count, setCount] = useState(3);
-  const offset = Math.max(0, prospects.findIndex(prospect => prospect.id === startId));
-  const ordered = [...prospects.slice(offset), ...prospects.slice(0, offset)];
-  const firstByPosition = new Map<string, ProspectView>();
-  for (const prospect of ordered) {
-    if (!firstByPosition.has(prospect.position)) firstByPosition.set(prospect.position, prospect);
-  }
-  const unique = [...firstByPosition.values()];
-  const featured = [...new Set([...unique, ...ordered])].slice(0, count);
-  const featuredIds = new Set(featured.map(prospect => prospect.id));
-  const nextStart = ordered.find(prospect => !featuredIds.has(prospect.id));
-  const draftedRoles = new Set(draftCounts.map(pick => pick.position));
-  const unscouted = featured.filter(prospect => !prospect.scouted);
-  const suggested = scoutingPoints > 0
-    ? unscouted.find(prospect => !draftedRoles.has(prospect.position)) ?? unscouted[0]
-    : undefined;
+  const [order, setOrder] = useState<Order>('mixed');
+  const [count, setCount] = useState(PAGE);
+  const headingId = useId(), noteId = useId(), orderId = useId();
+  const sorted = order === 'outlook' ? outlookOrder(prospects) : mixedOrder(prospects);
+  const visible = sorted.slice(0, count);
+  const scoutedCount = prospects.filter(p => p.scouted).length;
 
   return (
-    <div className="guided-board" id="prospect-choices">
-      <div className="guided-heading">
+    <section className="ledger" id="prospect-choices" aria-labelledby={headingId}>
+      <div className="ledger-head">
         <div>
-          <h2>Available prospects</h2>
-          <p>Open a profile to see what the player does on the field. Spend one scouting point for a playing-time estimate, or review a player with the information you have.</p>
+          <h2 id={headingId}>Available prospects <span className="ledger-count">{prospects.length}</span></h2>
+          <p id={noteId}>Ranges describe a shared group of at least five players. <b>Rookie role</b> is the group’s chance of 200+ snaps as a rookie—scout once to unlock it for every matching profile.</p>
         </div>
-        {nextStart && (
-          <button className="btn small" disabled={busy} onClick={() => setStartId(nextStart.id)}>
-            <Shuffle size={15} />Different profiles
-          </button>
-        )}
+        <div className="ledger-tools">
+          <label htmlFor={orderId}>Order</label>
+          <select id={orderId} className="select-control" value={order} onChange={e => { setOrder(e.target.value as Order); setCount(PAGE); }}>
+            <option value="mixed">One of each role</option>
+            <option value="outlook">Best scouted outlook</option>
+          </select>
+        </div>
       </div>
-      <details className="blind-disclosure">
-        <summary>How do I read these stats?</summary>
-        <p>A lower 40-yard time means a faster sprint. Height and weight describe size. The numbers are ranges for a group of players. Scouting estimates the group’s chance of reaching 200 plays in their first NFL season.</p>
-      </details>
-      <div className="guided-cards">
-        {featured.map(prospect => {
+      <p className="ledger-class" aria-live="polite">
+        <span>Your class</span>
+        {draftCounts.length ? draftCounts.map(pick => <b key={pick.position}>{pick.count} {pick.position}</b>) : <i>No picks yet</i>}
+        <span className="ledger-class-scout">{scoutedCount ? `${scoutedCount} profiles scouted` : 'Nothing scouted yet'} · {scoutingPoints} {scoutingPoints === 1 ? 'point' : 'points'} left</span>
+      </p>
+      <div className="ledger-columns" aria-hidden="true">
+        <span>Prospect</span><span className="ledger-columns-stats"><span>Height</span><span>Weight</span><span>40 yd</span></span><span>Rookie role</span><span>Decision</span>
+      </div>
+      <ol className="ledger-rows" aria-describedby={noteId}>
+        {visible.map((prospect, index) => {
           const studied = !!prospect.scouted;
-          const suggestedScout = prospect.id === suggested?.id;
+          const emphasize = myTurn && (board.some(id => visible.some(p => p.id === id)) ? board.includes(prospect.id) : index === 0);
+          const aliasId = `alias-${prospect.id}`;
+          const shortlisted = board.includes(prospect.id);
           return (
-            <article className={`guide-card${studied ? ' studied' : ''}${suggestedScout ? ' suggested' : ''}`} key={prospect.id}>
-              <div className="guide-card-top">
-                <span className="pixel-position">{prospect.position}</span>
-                <span className="mono">{prospect.blindName || 'Blind prospect'}</span>
-                {board.includes(prospect.id) && <Bookmark size={16} fill="currentColor" aria-label="On your shortlist" />}
+            <li className={`ledger-row${studied ? ' studied' : ''}${shortlisted ? ' shortlisted' : ''}`} key={prospect.id} data-prospect-row>
+              <div className="ledger-who">
+                <span className="pixel-position" aria-hidden="true">{prospect.position}</span>
+                <span>
+                  <strong id={aliasId}>{prospect.blindName || 'Blind prospect'}</strong>
+                  <small>{positionNames[prospect.position] || positionHelp[prospect.position]?.split(' — ')[0] || prospect.position}{shortlisted && <> · <Bookmark size={11} fill="currentColor" aria-hidden="true" /> shortlist</>}</small>
+                </span>
               </div>
-              <h3>{positionNames[prospect.position] || prospect.position}</h3>
-              <p className="guide-role">{positionHelp[prospect.position]?.replace(/^.*? — /, '') || 'This role follows the shared scouting group.'}</p>
-              <div className="guide-range-label">Shared group ranges</div>
-              <div className="guide-measurements">
-                <div><span>Height · in</span><strong>{measurement(prospect, 'height', false)}</strong></div>
-                <div><span>Weight · lb</span><strong>{measurement(prospect, 'weight', false)}</strong></div>
-                <div><span>40 yards · sec</span><strong>{measurement(prospect, 'forty', false)}</strong></div>
+              <dl className="ledger-stats">
+                <div><dt>Height</dt><dd>{measurement(prospect, 'height', false)}</dd></div>
+                <div><dt>Weight</dt><dd>{measurement(prospect, 'weight', false)}</dd></div>
+                <div><dt>40 yd</dt><dd>{measurement(prospect, 'forty', false)}</dd></div>
+              </dl>
+              <div className="ledger-outlook">
+                {studied ? <>
+                  <span className="ledger-scouted">Scouted</span>
+                  <strong>{prospect.projection ? roleLabel(prospect) : 'Unavailable'}</strong>
+                  {(prospect.projection?.fallback || prospect.projection?.supported === false) && <small>Fallback prior</small>}
+                </> : (
+                  <button className="btn small ledger-scout" disabled={busy || scoutingPoints < 1} aria-describedby={aliasId} onClick={() => onScout(prospect.id)}>
+                    <Eye size={14} aria-hidden="true" />{scoutingPoints < 1 ? 'No points left' : 'Scout · 1 point'}
+                  </button>
+                )}
               </div>
-              <div className="guide-projection">
-                <span>Rookie playing-time outlook</span>
-                <strong>{studied && prospect.projection ? roleLabel(prospect) : studied ? 'Unavailable' : 'Not scouted yet'}</strong>
-                <p>
-                  {studied ? 'Group chance of 200+ plays in the first season.'
-                    : suggestedScout ? 'Start here to see what a report adds.'
-                    : 'Scouting unlocks the same report for matching profiles.'}
-                  {studied && (prospect.projection?.fallback || prospect.projection?.supported === false)
-                    && <span className="guide-fallback">Limited evidence · fallback estimate</span>}
-                </p>
-              </div>
-              <div className="guide-card-actions">
-                <button className={`btn${suggestedScout ? ' scout-highlight' : ''}`} disabled={busy || studied || scoutingPoints < 1} onClick={() => onScout(prospect.id)}>
-                  {studied ? <Check size={15} /> : <Eye size={15} />}
-                  {studied ? 'Scouted' : scoutingPoints < 1 ? 'No points left' : 'Scout · 1 point'}
+              <div className="ledger-actions">
+                <button className={`btn${emphasize ? ' primary' : myTurn ? ' ledger-pick' : ''}`} disabled={busy} aria-describedby={aliasId} onClick={() => onDetail(prospect.id)}>
+                  {myTurn ? 'Review & pick' : 'View profile'}<ArrowRight size={14} aria-hidden="true" />
                 </button>
-                <button className={`btn${myTurn ? ' primary' : ''}`} disabled={busy} onClick={() => onDetail(prospect.id)}>
-                  {myTurn ? 'Review & pick' : 'View profile'}<ArrowRight size={15} />
-                </button>
+                <label className="ledger-compare">
+                  <input type="checkbox" checked={compareIds.includes(prospect.id)} disabled={compareIds.length >= 3 && !compareIds.includes(prospect.id)} onChange={() => onCompare(prospect.id)} />
+                  <span aria-hidden="false">Compare</span><span className="sr-only"> {prospect.blindName || 'this profile'}</span>
+                </label>
               </div>
-              <label className="guide-compare">
-                <input type="checkbox" checked={compareIds.includes(prospect.id)} disabled={compareIds.length >= 3 && !compareIds.includes(prospect.id)} onChange={() => onCompare(prospect.id)} />
-                Compare {prospect.blindName || 'this profile'}
-              </label>
-            </article>
+            </li>
           );
         })}
-      </div>
-      {!featured.length && <p className="draft-empty">No available profiles match. Choose another role or clear your search.</p>}
-      <div className="guided-footer">
-        {draftCounts.length > 0 && <p>Your class: {draftCounts.map(pick => `${pick.count} ${positionNames[pick.position] || pick.position}`).join(' · ')}</p>}
-        {prospects.length > 3 && (
-          <button className="text-button" onClick={() => setCount(current => current === 3 ? 6 : 3)}>
-            {count === 3 ? `Show ${Math.min(6, prospects.length)} profiles` : 'Back to three'}<ArrowRight size={14} />
-          </button>
-        )}
-      </div>
-    </div>
+      </ol>
+      {!visible.length && <p className="draft-empty">No available profiles match. Choose another role or clear your search.</p>}
+      {sorted.length > count && (
+        <button className="text-button ledger-more" onClick={() => setCount(c => c + PAGE)}>
+          Show {Math.min(PAGE, sorted.length - count)} more of {sorted.length - count}<ArrowRight size={14} aria-hidden="true" />
+        </button>
+      )}
+      <details className="blind-disclosure">
+        <summary>How do I read these numbers?</summary>
+        <p>A lower 40-yard time means a faster sprint. Height and weight describe size. The numbers are ranges for a group of players, not one athlete. Rookie role estimates the group’s chance of 200 plays in the first NFL season; it is not a career forecast.</p>
+      </details>
+    </section>
   );
 }

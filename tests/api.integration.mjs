@@ -265,6 +265,38 @@ try {
         assert.equal(state.scoutingVersion, bootstrap.methodology.scoutingVersion);
         assert.equal(state.ensembleSize, 256);
     });
+    await check('returning GM assignment and first free replay are account-scoped and idempotent', async () => {
+        const enroll = { body: { action: 'replay-offer' } };
+        assert.equal((await expect('POST','new-free-owner',enroll)).variant, null);
+        const owner = 'returning-free-owner';
+        await expect('POST',owner,{body:newPayload()},201);
+        const [oneOffer,otherOffer] = await Promise.all([expect('POST',owner,enroll),expect('POST',owner,enroll)]);
+        assert.ok(['compact','itemized'].includes(oneOffer.variant));
+        assert.deepEqual(oneOffer,otherOffer);
+        const read = () => one('SELECT first_replay_id FROM replay_offers_v1 WHERE owner=?',owner).first_replay_id;
+        await expect('POST','new-free-owner',{body:newPayload()},201);
+        assert.equal(read(),null);
+        await expect('POST',owner,{body:newPayload('daily')},201);
+        assert.equal(read(),null);
+        const payload = {body:newPayload()};
+        const first = await expect('POST',owner,payload,201);
+        await expect('POST',owner,payload);
+        await expect('POST',owner,{body:newPayload()},201);
+        assert.equal(read(),first.game.id);
+        const report = database.sql.prepare(readFileSync('analytics/replay_offer_v1.sql','utf8'));
+        const assignedAt = one('SELECT assigned_at FROM replay_offers_v1 WHERE owner=?',owner).assigned_at;
+        const cutoff = days => new Date(Date.parse(assignedAt)+days*86400000).toISOString();
+        assert.equal(report.all({cutoff:cutoff(6)}).reduce((n,row)=>n+row.assigned,0),0);
+        const matured = report.all({cutoff:cutoff(7)});
+        assert.equal(matured.length,2);
+        assert.deepEqual(matured.map(row=>[row.assigned,row.started_in_seven_days]).sort(),[[0,0],[1,1]]);
+        const stranger=one('SELECT id FROM game_runs WHERE owner=?','new-free-owner').id;
+        assert.throws(()=>database.sql.prepare('UPDATE replay_offers_v1 SET first_replay_id=? WHERE owner=?').run(stranger,owner),/ownership/);
+        assert.throws(()=>database.sql.prepare('UPDATE game_runs SET owner=? WHERE id=?').run('other',first.game.id),/immutable/);
+        assert.throws(()=>database.sql.prepare('UPDATE request_receipts SET owner=? WHERE game_id=?').run('other',first.game.id),/ownership/);
+        assert.throws(()=>database.sql.prepare('UPDATE daily_attempts SET owner=? WHERE owner=?').run('other',owner),/ownership/);
+        assert.equal(read(),first.game.id);
+    });
     await check('owner isolation, aliases and canonical identifier rejection', async () => {
         await expect('GET', 'other-owner', { action: 'load', id: historical.game.id }, 404);
         await expect('POST', 'other-owner', { body: mutation(historical, 'save') }, 404);
@@ -369,6 +401,90 @@ try {
             const state = stored(historical.game.id);
             assert.ok(new TextEncoder().encode(JSON.stringify(state)).length < 1800000);
             assert.equal(state.results.replicates.length, 256);
+        });
+        await check('a second identity cannot read or change another owner’s run, picks, outcomes or experiment row', async () => {
+            const before = one('SELECT revision, updated_at, state, score FROM game_runs WHERE id=?', historical.game.id);
+            const intruder = 'intruder-owner';
+            await expect('POST', intruder, { body: newPayload() }, 201); // the intruder is a real, signed-in GM with their own run
+            await expect('GET', intruder, { action: 'load', id: historical.game.id }, 404);
+            const anyProspect = historical.prospects[0].id;
+            const attempts = [['save'], ['pick', { prospectId: anyProspect }], ['scout', { prospectId: anyProspect }], ['board', { prospectIds: [anyProspect] }],
+                ['advance', { pace: 'one' }], ['trade', { target: 'NYG', give: [historical.game.picks.find(p => p.owner === historical.game.team).overall], receive: [historical.game.picks.find(p => p.owner === 'NYG').overall], accept: false }], ['simulate']];
+            const statuses = {};
+            for (const [action, extra] of attempts) {
+                const result = await call('POST', intruder, { body: mutation(historical, action, extra) });
+                statuses[action] = result.status;
+                assert.ok([400, 404].includes(result.status), `${action} by another identity must be rejected, got ${result.status}`);
+                assert.ok(!result.data?.game, `${action} must not return the owner's game`);
+            }
+            const after = one('SELECT revision, updated_at, state, score FROM game_runs WHERE id=?', historical.game.id);
+            assert.deepEqual(after, before, 'Owner run, picks and outcomes are byte-identical after every cross-owner attempt');
+            const bootstrap = await expect('GET', intruder);
+            assert.ok(!JSON.stringify(bootstrap.history).includes(historical.game.id), 'Saved-timeline list is owner-scoped');
+            const ownerOffer = one('SELECT * FROM replay_offers_v1 WHERE owner=?', 'historical-owner');
+            await expect('POST', intruder, { body: { action: 'replay-offer' } });
+            assert.deepEqual(one('SELECT * FROM replay_offers_v1 WHERE owner=?', 'historical-owner'), ownerOffer, 'Experiment row of the owner is unchanged');
+            const intruderRun = one('SELECT id FROM game_runs WHERE owner=?', intruder).id;
+            assert.throws(() => database.sql.prepare('UPDATE request_receipts SET game_id=? WHERE owner=?').run(intruderRun, 'historical-owner'), /ownership/);
+            console.log('OWNER_SCOPE_MATRIX ' + JSON.stringify(statuses));
+        });
+        await check('offer exposure diagnostics are owner-scoped, idempotent and never change assignment', async () => {
+            const event = e => ({ body: { action: 'replay-offer-event', event: e } });
+            assert.equal((await expect('POST', 'exposure-new-gm', event('shown'))).recorded, false, 'No assignment, no exposure row');
+            const owner = 'exposure-gm';
+            await expect('POST', owner, { body: newPayload() }, 201);
+            const { variant } = await expect('POST', owner, { body: { action: 'replay-offer' } });
+            const assignment = one('SELECT * FROM replay_offers_v1 WHERE owner=?', owner);
+            for (let i = 0; i < 3; i++) assert.equal((await expect('POST', owner, event('shown'))).recorded, true);
+            await expect('POST', owner, event('opened')); await expect('POST', owner, event('opened'));
+            await expect('POST', owner, event('confirmed'));
+            const row = one('SELECT * FROM replay_offer_exposures_v1 WHERE owner=?', owner);
+            assert.equal(row.shown_count, 3); assert.ok(row.opened_at && row.confirmed_at);
+            const firstOpened = row.opened_at;
+            await expect('POST', owner, event('opened'));
+            assert.equal(one('SELECT opened_at FROM replay_offer_exposures_v1 WHERE owner=?', owner).opened_at, firstOpened, 'First open is kept');
+            assert.deepEqual(one('SELECT * FROM replay_offers_v1 WHERE owner=?', owner), assignment, 'Exposure never changes assignment');
+            assert.equal((await expect('POST', owner, { body: { action: 'replay-offer' } })).variant, variant);
+            await expect('POST', owner, { body: { action: 'replay-offer-event', event: 'paid' } }, 400);
+            await expect('POST', null, event('shown'), 401);
+            assert.throws(() => database.sql.prepare('UPDATE replay_offer_exposures_v1 SET owner=? WHERE owner=?').run('someone-else', owner), /immutable|FOREIGN KEY/);
+            assert.throws(() => database.sql.prepare("INSERT INTO replay_offer_exposures_v1(owner,first_shown_at,last_shown_at) VALUES ('no-assignment','x','x')").run(), /assignment|FOREIGN KEY/);
+            const purge = database.sql.prepare(readFileSync('analytics/replay_offer_retention.sql', 'utf8'));
+            purge.run({ now: new Date(Date.now() + 179 * 86400000).toISOString() });
+            assert.ok(one('SELECT owner FROM replay_offer_exposures_v1 WHERE owner=?', owner), 'Kept inside 180 days');
+            purge.run({ now: new Date(Date.now() + 181 * 86400000).toISOString() });
+            assert.equal(one('SELECT owner FROM replay_offer_exposures_v1 WHERE owner=?', owner), undefined, 'Purged after 180 days');
+            assert.ok(one('SELECT owner FROM replay_offers_v1 WHERE owner=?', owner), 'Purge leaves the assignment');
+        });
+        await check('experiment denominator counts every assigned returning GM once, including non-starters', async () => {
+            const report = database.sql.prepare(readFileSync('analytics/replay_offer_v1.sql', 'utf8'));
+            const prefix = 'denominator-gm-';
+            database.sql.prepare('DELETE FROM replay_offers_v1').run();
+            const owners = Array.from({ length: 24 }, (_, i) => `${prefix}${String(i).padStart(2, '0')}`);
+            for (const owner of owners) { await expect('POST', owner, { body: newPayload() }, 201); await expect('POST', owner, { body: { action: 'replay-offer' } }); }
+            const variants = owners.map(owner => one('SELECT variant FROM replay_offers_v1 WHERE owner=?', owner).variant);
+            for (const [i, owner] of owners.entries()) assert.equal((await expect('POST', owner, { body: { action: 'replay-offer' } })).variant, variants[i], 'Assignment is stable on repeat requests');
+            // Starters: owners 0–11 start a replay; 0–5 start twice (the second start must not add to the numerator).
+            for (const owner of owners.slice(0, 12)) await expect('POST', owner, { body: newPayload() }, 201);
+            for (const owner of owners.slice(0, 6)) await expect('POST', owner, { body: newPayload() }, 201);
+            // Owners 6–8 started late: move their first replay to day 8 after assignment.
+            for (const owner of owners.slice(6, 9)) {
+                const { assigned_at: at, first_replay_id: id } = one('SELECT assigned_at, first_replay_id FROM replay_offers_v1 WHERE owner=?', owner);
+                database.sql.prepare('UPDATE game_runs SET created_at=? WHERE id=?').run(new Date(Date.parse(at) + 8 * 86400000).toISOString(), id);
+            }
+            const latest = one('SELECT max(assigned_at) AS t FROM replay_offers_v1').t;
+            const rows = report.all({ cutoff: new Date(Date.parse(latest) + 7 * 86400000 + 1000).toISOString() });
+            const total = rows.reduce((n, r) => n + r.assigned, 0), starts = rows.reduce((n, r) => n + r.started_in_seven_days, 0);
+            assert.equal(total, owners.length, 'Denominator = assigned GMs, one row per GM, starters and non-starters');
+            assert.equal(starts, 9, 'Numerator = first replay within seven days (12 starters − 3 late starters)');
+            for (const variant of ['compact', 'itemized']) assert.equal(rows.find(r => r.variant === variant).assigned, variants.filter(v => v === variant).length);
+            const immature = report.all({ cutoff: new Date(Date.parse(latest) + 6 * 86400000).toISOString() });
+            assert.ok(immature.reduce((n, r) => n + r.assigned, 0) < owners.length, 'Unmatured cohorts are excluded');
+            for (const owner of owners.slice(0, 10)) await expect('POST', owner, { body: { action: 'replay-offer-event', event: 'shown' } });
+            const withExposure = report.all({ cutoff: new Date(Date.parse(latest) + 7 * 86400000 + 1000).toISOString() });
+            assert.equal(withExposure.reduce((n, r) => n + r.assigned, 0), owners.length, 'Exposure never shrinks the intent-to-treat denominator');
+            assert.equal(withExposure.reduce((n, r) => n + r.exposed, 0), 10);
+            console.log('EXPERIMENT_FIXTURE ' + JSON.stringify({ assigned: total, starters7d: starts, arms: withExposure }));
         });
     await check('daily conditions, aliases and one official attempt are shared', async () => {
         await expect('POST', 'daily-a', { body: newPayload('daily', { team: 'CLE' }) }, 400);

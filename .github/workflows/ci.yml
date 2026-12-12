@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   software:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
@@ -22,6 +22,13 @@ jobs:
       - run: pnpm exec tsc --noEmit
       - run: node tests/run.mjs
       - run: python3 tests/warehouse_test.py
+      - name: Forecast chronology and score arithmetic
+        run: |
+          python3 -m venv "$RUNNER_TEMP/redraft-research"
+          "$RUNNER_TEMP/redraft-research/bin/pip" install -r analytics/requirements.txt
+          "$RUNNER_TEMP/redraft-research/bin/python" -m unittest discover -s analytics -p test_retrospective_candidates.py
+          "$RUNNER_TEMP/redraft-research/bin/python" -m unittest discover -s analytics -p test_prospective_freeze.py
+          "$RUNNER_TEMP/redraft-research/bin/python" -m unittest discover -s analytics/prospective_2027 -p test_protocol.py
       - run: node tests/api.integration.mjs
       - run: node tests/playoff-backtest.mjs
       - name: Every registered class, team and fixed draft seed
@@ -45,6 +52,8 @@ jobs:
         run: node tests/browser.mjs --start-server
       - name: Complete historical and daily journeys in a phone viewport
         run: node tests/browser-full-run.mjs --start-server
+      - name: Draft-room ledger, comparison table, pick motion, targets and zoom
+        run: node tests/draft-room-interaction.mjs --start-server
       - uses: actions/upload-artifact@v4
         if: always()
         with:
