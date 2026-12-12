@@ -81,8 +81,9 @@ export default function GuidedBoard({
         <span>Prospect</span><span className="ledger-columns-stats"><span>Height</span><span>Weight</span><span>40 yd</span></span><span>Rookie role</span><span>Decision</span>
       </div>
       <ol className="ledger-rows" aria-describedby={noteId}>
-        {visible.map(prospect => {
+        {visible.map((prospect, index) => {
           const studied = !!prospect.scouted;
+          const emphasize = myTurn && (board.some(id => visible.some(p => p.id === id)) ? board.includes(prospect.id) : index === 0);
           const aliasId = `alias-${prospect.id}`;
           const shortlisted = board.includes(prospect.id);
           return (
@@ -111,7 +112,7 @@ export default function GuidedBoard({
                 )}
               </div>
               <div className="ledger-actions">
-                <button className={`btn${myTurn ? ' primary' : ''}`} disabled={busy} aria-describedby={aliasId} onClick={() => onDetail(prospect.id)}>
+                <button className={`btn${emphasize ? ' primary' : myTurn ? ' ledger-pick' : ''}`} disabled={busy} aria-describedby={aliasId} onClick={() => onDetail(prospect.id)}>
                   {myTurn ? 'Review & pick' : 'View profile'}<ArrowRight size={14} aria-hidden="true" />
                 </button>
                 <label className="ledger-compare">

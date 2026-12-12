@@ -73,7 +73,7 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
   await page.waitForFunction(() => window.__pickMotion !== null, null, { timeout: 5000 }).catch(() => {});
   const motion = await page.evaluate(() => window.__pickMotion);
   const text = await row.innerText();
-  const status = await page.locator('p.sr-only[role="status"]').innerText();
+  const status = await page.locator('p.sr-only[role="status"]').filter({ hasText: /^Pick / }).innerText();
   assert.match(text, /R1 · #1/);
   assert.ok(!/DB-|DL-|LB-|OL-|QB-|RB-|WR-|TE-|ST-/.test(text), 'Historical pick reveals the drafted player immediately');
   assert.match(status, /^Pick 1 saved: /, 'Screen readers hear the confirmed pick');

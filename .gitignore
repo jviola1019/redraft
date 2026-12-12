@@ -50,3 +50,7 @@ yarn-error.log*
 
 # Local analytical environment
 /.venv/
+# Regenerated browser screenshots and local check reports (CI uploads them as artifacts)
+tests/results/browser/*.png
+tests/results/browser-full-run/*-complete.png
+tests/results/draft-room/*.png
