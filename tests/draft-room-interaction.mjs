@@ -1,12 +1,29 @@
 // Interaction checks for the draft-room ledger, comparison table and pick tracker.
 // Usage: node tests/draft-room-interaction.mjs   (requires a running local dev server with REDRAFT_LOCAL_IDENTITY=1)
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
 const pw = await import(process.env.REDRAFT_PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.REDRAFT_BASE_URL || 'http://127.0.0.1:4173';
 const out = 'tests/results/draft-room'; mkdirSync(out, { recursive: true });
 const browser = await pw[process.env.REDRAFT_BROWSER || 'chromium'].launch({ headless: true, ...(process.env.REDRAFT_BROWSER_EXECUTABLE ? { executablePath: process.env.REDRAFT_BROWSER_EXECUTABLE } : {}) });
 const results = [];
+// --start-server: same local server contract as tests/browser.mjs.
+let server, log = '';
+if (process.argv.includes('--start-server')) {
+  const lock = '.vinext/dev/lock.json';
+  if (existsSync(lock)) { try { process.kill(JSON.parse(readFileSync(lock, 'utf8')).pid, 0); } catch (error) { if (error.code === 'ESRCH') rmSync(lock); else throw error; } }
+  server = spawn(process.execPath, ['scripts/run-framework.mjs', 'dev', '--host', '127.0.0.1', '--port', '4173'], { env: { ...process.env, REDRAFT_LOCAL_IDENTITY: '1' }, stdio: ['ignore', 'pipe', 'pipe'] });
+  for (const stream of [server.stdout, server.stderr]) stream.on('data', b => { log += b; });
+  let ready = false;
+  for (let i = 0; i < 120 && !ready; i++) {
+    if (server.exitCode !== null) throw Error(`Dev server exited: ${log}`);
+    try { const r = await fetch(`${base}/api/game`); ready = r.ok || r.status === 401; } catch {}
+    if (!ready) await new Promise(r => setTimeout(r, 500));
+  }
+  assert.ok(ready, `Server did not become ready: ${log.slice(-2000)}`);
+}
+process.on('exit', () => server?.kill('SIGTERM'));
 
 async function enterDraft(page, seed) {
   await page.goto(`${base}/signin-with-chatgpt?return_to=/`, { waitUntil: 'networkidle' });
@@ -108,3 +125,4 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
 await browser.close();
 writeFileSync(`${out}/interaction-report.json`, JSON.stringify({ at: new Date().toISOString(), results }, null, 2));
 console.log(JSON.stringify(results));
+server?.kill('SIGTERM');
