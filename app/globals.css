@@ -386,3 +386,4 @@ body:has(.modal-backdrop) .toast{clip-path:inset(50%);pointer-events:none}
   .pick-outcomes .panel-head{gap:10px}
 }
 @media(max-width:400px){.ledger-head{flex-wrap:wrap}.ledger-head .select-control{max-width:none}.ledger-stats dd{font-size:11px}}
+.ledger .btn.primary,.modal .btn.primary{background:var(--rd-action);border-color:var(--rd-ink);color:var(--rd-surface)}

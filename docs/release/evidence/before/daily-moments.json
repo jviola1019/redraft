@@ -1,0 +1,167 @@
+{
+  "at": "2026-12-12T07:15:53.466Z",
+  "mode": "daily",
+  "seed": "Hidden until challenge closes or draft reveal",
+  "team": "TEN",
+  "year": 2022,
+  "gameId": "e903595c-2bfc-48c1-bd06-5ca503e9c522",
+  "userPicks": [
+    {
+      "overall": 26,
+      "round": 1,
+      "prospectId": "bp_01c2ab27e9c02b471f5d47cb0a156a01"
+    },
+    {
+      "overall": 90,
+      "round": 3,
+      "prospectId": "bp_07c020171a0c162cf5185578b285ebba"
+    },
+    {
+      "overall": 131,
+      "round": 4,
+      "prospectId": "bp_0e5abdbaa1a5fcafd61f41e50558e953"
+    },
+    {
+      "overall": 143,
+      "round": 4,
+      "prospectId": "bp_118fadfcf9452028042060ad56be9ba8"
+    },
+    {
+      "overall": 169,
+      "round": 5,
+      "prospectId": "bp_162c2ca8f7e4e6768fe463e7ee75073e"
+    },
+    {
+      "overall": 204,
+      "round": 6,
+      "prospectId": "bp_3452d1e6ea303a17d53c352e37df55ea"
+    },
+    {
+      "overall": 219,
+      "round": 6,
+      "prospectId": "bp_3920f354af7f24ff4699b474097851d4"
+    }
+  ],
+  "firstPick": {
+    "overall": 26,
+    "round": 1,
+    "team": "TEN",
+    "prospectId": "bp_01c2ab27e9c02b471f5d47cb0a156a01"
+  },
+  "score": null,
+  "moments": [
+    {
+      "moment": "1-entry",
+      "size": "phone",
+      "scrollHeight": 1584,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "1-entry",
+      "size": "desktop",
+      "scrollHeight": 983,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "2-on-the-clock",
+      "size": "phone",
+      "scrollHeight": 2817,
+      "overflow": false,
+      "probeTop": 968
+    },
+    {
+      "moment": "2-on-the-clock",
+      "size": "desktop",
+      "scrollHeight": 1492,
+      "overflow": false,
+      "probeTop": 788
+    },
+    {
+      "moment": "3-comparison",
+      "size": "phone",
+      "scrollHeight": 2898,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "3-comparison",
+      "size": "desktop",
+      "scrollHeight": 1577,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "4a-review",
+      "size": "phone",
+      "scrollHeight": 2898,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "4a-review",
+      "size": "desktop",
+      "scrollHeight": 1577,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "4b-after-pick",
+      "size": "phone",
+      "scrollHeight": 2936,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "4b-after-pick",
+      "size": "desktop",
+      "scrollHeight": 1587,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "5a-results",
+      "size": "phone",
+      "scrollHeight": 4059,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "5a-results",
+      "size": "desktop",
+      "scrollHeight": 2498,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "5b-season-book",
+      "size": "phone",
+      "scrollHeight": 2559,
+      "overflow": false,
+      "probeTop": null
+    },
+    {
+      "moment": "5b-season-book",
+      "size": "desktop",
+      "scrollHeight": 2152,
+      "overflow": false,
+      "probeTop": null
+    }
+  ],
+  "a11y": {
+    "entry": [],
+    "draftRoom": [
+      {
+        "id": "label-content-name-mismatch",
+        "n": 1,
+        "target": [
+          ".board-switch"
+        ]
+      }
+    ],
+    "comparison": [],
+    "seasonBook": []
+  },
+  "errors": []
+}

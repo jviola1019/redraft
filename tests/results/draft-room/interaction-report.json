@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-12T07:37:57.970Z",
+  "results": [
+    {
+      "check": "pick motion (no-preference)",
+      "status": "passed",
+      "motion": {
+        "duration": 320,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "keyframes": [
+          {
+            "transform": "translate(-100.375px, 734.552px) scale(0.61317)",
+            "opacity": "0.35"
+          },
+          {
+            "transform": "none",
+            "opacity": "1"
+          }
+        ]
+      },
+      "tracker": "R1 · #1 · Isaac Yiadom · CB · Boston Col."
+    },
+    {
+      "check": "pick motion (reduce)",
+      "status": "passed",
+      "motion": {
+        "duration": 120,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "keyframes": [
+          {
+            "transform": null,
+            "opacity": "0"
+          },
+          {
+            "transform": null,
+            "opacity": "1"
+          }
+        ]
+      },
+      "tracker": "R1 · #1 · Siran Neal · S · Jacksonville State"
+    },
+    {
+      "check": "phone targets, fold and comparison table",
+      "status": "passed",
+      "firstRowTop": 640
+    },
+    {
+      "check": "200% zoom reflow (640 CSS px)",
+      "status": "passed"
+    }
+  ]
+}

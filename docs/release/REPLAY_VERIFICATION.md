@@ -1,5 +1,14 @@
 # Replay verification
 
+> **December 12, 2026 update (draft room v2).** Re-run on this branch:
+> - TypeScript, lint (0 errors) and 105 Node tests pass.
+> - The API suite has 20 cases and 572 requests. It now includes a two-identity owner-scope matrix and the experiment denominator fixture.
+> - Playoff backtests (8/8) and all classes 2018–2026 pass, as do the build and local HTTP checks.
+> - Chromium passes at four viewports, the full Historical and Daily phone journeys (axe: 0 violations on 4 surfaces), the draft-room interaction suite and the replay-offer check.
+> - The statistical ledger is unchanged: 40 / 6 / 7 / 0.
+>
+> WebKit was not available in this workspace; CI runs it. Evidence: [draft room review](DRAFT_ROOM_REVIEW.md), [validation status](VALIDATION_STATUS_2026-12-12.md), [journey audit](evidence/journey-moments-v1.json). The rest of this file describes `52703fd`.
+
 Reviewed against the November Draft Room branch at `52703fd`. The alpha supports the 2018 through 2026 draft classes. Product behavior and calibration have different acceptance criteria.
 
 | Test | Result on the review implementation |

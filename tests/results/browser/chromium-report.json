@@ -1,18 +1,18 @@
 {
-  "at": "2026-12-12T05:01:09.635Z",
+  "at": "2026-12-12T07:36:38.025Z",
   "engine": "chromium",
-  "executablePath": "/tmp/chromium",
+  "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
   "baseUrl": "http://127.0.0.1:4173",
   "results": [
     {
       "engine": "chromium",
       "viewport": "desktop",
       "navigation": {
-        "domContentLoadedMs": 62,
-        "loadMs": 73
+        "domContentLoadedMs": 168,
+        "loadMs": 197
       },
       "status": "passed",
-      "durationMs": 9857,
+      "durationMs": 7671,
       "checks": [
         "new historical draft",
         "scouting",
@@ -31,11 +31,11 @@
       "engine": "chromium",
       "viewport": "phone",
       "navigation": {
-        "domContentLoadedMs": 69,
-        "loadMs": 79
+        "domContentLoadedMs": 222,
+        "loadMs": 247
       },
       "status": "passed",
-      "durationMs": 3402,
+      "durationMs": 4833,
       "checks": [
         "new historical draft",
         "scouting",
@@ -54,11 +54,11 @@
       "engine": "chromium",
       "viewport": "narrow-phone",
       "navigation": {
-        "domContentLoadedMs": 76,
-        "loadMs": 84
+        "domContentLoadedMs": 129,
+        "loadMs": 149
       },
       "status": "passed",
-      "durationMs": 2844,
+      "durationMs": 4526,
       "checks": [
         "new historical draft",
         "scouting",
@@ -77,11 +77,11 @@
       "engine": "chromium",
       "viewport": "tablet",
       "navigation": {
-        "domContentLoadedMs": 90,
-        "loadMs": 95
+        "domContentLoadedMs": 122,
+        "loadMs": 146
       },
       "status": "passed",
-      "durationMs": 4828,
+      "durationMs": 7102,
       "checks": [
         "new historical draft",
         "scouting",

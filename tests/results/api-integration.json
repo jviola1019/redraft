@@ -1,10 +1,10 @@
 {
-  "executedAt": "2026-12-12T04:56:41.284Z",
+  "executedAt": "2026-12-12T07:36:11.426Z",
   "runtime": {
-    "node": "v24.24.0",
+    "node": "v24.22.3",
     "os": "linux",
     "architecture": "x64",
-    "cpu": "AMD EPYC 9V74 80-Core Processor"
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
   },
   "scope": "Full 256-pair historical and two daily participants plus bounded scenario smoke checks",
   "method": "Real route and auth helper through Node registerHooks; SQLite-backed D1 adapter and Next header-context adapter. Not a browser or production Cloudflare test.",
@@ -79,7 +79,7 @@
     "0002_owner_links.sql"
   ],
   "sourceHashes": {
-    "app/api/game/route.ts": "a17833874d465d6923bf27d36e04bcca9f4242dfd15a94b460820abc431ceb90",
+    "app/api/game/route.ts": "8df1b0cfe66861028eb758df235663f3bad63adb5a887eab518eaa7722352519",
     "lib/scouting.ts": "8b1939b395dde91a8b35c18240b111a1e89011f0f275122e5830098f7078c246",
     "lib/score-sensitivity.ts": "50ef32aa6ca1f57b227c7b5559c8bd300c2bd199268c60aab4256bec82b453c9",
     "lib/engine.ts": "3ccb1d7fda59fa60ea691e154a89776896b24b347ec6ec2c2a596686e7cb3918",
@@ -92,7 +92,7 @@
     "data/clean/team_context_2018.json": "a2667b83e75fc20afb9318c362cfa1a28745e2db4d7864084533a19294497301",
     "data/clean/team_context_source_manifest.json": "776ef8fd8b8200e9b9946e3ed014bd76061fc63586005d96142bf83f7656ec18",
     "data/processed/scenario-coverage.json": "0d42970e685e510b6554c7fea7675e7f3a5aecb525aabb1c6b7e155ec0058ca3",
-    "tests/api.integration.mjs": "be134b58ec6395137106a4bc6e8da58eaa785385e545369dc481eb04464653a9",
+    "tests/api.integration.mjs": "7a09573010d4e7d60dffd4742f1d703628f04086d6372370d14f629d464d502b",
     "data/processed/scenario-2018.json": "b7895eef7862ccfb45cff5f2f4b6e347abd809c1905ed274883d55cc237f59d8",
     "data/processed/scenario-2019.json": "88ef4b175bfc7ddf8c2d32541b1b8371836f09f6e961f4bb8a36b0db0bf5f28c",
     "data/processed/scenario-2020.json": "527ff4f9770199052a6405d9d56cf503f150b998dddbcfbd947e686c060b624b",
@@ -115,7 +115,7 @@
     "drizzle/0002_owner_links.sql": "24b110303f9e399362c3ab65085db9c34cc82760d7c605c1bcaa64a109a3f7a3"
   },
   "finalHashes": {
-    "app/api/game/route.ts": "a17833874d465d6923bf27d36e04bcca9f4242dfd15a94b460820abc431ceb90",
+    "app/api/game/route.ts": "8df1b0cfe66861028eb758df235663f3bad63adb5a887eab518eaa7722352519",
     "lib/scouting.ts": "8b1939b395dde91a8b35c18240b111a1e89011f0f275122e5830098f7078c246",
     "lib/score-sensitivity.ts": "50ef32aa6ca1f57b227c7b5559c8bd300c2bd199268c60aab4256bec82b453c9",
     "lib/engine.ts": "3ccb1d7fda59fa60ea691e154a89776896b24b347ec6ec2c2a596686e7cb3918",
@@ -128,7 +128,7 @@
     "data/clean/team_context_2018.json": "a2667b83e75fc20afb9318c362cfa1a28745e2db4d7864084533a19294497301",
     "data/clean/team_context_source_manifest.json": "776ef8fd8b8200e9b9946e3ed014bd76061fc63586005d96142bf83f7656ec18",
     "data/processed/scenario-coverage.json": "0d42970e685e510b6554c7fea7675e7f3a5aecb525aabb1c6b7e155ec0058ca3",
-    "tests/api.integration.mjs": "be134b58ec6395137106a4bc6e8da58eaa785385e545369dc481eb04464653a9",
+    "tests/api.integration.mjs": "7a09573010d4e7d60dffd4742f1d703628f04086d6372370d14f629d464d502b",
     "data/processed/scenario-2018.json": "b7895eef7862ccfb45cff5f2f4b6e347abd809c1905ed274883d55cc237f59d8",
     "data/processed/scenario-2019.json": "88ef4b175bfc7ddf8c2d32541b1b8371836f09f6e961f4bb8a36b0db0bf5f28c",
     "data/processed/scenario-2020.json": "527ff4f9770199052a6405d9d56cf503f150b998dddbcfbd947e686c060b624b",
@@ -155,99 +155,109 @@
     {
       "name": "five-year donor labels precede the draft and do not claim independent validation",
       "status": "passed",
-      "durationMs": 0.54
+      "durationMs": 0.77
     },
     {
       "name": "auth, CSRF, strict schema and body-size limits",
       "status": "passed",
-      "durationMs": 20.43
+      "durationMs": 58.64
     },
     {
       "name": "versioned creation and request replay",
       "status": "passed",
-      "durationMs": 62.49
+      "durationMs": 120.1
     },
     {
       "name": "returning GM assignment and first free replay are account-scoped and idempotent",
       "status": "passed",
-      "durationMs": 170.36
+      "durationMs": 177.96
     },
     {
       "name": "owner isolation, aliases and canonical identifier rejection",
       "status": "passed",
-      "durationMs": 51.25
+      "durationMs": 95.41
     },
     {
       "name": "group scouting costs once and preserves blind ranges",
       "status": "passed",
-      "durationMs": 54.07
+      "durationMs": 87.48
     },
     {
       "name": "stale revision and concurrent CAS cannot lose updates",
       "status": "passed",
-      "durationMs": 40.42
+      "durationMs": 57.01
     },
     {
       "name": "counteroffers and accepted trades conserve ownership",
       "status": "passed",
-      "durationMs": 59.46
+      "durationMs": 83.12
     },
     {
       "name": "historical full draft, reveal and persisted recovery",
       "status": "passed",
-      "durationMs": 565.36
+      "durationMs": 917.15
     },
     {
       "name": "retired source versions allow review but block mutations",
       "status": "passed",
-      "durationMs": 32.13
+      "durationMs": 59.03
     },
     {
       "name": "historical 256-pair simulation survives a database reopen",
       "status": "passed",
-      "durationMs": 14078.42
+      "durationMs": 16608.25
+    },
+    {
+      "name": "a second identity cannot read or change another owner’s run, picks, outcomes or experiment row",
+      "status": "passed",
+      "durationMs": 40.59
+    },
+    {
+      "name": "experiment denominator counts every assigned returning GM once, including non-starters",
+      "status": "passed",
+      "durationMs": 849.09
     },
     {
       "name": "daily conditions, aliases and one official attempt are shared",
       "status": "passed",
-      "durationMs": 65.09
+      "durationMs": 60.67
     },
     {
       "name": "identical daily decisions yield identical seven-round drafts",
       "status": "passed",
-      "durationMs": 847.3
+      "durationMs": 1047.44
     },
     {
       "name": "daily 256-pair results remain blind with immutable server scores",
       "status": "passed",
-      "durationMs": 27788.75
+      "durationMs": 39467.62
     },
     {
       "name": "UTC rollover closes old attempts and reveals completed draft identities",
       "status": "passed",
-      "durationMs": 108.5
+      "durationMs": 117.1
     },
     {
       "name": "saved drafts and daily challenges retain their supported engine version",
       "status": "passed",
-      "durationMs": 77.13
+      "durationMs": 61.29
     },
     {
       "name": "frozen daily versions and rate limits are enforced",
       "status": "passed",
-      "durationMs": 1.69
+      "durationMs": 3.93
     },
     {
       "name": "all registered scenarios use exact bundles through draft, simulation, and reload",
       "status": "passed",
-      "durationMs": 5512.57
+      "durationMs": 7291.72
     }
   ],
-  "passed": 18,
+  "passed": 20,
   "failed": 0,
-  "requests": 471,
-  "maximumResponseBytes": 1952718,
-  "durationMs": 49544.962071,
+  "requests": 572,
+  "maximumResponseBytes": 1952620,
+  "durationMs": 67216.426718,
   "limitations": [
     "Does not establish Safari/WebKit behavior or production Worker CPU limits.",
     "Synthetic identities and disposable SQLite database are isolated test fixtures."

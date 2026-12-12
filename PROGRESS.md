@@ -24,6 +24,10 @@ Finalize whitelisted public DTOs and per-run opaque IDs; inspect cumulative scou
 
 Read PROJECT_SPEC, KNOWN_LIMITATIONS, TEST_RESULTS, source/model reports and identity threat model. Check Git/manifest before new writes. Preserve immutable migration history and scenario/model/engine/disclosure versions. Use fresh tests after any material change. Do not overwrite a historical failure with a claim that it never happened.
 
+## 2026-12-12 — draft room v2, journey audit, owner scope, validation status
+
+Starting from `2356341`. The prospect ledger, aligned comparison table, Your picks tracker with motion, and the pick-outcome results table replaced the three-card board. On a 390 px phone the first prospect row moved from 968 px to 640 px. The before/after captures came from the same game (identical selection and 256-pair replicate hashes). A 40-check journey audit reconciles one saved run with its records and was mutation-tested. Two-identity API checks reject every cross-owner action with 404. The experiment SQL counts one row per assigned GM. The 78 prospective forecasts are byte-pinned. Statistical gates are unchanged at 40 pass, 6 fail, 7 unsupported, 0 stale. No new model was run; see [validation status](docs/release/VALIDATION_STATUS_2026-12-12.md). Still open: a physical iPhone/VoiceOver review, exposure logging (a product decision), and the research suites that need the private input ZIP.
+
 ## 2026-11-02 — guided pixel UI and empirical five-year engine
 Implemented beginner-oriented3-profile cards with full position explanations and optional advanced board; original SVG pixel stadium events use actual picks/trades/simulation progress and reduced-motion CSS. Empirical five-year donor model integrated with new runtime/model versions. Full integration15/15cases302requests passed;39domain and15data tests passed; desktop browser scouting/pick/advance/trade/save paths verified. Detailed five-year forecasting research artifacts added separately from strict historical gameplay. Master acceptance remains incomplete, especially causal win validation, full roster realism, mobile/WebKit and human usability studies.
 

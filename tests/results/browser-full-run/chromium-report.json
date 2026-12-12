@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-12T05:00:40.680Z",
+  "at": "2026-12-12T07:37:46.581Z",
   "engine": "chromium",
   "accessibility": [
     {
@@ -19,7 +19,7 @@
       "violations": []
     }
   ],
-  "executablePath": "/tmp/chromium",
+  "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
   "baseUrl": "http://127.0.0.1:4173",
   "results": [
     {
@@ -27,15 +27,15 @@
       "status": "passed",
       "userPicks": 8,
       "leaguePicks": 257,
-      "gameId": "a9bc215b-a5bc-4bc3-98cf-f8723ab7be2b"
+      "gameId": "13a19314-ff27-4777-8e6a-e0529f22e3af"
     },
     {
       "mode": "daily",
       "status": "passed",
       "userPicks": 7,
       "leaguePicks": 262,
-      "gameId": "008e9f4d-1d12-4b54-bb27-44630ee41e4d",
-      "officialScore": 43
+      "gameId": "86be0f82-bc42-4132-adfb-785ad078e5c0",
+      "officialScore": 41
     }
   ],
   "limitation": "390px mobile viewport is browser emulation, not a physical-device test. This suite uses full configured ensembles and can take several minutes. Screenshots require human review."
