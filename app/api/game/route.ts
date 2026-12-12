@@ -2,6 +2,7 @@ import { env } from 'cloudflare:workers';
 import { z } from 'zod';
 import { HttpError, readJsonBody } from '@/lib/request-body';
 import { getChatGPTUser } from '@/app/chatgpt-auth';
+import { getGuestOwner } from '@/app/guest-auth';
 import { dataset, models, teamContexts, teamContextMetadata, getScenario, years, coverage } from '@/lib/server-data';
 import { createGame, advance, scout, select, setBoard, proposeTrade, applyTrade, validateGame, random, rankLeaderboard, supportsEngineVersion, RULE_VERSION, SCORING_VERSION, ENSEMBLE_SIZE } from '@/lib/engine';
 import { simulateReplicate, compactReplicate, summarizeResults } from '@/lib/simulation';
@@ -18,7 +19,7 @@ const token = () => crypto.randomUUID()+crypto.randomUUID();
 const hash = async (value:string) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),v=>v.toString(16).padStart(2,'0')).join('');
 const alias = async (owner:string) => `GM-${(await hash(owner)).slice(0,6).toUpperCase()}`;
 function db(){if(!env.DB)throw new HttpError(503,'Saved games are temporarily unavailable.');return env.DB;}
-async function identity(){const user=await getChatGPTUser();if(user)return user.userId;if(process.env.NODE_ENV==='development'&&process.env.REDRAFT_LOCAL_IDENTITY==='1')return 'local-development-fixture';throw new HttpError(401,'Sign in with ChatGPT to save your draft.');}
+async function identity(){if(env.REDRAFT_AUTH_MODE==='guest')return getGuestOwner();const user=await getChatGPTUser();if(user)return user.userId;if(process.env.NODE_ENV==='development'&&process.env.REDRAFT_LOCAL_IDENTITY==='1')return 'local-development-fixture';throw new HttpError(401,'Sign in with ChatGPT to save your draft.');}
 function failure(error:unknown){
   if(error instanceof HttpError)return json({error:error.message},error.status);
   if(error instanceof z.ZodError)return json({error:'Invalid request. Check the action, revision, and supplied fields.'},400);

@@ -36,3 +36,13 @@ New runtime redraft-research-0.5-empirical pins the five-year donor artifact. Pr
 
 ## 2026-11-04 update
 Engine0.6 pins prior2017 context and pre2018 trailing-three-year scoring calibration. Retired saves remain review-only; existing daily configurations are immutable and cannot silently adopt the new model mid-day. Production build succeeded;9clientJS chunks total848,483bytes. Targeted client-bundle check found no two tested prospect names or private donor-artifact marker; this is not exhaustive security certification.
+
+## Cloudflare Workers hosting (free plan)
+
+ReDraft can also run on a plain Cloudflare Workers account, outside ChatGPT Sites. This path does not change the Sites build: `pnpm run build` still produces the Sites output with the placeholder D1 binding.
+
+- `pnpm run build:cloudflare` builds with `deploy/cloudflare/config.json`: Worker name `redraft`, the real D1 database id, and `REDRAFT_AUTH_MODE=guest`.
+- Guest mode ignores every `oai-authenticated-user-*` header, because no ChatGPT gateway strips or sets them on a public Worker. Each browser gets a random 256-bit `redraft_guest` cookie (HttpOnly, Secure, SameSite=Lax, 400 days). Saved drafts belong to that browser; clearing cookies or switching devices starts fresh. Cross-site writes stay blocked by the existing origin checks.
+- The D1 database `redraft` already has migrations 0000 to 0003 applied and recorded in `d1_migrations`, so later migrations can use `npx wrangler d1 migrations apply redraft --remote` from a machine signed in to the account.
+- Cloudflare Workers Builds settings: build command `pnpm run build:cloudflare`, deploy command `npx wrangler deploy`, root directory `/`. `.node-version` pins Node 24.
+- Free plan limits apply (100,000 Worker requests a day, D1 free quotas). Over the limit, requests fail until the daily reset; nothing is billed on the free plan.

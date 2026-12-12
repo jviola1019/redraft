@@ -1,6 +1,7 @@
 import vinext from "vinext";
 import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
+import cloudflareConfig from "./deploy/cloudflare/config.json";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
 import { sites } from "./scripts/vite/sites-vite-plugin";
@@ -11,6 +12,10 @@ const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
 
 const { d1, r2 } = hostingConfig;
 
+// `pnpm run build:cloudflare` targets a plain Cloudflare Workers account.
+// Without REDRAFT_TARGET the Sites build below is unchanged.
+const cloudflareTarget = process.env.REDRAFT_TARGET === "cloudflare";
+
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const managedLinux = readExecutionProfile() === "managed-linux";
@@ -18,12 +23,22 @@ const managedLinux = readExecutionProfile() === "managed-linux";
 const localBindingConfig = {
   main: "./worker/index.ts",
   compatibility_flags: ["nodejs_compat"],
+  ...(cloudflareTarget
+    ? {
+        name: cloudflareConfig.worker_name,
+        vars: { REDRAFT_AUTH_MODE: cloudflareConfig.auth_mode },
+      }
+    : {}),
   d1_databases: d1
     ? [
         {
           binding: d1,
-          database_name: "site-creator-d1",
-          database_id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          database_name: cloudflareTarget
+            ? cloudflareConfig.d1_database_name
+            : "site-creator-d1",
+          database_id: cloudflareTarget
+            ? cloudflareConfig.d1_database_id
+            : SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
         },
       ]
     : [],
