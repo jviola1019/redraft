@@ -71,7 +71,8 @@ try {
     await page.getByRole('button', { name: 'See prospects' }).click();
     await page.waitForFunction(() => document.activeElement?.id === 'available-prospects');
     await page.getByRole('button', { name: 'Scout · 1 point', exact: true }).first().click();
-    await page.getByRole('button', { name: 'Scouted', exact: true }).first().waitFor();
+    // The scouted row replaces its scout button with the shared rookie-role band.
+    await page.locator('[data-prospect-row]').filter({ hasText: 'Scouted' }).first().waitFor();
     await page.getByRole('button', { name: 'Review & pick', exact: true }).first().click();
     const dialog = page.getByRole('dialog');
     await dialog.waitFor();

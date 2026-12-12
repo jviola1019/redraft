@@ -10,6 +10,7 @@ import {SeasonLedger} from './season-ledger';
 import PixelStadium from './stadium';
 import { resultsTimeline } from './results-timeline';
 import { PlayerDevelopmentPanel } from './player-development-panel';
+import PickOutcomes from './pick-outcomes';
 
 type Props={game:GameState & {identityRevealed?:boolean;identityRevealAt?:string|number};results:SimulationResults;historicalSelections:Selection[];teams:Team[];prospects:ProspectView[];onNew:()=>void;onMethod:()=>void;onReload:()=>void};
 export default function Results({game,results,historicalSelections,teams,prospects,onNew,onMethod,onReload}:Props){
@@ -44,7 +45,7 @@ export default function Results({game,results,historicalSelections,teams,prospec
       <div className="panel-head"><h2>Your daily picks revealed</h2></div>
       <ol className="daily-reveal-list">{game.selections.filter(pick=>pick.team===game.team).map(pick=><li key={pick.overall}><span>Pick {pick.overall}</span> <strong>{pname(pick.prospectId)}</strong></li>)}</ol>
     </section>}
-    <div className="result-explainer"><strong>{results.summary.mean>0?`In the simulation, your team averaged ${fmt(results.summary.mean,1)} more wins over five seasons.`:results.summary.mean<0?`In the simulation, your team averaged ${fmt(Math.abs(results.summary.mean),1)} fewer wins over five seasons.`:"The model found no average win difference."}</strong><p>That compares your draft with the simulator’s replay of the actual draft. It is an average across many possible futures, not a promise about what would have happened.</p></div><ResearchNote>A favorable simulation is not proof of a better real-world draft. The five-season participation model does not establish causal player impact or team-win effects; the interval does not include all model uncertainty.</ResearchNote>
+    <div className="result-explainer"><strong>{results.summary.mean>0?`In the simulation, your team averaged ${fmt(results.summary.mean,1)} more wins over five seasons.`:results.summary.mean<0?`In the simulation, your team averaged ${fmt(Math.abs(results.summary.mean),1)} fewer wins over five seasons.`:"The model found no average win difference."}</strong><p>That compares your draft with the simulator’s replay of the actual draft. It is an average across many possible futures, not a promise about what would have happened.</p></div><ResearchNote>A favorable simulation is not proof of a better real-world draft. The five-season participation model does not establish causal player impact or team-win effects; the interval does not include all model uncertainty.</ResearchNote><PickOutcomes game={game} runs={reps} revealed={revealed} prospects={prospects} playerName={id=>pname(id)} onDetails={()=>setTab('class')}/>
     <div className="draft-tabs space-bottom"><div className="tab-list">{[['overview','Five-year trajectory'],['class','Your draft class'],['ledger','Season book'],['diagnostics','Behind the numbers']].map(([k,v])=><button key={k} aria-pressed={tab===k} className={`tab ${tab===k?'active':''}`} onClick={()=>setTab(k)}>{v}</button>)}</div></div>
     {tab==='ledger'&&<SeasonLedger game={game} results={results} canExport={revealed} names={Object.fromEntries(prospects.map(p=>[p.id,p.name]))}/>}
     {tab==='overview'&&<div className="results-layout"><div>
