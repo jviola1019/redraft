@@ -79,14 +79,16 @@ pnpm run test:browser
 REDRAFT_BROWSER=webkit pnpm run test:browser
 ```
 
-The full research audit needs Python dependencies and raw source downloads:
+The historical research audit uses the 30 files pinned in the original source manifest. Restore the dated private research-input ZIP into a fresh checkout. The restoration command validates every hash and preserves conflicting local files by stopping before copying.
 
 ```sh
 node scripts/setup.mjs --python
 . .venv/bin/activate
-python research/ingest.py
+python scripts/restore-research-inputs.py /path/to/ReDraft-frozen-research-inputs-2026-11-20.zip
 node scripts/gauntlet.mjs --label independent-check
 ```
+
+For a new upstream snapshot, use `python research/ingest.py` in a separate checkout. Ten current downloads differ from the historical snapshot. The [forecast follow-up](docs/release/FORECAST_FOLLOWUP.md) reports the recovered input checks, two new candidate comparisons and 78 prospective game forecasts.
 
 Exit 2 means adverse statistical evidence remains. Repeating the audit until it happens to pass is not validation. Source hashes, logs, finite seed matrices, rejected experiments and limitations are retained.
 

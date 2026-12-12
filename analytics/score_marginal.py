@@ -103,7 +103,7 @@ def metrics(h, a, game):
     return result
 
 
-def assess(games, year, draws):
+def assess(games, year, draws, draw_fn=draw):
     law, calibrations = fit(games, year)
     schedule = games[games.season.eq(year)]
     team_count = len(set(schedule.home_team) | set(schedule.away_team))
@@ -115,7 +115,7 @@ def assess(games, year, draws):
         result["residual"] = np.zeros((team_count, draws))
         result["residual_squared"] = np.zeros((team_count, draws))
     count = np.zeros(team_count)
-    for game, hi, ai, expected, baseline, candidate in draw(schedule, year, law, calibrations, draws):
+    for game, hi, ai, expected, baseline, candidate in draw_fn(schedule, year, law, calibrations, draws):
         for result, (h, a) in zip(rows, (baseline, candidate)):
             result["metrics"].append(metrics(h, a, game))
             residual = h - a - expected
