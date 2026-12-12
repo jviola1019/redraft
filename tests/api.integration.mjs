@@ -428,6 +428,34 @@ try {
             assert.throws(() => database.sql.prepare('UPDATE request_receipts SET game_id=? WHERE owner=?').run(intruderRun, 'historical-owner'), /ownership/);
             console.log('OWNER_SCOPE_MATRIX ' + JSON.stringify(statuses));
         });
+        await check('offer exposure diagnostics are owner-scoped, idempotent and never change assignment', async () => {
+            const event = e => ({ body: { action: 'replay-offer-event', event: e } });
+            assert.equal((await expect('POST', 'exposure-new-gm', event('shown'))).recorded, false, 'No assignment, no exposure row');
+            const owner = 'exposure-gm';
+            await expect('POST', owner, { body: newPayload() }, 201);
+            const { variant } = await expect('POST', owner, { body: { action: 'replay-offer' } });
+            const assignment = one('SELECT * FROM replay_offers_v1 WHERE owner=?', owner);
+            for (let i = 0; i < 3; i++) assert.equal((await expect('POST', owner, event('shown'))).recorded, true);
+            await expect('POST', owner, event('opened')); await expect('POST', owner, event('opened'));
+            await expect('POST', owner, event('confirmed'));
+            const row = one('SELECT * FROM replay_offer_exposures_v1 WHERE owner=?', owner);
+            assert.equal(row.shown_count, 3); assert.ok(row.opened_at && row.confirmed_at);
+            const firstOpened = row.opened_at;
+            await expect('POST', owner, event('opened'));
+            assert.equal(one('SELECT opened_at FROM replay_offer_exposures_v1 WHERE owner=?', owner).opened_at, firstOpened, 'First open is kept');
+            assert.deepEqual(one('SELECT * FROM replay_offers_v1 WHERE owner=?', owner), assignment, 'Exposure never changes assignment');
+            assert.equal((await expect('POST', owner, { body: { action: 'replay-offer' } })).variant, variant);
+            await expect('POST', owner, { body: { action: 'replay-offer-event', event: 'paid' } }, 400);
+            await expect('POST', null, event('shown'), 401);
+            assert.throws(() => database.sql.prepare('UPDATE replay_offer_exposures_v1 SET owner=? WHERE owner=?').run('someone-else', owner), /immutable|FOREIGN KEY/);
+            assert.throws(() => database.sql.prepare("INSERT INTO replay_offer_exposures_v1(owner,first_shown_at,last_shown_at) VALUES ('no-assignment','x','x')").run(), /assignment|FOREIGN KEY/);
+            const purge = database.sql.prepare(readFileSync('analytics/replay_offer_retention.sql', 'utf8'));
+            purge.run({ now: new Date(Date.now() + 179 * 86400000).toISOString() });
+            assert.ok(one('SELECT owner FROM replay_offer_exposures_v1 WHERE owner=?', owner), 'Kept inside 180 days');
+            purge.run({ now: new Date(Date.now() + 181 * 86400000).toISOString() });
+            assert.equal(one('SELECT owner FROM replay_offer_exposures_v1 WHERE owner=?', owner), undefined, 'Purged after 180 days');
+            assert.ok(one('SELECT owner FROM replay_offers_v1 WHERE owner=?', owner), 'Purge leaves the assignment');
+        });
         await check('experiment denominator counts every assigned returning GM once, including non-starters', async () => {
             const report = database.sql.prepare(readFileSync('analytics/replay_offer_v1.sql', 'utf8'));
             const prefix = 'denominator-gm-';
@@ -452,7 +480,11 @@ try {
             for (const variant of ['compact', 'itemized']) assert.equal(rows.find(r => r.variant === variant).assigned, variants.filter(v => v === variant).length);
             const immature = report.all({ cutoff: new Date(Date.parse(latest) + 6 * 86400000).toISOString() });
             assert.ok(immature.reduce((n, r) => n + r.assigned, 0) < owners.length, 'Unmatured cohorts are excluded');
-            console.log('EXPERIMENT_FIXTURE ' + JSON.stringify({ assigned: total, starters7d: starts, arms: rows }));
+            for (const owner of owners.slice(0, 10)) await expect('POST', owner, { body: { action: 'replay-offer-event', event: 'shown' } });
+            const withExposure = report.all({ cutoff: new Date(Date.parse(latest) + 7 * 86400000 + 1000).toISOString() });
+            assert.equal(withExposure.reduce((n, r) => n + r.assigned, 0), owners.length, 'Exposure never shrinks the intent-to-treat denominator');
+            assert.equal(withExposure.reduce((n, r) => n + r.exposed, 0), 10);
+            console.log('EXPERIMENT_FIXTURE ' + JSON.stringify({ assigned: total, starters7d: starts, arms: withExposure }));
         });
     await check('daily conditions, aliases and one official attempt are shared', async () => {
         await expect('POST', 'daily-a', { body: newPayload('daily', { team: 'CLE' }) }, 400);

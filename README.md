@@ -58,6 +58,7 @@ erDiagram
     game_runs ||--o{ request_receipts : "deduplicates writes"
     game_runs ||--o| daily_leaderboard_entries : "publishes score"
     game_runs |o--o| replay_offers_v1 : "first replay after assignment"
+    replay_offers_v1 ||--o| replay_offer_exposures_v1 : "browser-reported exposure"
     game_runs {
         text id PK
         text owner "immutable (trigger)"
@@ -90,6 +91,12 @@ erDiagram
         text variant "compact | itemized"
         text assigned_at
         text first_replay_id FK }
+    replay_offer_exposures_v1 { text owner PK
+        text first_shown_at
+        text last_shown_at
+        int shown_count
+        text opened_at
+        text confirmed_at }
     rate_windows { text id PK
         int count
         int expires_at }
@@ -104,6 +111,7 @@ Picks, selections, trades, scouting and all five-season results live inside `gam
 | `game_runs` | `owner` = signed-in user ID | Owner only (`load`, `history`) | Owner only; every update matches `id`, `owner` and `revision` | API filter + trigger `game_runs_fixed_identity` (owner/mode/date cannot change) |
 | `daily_attempts`, `request_receipts`, `daily_leaderboard_entries` | `owner` | Owner; leaderboard is public as alias + team + score | Server only, in the same transaction as the run | Triggers reject a child row whose owner differs from its run's owner |
 | `replay_offers_v1` | `owner` (primary key) | Owner gets only their own variant | Server: one assignment, first replay set once | Trigger rejects linking another owner's run |
+| `replay_offer_exposures_v1` | `owner` (primary key → assignment) | Not exposed by any read endpoint; analysis SQL only | Server, from the owner's own browser events; only if that owner has an assignment | Foreign key + triggers: requires the owner's assignment, owner immutable; purged after 180 days |
 | `daily_challenges`, `rate_windows` | none (shared) | Server | Server | Not user data |
 
 Checked with two signed-in test identities against a completed run. The second identity gets **404** for load, save, pick, scout, board, advance, trade and simulate. The owner's row (state, revision, score) and experiment row are byte-identical afterward (`tests/api.integration.mjs`, check "a second identity cannot read or change…"). Database administrators can still read everything directly. Production identity isolation on the hosted gateway has **not** been reviewed.
@@ -118,7 +126,7 @@ Checked with two signed-in test identities against a completed run. The second i
 | Jump to my pick / Trade | `DraftConsole`, trade desk | `POST action=advance` / `trade` | `advance`, `proposeTrade`/`applyTrade` (Johnson chart) | same |
 | Simulate the next five seasons | `simulate()` loops in batches | `POST action=simulate` | `lib/simulation.ts simulateReplicate` × 256 pairs, `compactReplicate`, `summarizeResults`; score by `scoreIfNeeded` | state + `score`; Daily: `daily_leaderboard_entries` |
 | Read results | `components/redraft/results.tsx`, `pick-outcomes.tsx`, `season-ledger.tsx` | `GET action=load` → `view()` remaps IDs to blind aliases; Daily identities held until 00:00 UTC | `lib/scouting.ts prospectDisclosure` | read-only |
-| Replay offer | `components/redraft/replay-offer.tsx` | `POST action=replay-offer` | — | `INSERT replay_offers_v1` once per returning GM |
+| Replay offer | `components/redraft/replay-offer.tsx` | `POST action=replay-offer`; then `replay-offer-event` (`shown` / `opened` / `confirmed`) | — | `INSERT replay_offers_v1` once per returning GM; upsert `replay_offer_exposures_v1` |
 
 ### 4. The experiment
 
@@ -127,9 +135,9 @@ Checked with two signed-in test identities against a completed run. The second i
 | Who | A signed-in GM with at least one historical run who opens historical setup. New GMs get no assignment. Daily mode never participates. |
 | Assignment | The server draws one random byte and splits at 128 into `compact` or `itemized`. The first successful assignment is stored. Concurrent and repeat requests reuse it. |
 | What differs | Presentation only: `itemized` adds two receipt lines. Price ($0), gameplay, ranking and access are identical. Drafting never waits on the offer. |
-| Exposure | **Not recorded.** Assignment happens when the setup screen requests the offer (intent to treat). The app does not record whether the offer was painted, opened or confirmed. The simulated confirmation lives only in browser state and resets on refresh. |
+| Exposure | **Recorded as a diagnostic since `0003_offer_exposures`.** `shown` = at least half the offer entered the viewport (once per time the setup screen mounts). `opened` = the simulated checkout disclosure was opened. `confirmed` = the $0 confirmation was pressed. The first open and confirm times are kept. These are browser reports, so ad blockers or a closed tab can lose them. The analysis stays intent to treat on assignment. On a 390 px phone the offer starts at 853 px, just below the fold, so expect exposure well below assignment. |
 | Primary metric | Share of assigned GMs whose **first** later historical run starts within 7 days of assignment. The denominator is every assigned GM in matured cohorts (≥ 7 days old), non-starters included, analyzed by original arm. Query: [`analytics/replay_offer_v1.sql`](analytics/replay_offer_v1.sql). |
-| Fixture result | 24 test GMs: 13 compact, 11 itemized; 12 started, 3 of them after day 7 → numerator 9, denominator 24. Each GM counted once even with two replays. Immature cohorts excluded. **This is a test of the query, not user behavior.** |
+| Fixture result | 24 test GMs, randomly split each run; 12 started, 3 of them after day 7 → numerator 9, denominator 24. Each GM counted once even with two replays. Immature cohorts excluded. Recording 10 exposures leaves the denominator at 24. **This is a test of the query, not user behavior.** |
 | Live result | None. No live enrollment has been approved. Planning figure: 1,377 GMs per arm to detect +5 points from a 30 % baseline (80 % power, two-sided 5 %). The baseline is illustrative until a pilot measures it. |
 
 ### 5. Release criteria and where they stand
@@ -148,11 +156,11 @@ Checked with two signed-in test identities against a completed run. The second i
 
 | Question | Current assumption in the code | Evidence needed to decide |
 |---|---|---|
-| What counts as a repeat redraft? | A new **historical** run started by a GM who already has one, after assignment. Resuming a save, starting Daily, or replaying the same request does not count. A second start counts once. | Agree whether a different team or class is required. Agree whether an abandoned start (no first pick) should count. Measure how many repeat starts reach round 1. |
-| Does a repeat need to finish? | No; the metric counts starts. | Completion rates by arm once live, and whether finishers return more often. |
-| Is assignment the right denominator, or exposure? | Assignment (intent to treat), because exposure is not recorded. | Decide whether to log a privacy-reviewed "offer shown" event. That needs a migration and a retention policy, and is out of scope on this branch. |
+| What counts as a repeat redraft? | **Accepted as the working definition (Dec 12):** a new **historical** run started by a GM who already has one, after assignment. Resuming a save, starting Daily, or replaying the same request does not count. A second start counts once. | Agree whether a different team or class is required. Agree whether an abandoned start (no first pick) should count. Measure how many repeat starts reach round 1. |
+| Does a repeat need to finish? | **Accepted (Dec 12):** no; the metric counts starts. Completion is reported as a secondary measure. | Completion rates by arm once live, and whether finishers return more often. |
+| Is assignment the right denominator, or exposure? | **Decided (Dec 12):** assignment stays the denominator; exposure is logged as a diagnostic only. | Exposure share by arm in the pilot. A large gap between arms would be a sample-ratio-style warning, not a reason to switch denominators. |
 | Which metric would justify introducing a paid tier? | None. A $0 pass cannot measure willingness to pay. | A separate consented price test with a real price, refund and cancellation terms, payment reconciliation, and a guardrail on free-play retention. Product sets the minimum conversion × price that covers cost. |
-| How long is a cohort observed? | 7 days after assignment; matured cohorts only. | A pilot showing the time-to-repeat distribution, to confirm 7 days captures most repeats. |
+| How long is a cohort observed? | **Accepted (Dec 12):** 7 days after assignment; matured cohorts only. Revisit after the pilot. | A pilot showing the time-to-repeat distribution, to confirm 7 days captures most repeats. |
 | What blocks enrollment? | Any blocked start, real charge, or isolation regression suspends it. | Monitoring thresholds and an on-call owner. |
 | Who owns the model claims shown to players? | Results say "simulated" and show labeled limits. The model is not cleared. | The statistical gates in section 5. |
 

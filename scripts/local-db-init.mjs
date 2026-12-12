@@ -9,6 +9,7 @@ const migrations = [
   ["table", "game_runs", "drizzle/0000_spotty_patriot.sql"],
   ["table", "replay_offers_v1", "drizzle/0001_replay_offers.sql"],
   ["trigger", "game_runs_fixed_identity", "drizzle/0002_owner_links.sql"],
+  ["table", "replay_offer_exposures_v1", "drizzle/0003_offer_exposures.sql"],
 ];
 const wrangler = "node_modules/wrangler/bin/wrangler.js";
 

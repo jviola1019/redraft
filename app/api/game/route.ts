@@ -35,6 +35,7 @@ const base={id:z.string().uuid(),revision:z.number().int().nonnegative(),request
 const pickId=z.string().regex(/^bp_[a-f0-9]{32}$/);
 const schema=z.discriminatedUnion('action',[
   z.object({action:z.literal('replay-offer')}).strict(),
+  z.object({action:z.literal('replay-offer-event'),event:z.enum(['shown','opened','confirmed'])}).strict(),
   z.object({action:z.literal('new'),requestId:z.string().uuid(),mode:z.enum(['historical','daily']).default('historical'),team:z.string().max(4).optional(),year:z.number().int().refine(value=>years.includes(value)).optional(),seed:z.string().min(1).max(80).optional()}).strict(),
   z.object({action:z.literal('advance'),...base,pace:z.enum(['user','one']).default('user')}).strict(),
   z.object({action:z.literal('pick'),...base,prospectId:pickId}).strict(),
@@ -110,6 +111,15 @@ export async function POST(request:Request){try{
       ON CONFLICT(owner) DO NOTHING`).bind(owner,variant,new Date().toISOString(),owner).run();
     const offer=await db().prepare('SELECT variant FROM replay_offers_v1 WHERE owner=?').bind(owner).first<{variant:string}>();
     return json({variant:offer?.variant??null});
+  }
+  if(payload.action==='replay-offer-event'){
+    // Diagnostics only: never changes assignment, access or price. Ignored for GMs without an assignment.
+    const now=new Date().toISOString(),column=payload.event==='opened'?'opened_at':payload.event==='confirmed'?'confirmed_at':null;
+    const update=column?`${column}=COALESCE(${column},excluded.last_shown_at)`:'last_shown_at=excluded.last_shown_at,shown_count=shown_count+1';
+    const result=await db().prepare(`INSERT INTO replay_offer_exposures_v1(owner,first_shown_at,last_shown_at,shown_count${column?','+column:''})
+      SELECT ?,?,?,1${column?',?':''} WHERE EXISTS (SELECT 1 FROM replay_offers_v1 WHERE owner=?)
+      ON CONFLICT(owner) DO UPDATE SET ${update}`).bind(...(column?[owner,now,now,now,owner]:[owner,now,now,owner])).run();
+    return json({recorded:(result.meta?.changes??0)>0});
   }
   const requestHash=await hash(JSON.stringify(payload));
   const receipt=await db().prepare('SELECT owner,game_id,request_hash FROM request_receipts WHERE id=?').bind(payload.requestId).first<{owner:string;game_id:string;request_hash:string}>();
