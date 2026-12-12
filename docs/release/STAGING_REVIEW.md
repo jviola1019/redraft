@@ -15,3 +15,19 @@ The EA-free staging regression was assessed across eight chronological seasons a
 - The landing, setup and draft-room screens share original pixel stadium artwork with current pick and trade feedback. The novice board distinguishes research from selection, and reduced-motion preferences are respected.
 - The draft-class results allow inspection of a selected player's five modeled seasons, including games, starts, start share and contribution. The view identifies the detailed simulation replicate. Missing measurements are preserved. Daily player-specific trajectories unlock only after reveal.
 - Staging uses a separate private Site and database from the existing live game. The portable source checkout continues to identify the existing live Site. Dated research reports and saved versions refer to their own source hashes.
+
+## December 12, 2026 — staging checklist for the replay-studio branch
+
+Not run yet: it needs staging access, and that requires the owner. Nothing below changes production or billing.
+
+1. **Deploy the reviewed commit.** Deploy the exact head of PR #3 to a staging copy. Compare the served build to that commit by content (a known string in the bundle), not by deployment status.
+2. **Migrate a copy of the data.** Apply `drizzle/0001`–`0003` in order to a copy of the populated database. Before applying `0002`/`0003`, list existing child rows whose owner differs from their run, because the triggers only guard future writes:
+   `SELECT 'receipt', r.id FROM request_receipts r JOIN game_runs g ON g.id=r.game_id WHERE g.owner<>r.owner` (repeat for `daily_attempts`, `daily_leaderboard_entries` and `replay_offers_v1.first_replay_id`). The expected result is zero rows.
+3. **Two real signed-in identities (A, B) through the hosted identity gateway.**
+   - A creates, scouts, picks, saves and simulates a historical run.
+   - B then requests A's run ID with `load`, and sends `save`, `pick`, `scout`, `board`, `advance`, `trade` and `simulate` to it. Every request must return 404, and A's row must be unchanged. This repeats `tests/api.integration.mjs` against the real gateway.
+   - Confirm that a caller cannot add `oai-authenticated-user-*` headers of their own to impersonate another user.
+4. **Experiment wiring.** As a returning GM, open setup twice and confirm the variant is stable. Scroll the offer into view and confirm exactly one `replay_offer_exposures_v1` row with `shown_count` ≥ 1. Confirm that no network request goes anywhere except the app origin.
+5. **Limits.** Time one complete 256-pair simulation and record CPU time per request and stored state size, against the platform limits.
+6. **Retention.** Run `analytics/replay_offer_retention.sql` with `:now` set to today; it should delete nothing. Schedule it before enrollment opens.
+7. **Sign-off.** The owner approves the data retention policy, monitoring owner and sample plan before any live enrollment.
