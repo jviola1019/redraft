@@ -17,7 +17,11 @@ export function ReplayOffer() {
   const [confirmed, setConfirmed] = useState(false);
   const section = useRef<HTMLElement>(null);
   const sent = useRef(new Set<OfferEvent>());
-  const once = (event: OfferEvent) => { if (!sent.current.has(event)) { sent.current.add(event); report(event); } };
+  const once = (event: OfferEvent) => {
+    // Opening or confirming implies the offer was seen; report 'shown' first so one view counts once.
+    if (event !== 'shown' && !sent.current.has('shown')) { sent.current.add('shown'); report('shown'); }
+    if (!sent.current.has(event)) { sent.current.add(event); report(event); }
+  };
   useEffect(() => {
     const controller = new AbortController();
     async function openOffer() {
