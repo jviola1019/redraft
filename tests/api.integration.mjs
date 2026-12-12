@@ -265,6 +265,38 @@ try {
         assert.equal(state.scoutingVersion, bootstrap.methodology.scoutingVersion);
         assert.equal(state.ensembleSize, 256);
     });
+    await check('returning GM assignment and first free replay are account-scoped and idempotent', async () => {
+        const enroll = { body: { action: 'replay-offer' } };
+        assert.equal((await expect('POST','new-free-owner',enroll)).variant, null);
+        const owner = 'returning-free-owner';
+        await expect('POST',owner,{body:newPayload()},201);
+        const [oneOffer,otherOffer] = await Promise.all([expect('POST',owner,enroll),expect('POST',owner,enroll)]);
+        assert.ok(['compact','itemized'].includes(oneOffer.variant));
+        assert.deepEqual(oneOffer,otherOffer);
+        const read = () => one('SELECT first_replay_id FROM replay_offers_v1 WHERE owner=?',owner).first_replay_id;
+        await expect('POST','new-free-owner',{body:newPayload()},201);
+        assert.equal(read(),null);
+        await expect('POST',owner,{body:newPayload('daily')},201);
+        assert.equal(read(),null);
+        const payload = {body:newPayload()};
+        const first = await expect('POST',owner,payload,201);
+        await expect('POST',owner,payload);
+        await expect('POST',owner,{body:newPayload()},201);
+        assert.equal(read(),first.game.id);
+        const report = database.sql.prepare(readFileSync('analytics/replay_offer_v1.sql','utf8'));
+        const assignedAt = one('SELECT assigned_at FROM replay_offers_v1 WHERE owner=?',owner).assigned_at;
+        const cutoff = days => new Date(Date.parse(assignedAt)+days*86400000).toISOString();
+        assert.equal(report.all({cutoff:cutoff(6)}).reduce((n,row)=>n+row.assigned,0),0);
+        const matured = report.all({cutoff:cutoff(7)});
+        assert.equal(matured.length,2);
+        assert.deepEqual(matured.map(row=>[row.assigned,row.started_in_seven_days]).sort(),[[0,0],[1,1]]);
+        const stranger=one('SELECT id FROM game_runs WHERE owner=?','new-free-owner').id;
+        assert.throws(()=>database.sql.prepare('UPDATE replay_offers_v1 SET first_replay_id=? WHERE owner=?').run(stranger,owner),/ownership/);
+        assert.throws(()=>database.sql.prepare('UPDATE game_runs SET owner=? WHERE id=?').run('other',first.game.id),/immutable/);
+        assert.throws(()=>database.sql.prepare('UPDATE request_receipts SET owner=? WHERE game_id=?').run('other',first.game.id),/ownership/);
+        assert.throws(()=>database.sql.prepare('UPDATE daily_attempts SET owner=? WHERE owner=?').run('other',owner),/ownership/);
+        assert.equal(read(),first.game.id);
+    });
     await check('owner isolation, aliases and canonical identifier rejection', async () => {
         await expect('GET', 'other-owner', { action: 'load', id: historical.game.id }, 404);
         await expect('POST', 'other-owner', { body: mutation(historical, 'save') }, 404);

@@ -193,3 +193,50 @@ body:has(.modal-backdrop) .toast{clip-path:inset(50%);pointer-events:none}
 .veteran-outlook table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .veteran-outlook th,.veteran-outlook td{padding:.38rem;text-align:right;border-bottom:1px solid #c4c9ba}
 .veteran-outlook th:first-child{text-align:left}.veteran-outlook caption{text-align:left;font-size:.9rem;margin:.5rem 0}
+
+/* Warm paper, burnt orange and its blue-green complement. */
+.replay-ticket,.season-ledger{--ink:#202e32;--rust:#923a24;--teal:#195459;--paper:#faf6ed;color:var(--ink);background:var(--paper);border:1px solid #b9b2a3;border-radius:12px}
+.replay-ticket{padding:clamp(14px,3vw,24px);margin:20px 0;border-inline-start:5px solid var(--teal)}
+.replay-heading,.replay-lines div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.replay-heading strong,.season-ledger td{font-variant-numeric:tabular-nums}
+.replay-heading strong{font-size:1.65rem;color:var(--teal)}
+.replay-heading h3{margin:.25rem 0;font:600 1.6rem/1.1 Georgia,serif}
+.replay-ticket p{margin:.5rem 0;line-height:1.5}.replay-ticket p:empty{margin:0}
+.replay-lines{margin:12px 0;padding:10px 0;border-block:1px dashed #b9b2a3}
+.replay-lines dd{font-weight:700}
+.replay-ticket summary,.season-ledger summary{cursor:pointer;padding-block:12px;min-height:44px;color:var(--teal);font-weight:700}
+.replay-ticket :focus-visible,.season-ledger :focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.replay-ticket details[open]>p,.season-ledger details[open]>.ledger-body{animation:receipt-in 180ms cubic-bezier(.2,.75,.3,1)}@keyframes receipt-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}}
+.season-ledger{overflow:hidden;margin-bottom:2rem}
+.season-ledger header,.season-ledger details{padding:clamp(16px,3vw,30px)}
+.season-ledger header{background:#f1ebdc}.season-ledger h2{margin:.35em 0;font:600 clamp(2rem,5vw,3.25rem)/1 Georgia,serif;letter-spacing:-.035em}
+.season-ledger header p{max-width:60ch;line-height:1.5}.season-ledger details{padding-block:0;border-top:1px solid #b9b2a3}
+.ledger-controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-top:14px}
+.ledger-controls label{display:grid;gap:4px;font-weight:700}
+.ledger-controls select{min-height:44px;padding:6px;color:#202e32;background:#fffdf8;border:1px solid #736e65;border-radius:5px}
+.season-ledger summary span{color:var(--rust)}
+.season-ledger table{width:100%;border-collapse:collapse;margin:0 0 14px}
+.season-ledger td,.season-ledger th,.season-ledger caption{padding:8px 4px;text-align:left}
+.season-ledger td,.season-ledger th{border-bottom:1px solid #c9c2b5}
+.season-ledger td:last-child,.season-ledger th:last-child{text-align:right}
+.draft-skip{position:fixed;top:8px;left:8px;z-index:120;padding:12px 16px;background:white;color:#202e32;transform:translateY(-160%)}
+.draft-skip:focus{transform:none;outline:3px solid #923a24}
+.welcome{grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.5vw,32px);padding-top:clamp(16px,3vw,40px)}
+.welcome-intro{border-radius:14px;padding:clamp(24px,5vw,72px);text-align:left;background:#132123 linear-gradient(90deg,rgba(10,24,26,.97),rgba(10,24,26,.86) 43%,rgba(10,24,26,.09) 80%);background-image:linear-gradient(90deg,rgba(10,24,26,.98),rgba(10,24,26,.85) 45%,rgba(10,24,26,.12) 80%),url('/art/press-box.webp');background-size:cover;background-position:center;color:#fffaf1}
+.welcome-intro h1{font:500 clamp(2.6rem,6.1vw,6rem)/.98 Georgia,serif;text-transform:none;letter-spacing:-.055em;margin:.32em 0 .25em}
+.welcome-intro h1 span,.welcome-intro>.eyebrow{color:#f4be87}
+.welcome-intro>p,.welcome-intro .welcome-help{color:#f3eade;max-width:42ch;margin-inline:0}
+.welcome-intro>.text-button{color:white}.welcome-actions{justify-content:start;max-width:none;flex-direction:row;margin-inline:0}
+.welcome-actions .btn{border-radius:6px;box-shadow:none}.welcome-actions .btn.primary{background:#ffcd9c;color:#292019;border-color:#ffcd9c}
+.welcome-intro :focus-visible{outline:3px solid white;outline-offset:4px}
+.welcome-scene,.welcome-steps{width:100%;max-width:none;margin:0}
+.welcome-steps>div{padding:clamp(10px,1.75vw,22px);grid-template-columns:22px 1fr}
+.welcome-steps strong{font-size:1rem}.welcome-steps span{font-size:.85rem;grid-column:2}
+.round-track{grid-column:1/-1;display:flex;align-items:center;gap:5px;font-size:12px;font-variant-numeric:tabular-nums}.round-track span{margin-right:4px}
+.round-track b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f1eddf;color:#37504e}
+.round-track [data-phase=current]{background:#184c50;color:white;outline:2px solid #184c50;outline-offset:1px}
+.round-track [data-phase=finished]{background:#c8dad0}
+.season-ledger header{background-image:url('/art/almanac.webp');background-size:104px;background-repeat:no-repeat;background-position:right 24px top 24px;padding-right:155px}
+@media(max-width:600px){.welcome-intro{background-position:60% center;background-image:linear-gradient(90deg,rgba(10,24,26,.96),rgba(10,24,26,.75)),url('/art/press-box.webp')}.welcome-actions{flex-direction:column}.welcome-steps>div{display:block}.welcome-steps svg{display:block;margin-bottom:6px}.welcome-steps span{display:block}.season-ledger header{background-image:none;padding-right:16px}}
+.welcome-actions .btn:not(.primary){color:#173b3f;background:#fff8ee;border-color:#466264}
+@media(max-width:600px){.topbar .mainnav{display:none}.topbar{height:auto;min-height:60px;padding-block:10px}}

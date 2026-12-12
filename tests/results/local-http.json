@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-20T01:54:47.592Z",
+  "at": "2026-12-12T04:52:55.244Z",
   "status": "passed",
   "checks": [
     "unauthenticated 401",
@@ -7,6 +7,6 @@
     "real bootstrap and local D1",
     "new game, scouting transaction, persistent reload"
   ],
-  "durationMs": 12108,
+  "durationMs": 12785,
   "limitation": "HTTP and server rendering only; does not replace a browser or physical iPhone test."
 }

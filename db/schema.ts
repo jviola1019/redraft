@@ -31,3 +31,11 @@ export const receipts = sqliteTable('request_receipts', {
 export const rateWindows = sqliteTable('rate_windows', {
   id: text('id').primaryKey(), count: integer('count').notNull().default(0), expiresAt: integer('expires_at').notNull(),
 },t=>[index('rate_expiry').on(t.expiresAt)]);
+
+// One assignment per returning GM for the first replay presentation experiment.
+export const replayOffers = sqliteTable('replay_offers_v1', {
+  owner: text('owner').primaryKey(),
+  variant: text('variant', { enum: ['compact', 'itemized'] }).notNull(),
+  assignedAt: text('assigned_at').notNull(),
+  firstReplayId: text('first_replay_id').references(() => gameRuns.id),
+}, t => [check('replay_variant', sql`${t.variant} IN ('compact','itemized')`)]);

@@ -1,7 +1,7 @@
 {
-  "executedAt": "2026-11-20T03:04:14.605Z",
+  "executedAt": "2026-12-12T04:56:41.284Z",
   "runtime": {
-    "node": "v24.22.3",
+    "node": "v24.24.0",
     "os": "linux",
     "architecture": "x64",
     "cpu": "AMD EPYC 9V74 80-Core Processor"
@@ -74,15 +74,17 @@
     }
   ],
   "migrations": [
-    "0000_spotty_patriot.sql"
+    "0000_spotty_patriot.sql",
+    "0001_replay_offers.sql",
+    "0002_owner_links.sql"
   ],
   "sourceHashes": {
-    "app/api/game/route.ts": "062855594a0b8a2001793384878afda9689b8666348753932920bdff4694d513",
-    "lib/scouting.ts": "751b61f9f77e62c64e1623831dc75144b48d691f63497eb78298a978e63b6ca8",
+    "app/api/game/route.ts": "a17833874d465d6923bf27d36e04bcca9f4242dfd15a94b460820abc431ceb90",
+    "lib/scouting.ts": "8b1939b395dde91a8b35c18240b111a1e89011f0f275122e5830098f7078c246",
     "lib/score-sensitivity.ts": "50ef32aa6ca1f57b227c7b5559c8bd300c2bd199268c60aab4256bec82b453c9",
     "lib/engine.ts": "3ccb1d7fda59fa60ea691e154a89776896b24b347ec6ec2c2a596686e7cb3918",
     "lib/simulation.ts": "e03f6afab57ae9c5288eaa343e58a9f977e2dee51c73ab77f06cdf6d75ac49ca",
-    "lib/server-data.ts": "0ede48d68b376a2ad5adb3633680bfa0f067e3a2469aeff3d3b10338fb556be3",
+    "lib/server-data.ts": "f53b5acb87b6b65d4c29edd25ff03fb3c1a2d29e1be06201e73c83c36979592f",
     "analytics/model.json": "d75e7f84b2e4190ed3a93d8cd5373f9861346993f5e8d50252d98cb7e58e70f0",
     "analytics/cpu-position-capital-v1.json": "a871357b55b4ac780f2eb63a12980610b49666b146dae11f8eeeb94e63aac971",
     "analytics/five_year_strict_2018.json": "a717e2d683ab57c8f79f963d672598810593bae69945c8d00db82857d6c647e1",
@@ -90,7 +92,7 @@
     "data/clean/team_context_2018.json": "a2667b83e75fc20afb9318c362cfa1a28745e2db4d7864084533a19294497301",
     "data/clean/team_context_source_manifest.json": "776ef8fd8b8200e9b9946e3ed014bd76061fc63586005d96142bf83f7656ec18",
     "data/processed/scenario-coverage.json": "0d42970e685e510b6554c7fea7675e7f3a5aecb525aabb1c6b7e155ec0058ca3",
-    "tests/api.integration.mjs": "42e34119bc455132c5bfae77f19dc65430e6d3c33e4488405f3084ca78bc4e12",
+    "tests/api.integration.mjs": "be134b58ec6395137106a4bc6e8da58eaa785385e545369dc481eb04464653a9",
     "data/processed/scenario-2018.json": "b7895eef7862ccfb45cff5f2f4b6e347abd809c1905ed274883d55cc237f59d8",
     "data/processed/scenario-2019.json": "88ef4b175bfc7ddf8c2d32541b1b8371836f09f6e961f4bb8a36b0db0bf5f28c",
     "data/processed/scenario-2020.json": "527ff4f9770199052a6405d9d56cf503f150b998dddbcfbd947e686c060b624b",
@@ -108,15 +110,17 @@
     "analytics/model-2024.json": "1c4b07f22dc40575623920f108335d8990c07a53511db5e0c6bd740398102e9d",
     "analytics/model-2025.json": "4b753663702af949cc2474da986eadbe1e23966ce58778928590353c0f774397",
     "analytics/model-2026.json": "a4380ba61137af8813883ec3b021acfb73ee755fd51fdef1004d9f68d25f8ad4",
-    "drizzle/0000_spotty_patriot.sql": "c1647856b8b5266e73145bdbe68e46a4ef68e6c13b97e39a817faf976866c497"
+    "drizzle/0000_spotty_patriot.sql": "c1647856b8b5266e73145bdbe68e46a4ef68e6c13b97e39a817faf976866c497",
+    "drizzle/0001_replay_offers.sql": "083e218193eb92d3fe053a1cf26b629138b750dec78eb112e82de1f082805ab1",
+    "drizzle/0002_owner_links.sql": "24b110303f9e399362c3ab65085db9c34cc82760d7c605c1bcaa64a109a3f7a3"
   },
   "finalHashes": {
-    "app/api/game/route.ts": "062855594a0b8a2001793384878afda9689b8666348753932920bdff4694d513",
-    "lib/scouting.ts": "751b61f9f77e62c64e1623831dc75144b48d691f63497eb78298a978e63b6ca8",
+    "app/api/game/route.ts": "a17833874d465d6923bf27d36e04bcca9f4242dfd15a94b460820abc431ceb90",
+    "lib/scouting.ts": "8b1939b395dde91a8b35c18240b111a1e89011f0f275122e5830098f7078c246",
     "lib/score-sensitivity.ts": "50ef32aa6ca1f57b227c7b5559c8bd300c2bd199268c60aab4256bec82b453c9",
     "lib/engine.ts": "3ccb1d7fda59fa60ea691e154a89776896b24b347ec6ec2c2a596686e7cb3918",
     "lib/simulation.ts": "e03f6afab57ae9c5288eaa343e58a9f977e2dee51c73ab77f06cdf6d75ac49ca",
-    "lib/server-data.ts": "0ede48d68b376a2ad5adb3633680bfa0f067e3a2469aeff3d3b10338fb556be3",
+    "lib/server-data.ts": "f53b5acb87b6b65d4c29edd25ff03fb3c1a2d29e1be06201e73c83c36979592f",
     "analytics/model.json": "d75e7f84b2e4190ed3a93d8cd5373f9861346993f5e8d50252d98cb7e58e70f0",
     "analytics/cpu-position-capital-v1.json": "a871357b55b4ac780f2eb63a12980610b49666b146dae11f8eeeb94e63aac971",
     "analytics/five_year_strict_2018.json": "a717e2d683ab57c8f79f963d672598810593bae69945c8d00db82857d6c647e1",
@@ -124,7 +128,7 @@
     "data/clean/team_context_2018.json": "a2667b83e75fc20afb9318c362cfa1a28745e2db4d7864084533a19294497301",
     "data/clean/team_context_source_manifest.json": "776ef8fd8b8200e9b9946e3ed014bd76061fc63586005d96142bf83f7656ec18",
     "data/processed/scenario-coverage.json": "0d42970e685e510b6554c7fea7675e7f3a5aecb525aabb1c6b7e155ec0058ca3",
-    "tests/api.integration.mjs": "42e34119bc455132c5bfae77f19dc65430e6d3c33e4488405f3084ca78bc4e12",
+    "tests/api.integration.mjs": "be134b58ec6395137106a4bc6e8da58eaa785385e545369dc481eb04464653a9",
     "data/processed/scenario-2018.json": "b7895eef7862ccfb45cff5f2f4b6e347abd809c1905ed274883d55cc237f59d8",
     "data/processed/scenario-2019.json": "88ef4b175bfc7ddf8c2d32541b1b8371836f09f6e961f4bb8a36b0db0bf5f28c",
     "data/processed/scenario-2020.json": "527ff4f9770199052a6405d9d56cf503f150b998dddbcfbd947e686c060b624b",
@@ -142,101 +146,108 @@
     "analytics/model-2024.json": "1c4b07f22dc40575623920f108335d8990c07a53511db5e0c6bd740398102e9d",
     "analytics/model-2025.json": "4b753663702af949cc2474da986eadbe1e23966ce58778928590353c0f774397",
     "analytics/model-2026.json": "a4380ba61137af8813883ec3b021acfb73ee755fd51fdef1004d9f68d25f8ad4",
-    "drizzle/0000_spotty_patriot.sql": "c1647856b8b5266e73145bdbe68e46a4ef68e6c13b97e39a817faf976866c497"
+    "drizzle/0000_spotty_patriot.sql": "c1647856b8b5266e73145bdbe68e46a4ef68e6c13b97e39a817faf976866c497",
+    "drizzle/0001_replay_offers.sql": "083e218193eb92d3fe053a1cf26b629138b750dec78eb112e82de1f082805ab1",
+    "drizzle/0002_owner_links.sql": "24b110303f9e399362c3ab65085db9c34cc82760d7c605c1bcaa64a109a3f7a3"
   },
   "sourceChangedDuringRun": false,
   "cases": [
     {
       "name": "five-year donor labels precede the draft and do not claim independent validation",
       "status": "passed",
-      "durationMs": 0.45
+      "durationMs": 0.54
     },
     {
       "name": "auth, CSRF, strict schema and body-size limits",
       "status": "passed",
-      "durationMs": 17.85
+      "durationMs": 20.43
     },
     {
       "name": "versioned creation and request replay",
       "status": "passed",
-      "durationMs": 51.39
+      "durationMs": 62.49
+    },
+    {
+      "name": "returning GM assignment and first free replay are account-scoped and idempotent",
+      "status": "passed",
+      "durationMs": 170.36
     },
     {
       "name": "owner isolation, aliases and canonical identifier rejection",
       "status": "passed",
-      "durationMs": 55.27
+      "durationMs": 51.25
     },
     {
       "name": "group scouting costs once and preserves blind ranges",
       "status": "passed",
-      "durationMs": 50.71
+      "durationMs": 54.07
     },
     {
       "name": "stale revision and concurrent CAS cannot lose updates",
       "status": "passed",
-      "durationMs": 42.76
+      "durationMs": 40.42
     },
     {
       "name": "counteroffers and accepted trades conserve ownership",
       "status": "passed",
-      "durationMs": 59.39
+      "durationMs": 59.46
     },
     {
       "name": "historical full draft, reveal and persisted recovery",
       "status": "passed",
-      "durationMs": 579.49
+      "durationMs": 565.36
     },
     {
       "name": "retired source versions allow review but block mutations",
       "status": "passed",
-      "durationMs": 34.98
+      "durationMs": 32.13
     },
     {
       "name": "historical 256-pair simulation survives a database reopen",
       "status": "passed",
-      "durationMs": 13145.53
+      "durationMs": 14078.42
     },
     {
       "name": "daily conditions, aliases and one official attempt are shared",
       "status": "passed",
-      "durationMs": 56.32
+      "durationMs": 65.09
     },
     {
       "name": "identical daily decisions yield identical seven-round drafts",
       "status": "passed",
-      "durationMs": 860.48
+      "durationMs": 847.3
     },
     {
       "name": "daily 256-pair results remain blind with immutable server scores",
       "status": "passed",
-      "durationMs": 26911.45
+      "durationMs": 27788.75
     },
     {
       "name": "UTC rollover closes old attempts and reveals completed draft identities",
       "status": "passed",
-      "durationMs": 95.13
+      "durationMs": 108.5
     },
     {
       "name": "saved drafts and daily challenges retain their supported engine version",
       "status": "passed",
-      "durationMs": 57.82
+      "durationMs": 77.13
     },
     {
       "name": "frozen daily versions and rate limits are enforced",
       "status": "passed",
-      "durationMs": 1.33
+      "durationMs": 1.69
     },
     {
       "name": "all registered scenarios use exact bundles through draft, simulation, and reload",
       "status": "passed",
-      "durationMs": 4628.33
+      "durationMs": 5512.57
     }
   ],
-  "passed": 17,
+  "passed": 18,
   "failed": 0,
-  "requests": 462,
-  "maximumResponseBytes": 1953052,
-  "durationMs": 46658.387599,
+  "requests": 471,
+  "maximumResponseBytes": 1952718,
+  "durationMs": 49544.962071,
   "limitations": [
     "Does not establish Safari/WebKit behavior or production Worker CPU limits.",
     "Synthetic identities and disposable SQLite database are isolated test fixtures."

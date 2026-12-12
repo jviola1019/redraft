@@ -327,23 +327,25 @@
     }
   ],
   "performance": {
-    "draftMilliseconds": 142.59945300000004,
-    "simulationMilliseconds": 11420.305685,
-    "millisecondsPerPairedFiveSeasonReplicate": 44.61056908203125,
+    "draftMilliseconds": 210.05621199999996,
+    "simulationMilliseconds": 11609.77188,
+    "millisecondsPerPairedFiveSeasonReplicate": 45.35067140625,
     "hardware": {
       "platform": "linux",
       "arch": "x64",
       "cpu": "AMD EPYC 9V74 80-Core Processor",
       "logicalCpus": 9,
-      "memoryBytes": 10451427328,
-      "node": "v24.22.3"
+      "memoryBytes": 10451402752,
+      "node": "v24.24.0"
     }
   },
   "sourceHashes": {
     "lib/engine.ts": "3ccb1d7fda59fa60ea691e154a89776896b24b347ec6ec2c2a596686e7cb3918",
     "lib/simulation.ts": "e03f6afab57ae9c5288eaa343e58a9f977e2dee51c73ab77f06cdf6d75ac49ca",
-    "lib/scouting.ts": "751b61f9f77e62c64e1623831dc75144b48d691f63497eb78298a978e63b6ca8",
-    "lib/server-data.ts": "0ede48d68b376a2ad5adb3633680bfa0f067e3a2469aeff3d3b10338fb556be3",
+    "lib/scouting.ts": "8b1939b395dde91a8b35c18240b111a1e89011f0f275122e5830098f7078c246",
+    "lib/server-data.ts": "f53b5acb87b6b65d4c29edd25ff03fb3c1a2d29e1be06201e73c83c36979592f",
+    "lib/historical-draft-evidence.ts": "82e22cfacb416771196b61d134a70098940a1ed1d2cb37353e4c9bfc8c67ccb9",
+    "data/clean/historical_compensatory_slots.json": "1e4144002bac1b50d732cc548dfc666d593b2f6c2c97af553c7571ea92f9ff46",
     "analytics/cpu-position-capital-v1.json": "a871357b55b4ac780f2eb63a12980610b49666b146dae11f8eeeb94e63aac971",
     "analytics/model.json": "d75e7f84b2e4190ed3a93d8cd5373f9861346993f5e8d50252d98cb7e58e70f0",
     "analytics/five_year_strict_2018.json": "a717e2d683ab57c8f79f963d672598810593bae69945c8d00db82857d6c647e1",

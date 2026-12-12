@@ -1,10 +1,8 @@
-> The [latest fixture and Pages review](docs/release/FIXTURE_REVIEW.md) supersedes the earlier CPU, test and delivery status below.
-
-> **November 19 review build.** Playable research alpha covering 2018–2026. The frozen audit passed structural verification and recorded 40 passing, six failing and seven unsupported statistical checks. [Results, experiments and release limits](docs/release/CURRENT_RELEASE.md).
-
 # REDRAFT — The NFL Draft Time Machine
 
-Draft the past. Rewrite the future.
+[Review plan, runtime ERD and implementation map](docs/release/REPLAY_STUDIO.md) · [Statistical gate ledger](analytics/STATISTICAL_GATES.md) · [Complete example outcome](examples/cle-2018-season-book.json.gz)
+
+Take over a franchise, draft seven rounds and compare two versions of the next five seasons. On this review branch, returning players can preview a simulated $0 pass. Historical replays remain unlimited. A/B assignment changes the presentation of that offer. It has no effect on gameplay, rankings or price.
 
 REDRAFT is a playable **research alpha**, with exactly two modes: historical drafting and a shared UTC daily challenge. Both use the same seven-round draft, scouting, trade and five-season simulation engine. It is not a completed or statistically cleared production release.
 
@@ -13,7 +11,7 @@ REDRAFT is a playable **research alpha**, with exactly two modes: historical dra
 Use Node 24 and pnpm 11.25.0. No paid API key or Cloudflare account is required for local play.
 
 ```sh
-git clone https://github.com/jviola1019/redraft.git
+git clone --branch review/replay-studio https://github.com/jviola1019/redraft.git
 cd redraft
 pnpm install --frozen-lockfile
 pnpm run build
@@ -26,11 +24,11 @@ Open `http://127.0.0.1:5173/signin-with-chatgpt?return_to=%2F`. This is a loopba
 ## What is implemented
 
 - Real recorded prospects and draft slots, with explicit per-year source/cutoff metadata.
-- Anonymous shared scouting profiles, explanations for beginners, and post-draft identity disclosure. Daily identities remain hidden until the challenge closes at midnight UTC.
+- Anonymous shared scouting profiles and explanations for beginners. Historical selections reveal individually as they are drafted. Daily identities remain hidden until the challenge closes at midnight UTC.
 - CPU selections, current-year pick trading, persistent saves and reproducible keyed random streams.
 - Paired historical-baseline and alternate five-season league simulations, plus completed actual-history comparisons. Unobserved actual outcomes remain null.
 - Historical 12/14-team playoff formats, reseeding and score-level tiebreak criteria.
-- Original SVG pixel football graphics driven by application state, with reduced-motion styling.
+- An illustrated press-box entry, numbered round tracker, reduced-motion transitions and a season book with keyboard-operable score tables.
 
 The app lists enabled scenarios; [the coverage manifest](data/processed/scenario-coverage.json) records source limitations. A dataset existing on disk is not a claim that its forecasts are calibrated.
 
@@ -40,7 +38,30 @@ The original release criteria remain unmet. Quarterback tail uncertainty, scorin
 
 Eligibility is restricted to verified/source-recorded combine participants or invitees, not every draft-eligible player. The actual historical baseline includes additional reference-only players. These unequal pools limit decision comparisons. Original publication timestamps are incomplete. Full net-touchdown tiebreaks, detailed overtime, contracts and future-pick trades are not implemented.
 
-[Hosted implementation checks](https://github.com/jviola1019/redraft/actions/runs/43327098570) passed, including Chromium and WebKit on desktop and iPhone-sized emulated viewports. Scouting, dialog dismissal and save/reload passed without runtime errors or horizontal overflow. Local Chromium remains blocked by environment socket restrictions. Neither emulation nor these smoke checks certify a physical iPhone, complete accessibility, the entire browser gameplay journey or visual quality. No approved visual-regression baseline or human recognition study exists.
+Browser checks cover four viewport sizes plus complete Historical and Daily journeys in mobile emulation. Physical iPhone, assistive-technology review and production authorization checks are separate acceptance items. [Current verification](docs/release/REPLAY_VERIFICATION.md)
+
+[Phone entry](tests/results/browser-full-run/press-box-phone.png) · [Season book](tests/results/browser-full-run/season-book.png) · [Simulated pass](tests/results/browser-full-run/replay-pass.png)
+
+## Business analyst review
+
+| Question for the product review | Current answer or decision owner |
+| --- | --- |
+| Who benefits from a second historical draft? | A returning GM comparing a different class, franchise or draft strategy. Save and resume remains available separately. |
+| Can a player finish or repeat without entering payment information? | Yes. Both variants are free. The simulated confirmation is optional, takes no card details and creates no subscription. |
+| How will we know whether the itemized offer helps? | Compare seven-day repeat starts per assigned returning GM, including non-starters. Product owns the baseline, sample target and launch window. [Experiment protocol](docs/release/REPLAY_STUDIO.md) |
+| What would justify charging? | A separate price and demand study, an approved refund and cancellation policy, and working payment reconciliation. A free-pass conversion cannot answer this question. |
+| What can a player verify about a result? | Inspect a named team's week-by-week scores in either world. Download the saved outcomes after disclosure. Replicate zero has full game and player detail. |
+| Who can see a private save or change a score? | Authenticated owners can request supported actions for their saves. The server computes scores. Daily ranking exposes an alias, team and score. |
+| What evidence blocks a calibrated forecast claim? | Six failed and seven unsupported statistical gates, including QB interval coverage, scoring distributions and insufficient data to establish causal player impact. |
+
+## One reproducible result
+
+The CLE 2018 example uses seed `season-book-v1`, the production CPU policy, 256 selections and 15 trades across the league. In the featured alternate timeline Cleveland went 6–10, 9–7, 5–11, 7–10 and 10–7. Across all 256 paired simulations it averaged **0.015625 extra wins over five seasons**, with a Monte Carlo standard error of **0.21229 wins**. That observed mean is too small to distinguish from Monte Carlo noise. The model's decision score was **50/100**.
+
+```sh
+node scripts/replay-example.mjs > replay.json
+gzip -dc examples/cle-2018-season-book.json.gz | cmp - replay.json
+```
 
 ## Reproduce checks
 

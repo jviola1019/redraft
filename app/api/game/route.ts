@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers';
 import { z } from 'zod';
 import { HttpError, readJsonBody } from '@/lib/request-body';
 import { getChatGPTUser } from '@/app/chatgpt-auth';
-import { dataset, models, scoutingPolicy, teamContexts, teamContextMetadata, selectedTeamContext, getScenario, years, coverage } from '@/lib/server-data';
+import { dataset, models, teamContexts, teamContextMetadata, getScenario, years, coverage } from '@/lib/server-data';
 import { createGame, advance, scout, select, setBoard, proposeTrade, applyTrade, validateGame, random, rankLeaderboard, supportsEngineVersion, RULE_VERSION, SCORING_VERSION, ENSEMBLE_SIZE } from '@/lib/engine';
 import { simulateReplicate, compactReplicate, summarizeResults } from '@/lib/simulation';
 import { aliasCatalog, prospectDisclosure, BLIND_POLICY_VERSION, type AliasCatalog } from '@/lib/scouting';
@@ -34,6 +34,7 @@ async function limited(owner:string){
 const base={id:z.string().uuid(),revision:z.number().int().nonnegative(),requestId:z.string().uuid()};
 const pickId=z.string().regex(/^bp_[a-f0-9]{32}$/);
 const schema=z.discriminatedUnion('action',[
+  z.object({action:z.literal('replay-offer')}).strict(),
   z.object({action:z.literal('new'),requestId:z.string().uuid(),mode:z.enum(['historical','daily']).default('historical'),team:z.string().max(4).optional(),year:z.number().int().refine(value=>years.includes(value)).optional(),seed:z.string().min(1).max(80).optional()}).strict(),
   z.object({action:z.literal('advance'),...base,pace:z.enum(['user','one']).default('user')}).strict(),
   z.object({action:z.literal('pick'),...base,prospectId:pickId}).strict(),
@@ -90,7 +91,7 @@ export async function GET(request:Request){try{
   const [history,leaders,attempt]=await Promise.all([
     db().prepare('SELECT id,team,year,mode,status,updated_at AS updatedAt,score FROM game_runs WHERE owner=? ORDER BY updated_at DESC LIMIT 30').bind(owner).all(),
     db().prepare('SELECT alias,score,team FROM daily_leaderboard_entries WHERE date=? ORDER BY score DESC,created_at ASC LIMIT 100').bind(daily.date).all(),
-    db().prepare('SELECT a.game_id,g.status FROM daily_attempts a JOIN game_runs g ON g.id=a.game_id WHERE a.owner=? AND a.date=?').bind(owner,daily.date).first<{game_id:string;status:string}>(),
+    db().prepare('SELECT a.game_id,g.status FROM daily_attempts a JOIN game_runs g ON g.id=a.game_id AND g.owner=a.owner WHERE a.owner=? AND a.date=?').bind(owner,daily.date).first<{game_id:string;status:string}>(),
   ]);
   const leaderboard=rankLeaderboard(leaders.results as {alias:string;score:number;team:string}[]);
   if(action==='leaderboard')return json({leaderboard});if(action==='history')return json({history:history.results});
@@ -102,6 +103,14 @@ export async function GET(request:Request){try{
 }catch(error){return failure(error);}}
 export async function POST(request:Request){try{
   const owner=await identity();const payload=schema.parse(await readJsonBody(request));await limited(owner);
+  if(payload.action==='replay-offer'){
+    const variant=crypto.getRandomValues(new Uint8Array(1))[0]<128?'compact':'itemized';
+    await db().prepare(`INSERT INTO replay_offers_v1(owner,variant,assigned_at)
+      SELECT ?,?,? WHERE EXISTS (SELECT 1 FROM game_runs WHERE owner=? AND mode='historical')
+      ON CONFLICT(owner) DO NOTHING`).bind(owner,variant,new Date().toISOString(),owner).run();
+    const offer=await db().prepare('SELECT variant FROM replay_offers_v1 WHERE owner=?').bind(owner).first<{variant:string}>();
+    return json({variant:offer?.variant??null});
+  }
   const requestHash=await hash(JSON.stringify(payload));
   const receipt=await db().prepare('SELECT owner,game_id,request_hash FROM request_receipts WHERE id=?').bind(payload.requestId).first<{owner:string;game_id:string;request_hash:string}>();
   if(receipt){if(receipt.owner!==owner||receipt.request_hash!==requestHash)throw new HttpError(409,'Request identifier was already used for another action.');const row=await run(owner,receipt.game_id);const game=unpack(row);await scoreIfNeeded(row,game);return json(await view(game));}
@@ -120,6 +129,9 @@ export async function POST(request:Request){try{
     const now=createdAt.toISOString();const game:StoredGame={...createGame({id:crypto.randomUUID(),team:config?.team??payload.team,year,seed:config?.seed??payload.seed??token(),mode:payload.mode,now,modelVersion:String(models.version),engineVersion:config && supportsEngineVersion(config.engineVersion) ? config.engineVersion : undefined},dataset),blindSalt:config?.blindSalt??token(),scoutingVersion:BLIND_POLICY_VERSION};
     const statements=[db().prepare('INSERT INTO game_runs (id,owner,mode,challenge_date,team,year,status,revision,state,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)').bind(game.id,owner,game.mode,config?.date??null,game.team,game.year,game.status,0,JSON.stringify(game),now,now),db().prepare('INSERT INTO request_receipts (id,owner,game_id,request_hash,created_at) VALUES (?,?,?,?,?)').bind(payload.requestId,owner,game.id,requestHash,now)];
     if(config)statements.push(db().prepare('INSERT INTO daily_attempts (id,owner,date,game_id,created_at) VALUES (?,?,?,?,?)').bind(crypto.randomUUID(),owner,config.date,game.id,now));
+    if(game.mode==='historical')statements.push(db().prepare(
+      'UPDATE replay_offers_v1 SET first_replay_id=? WHERE owner=? AND first_replay_id IS NULL'
+    ).bind(game.id,owner));
     try{await db().batch(statements);}catch{throw new HttpError(409,'Another request created this draft. Refresh your saved drafts.');}
     return json(await view(game),201);
   }

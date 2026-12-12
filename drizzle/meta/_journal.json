@@ -8,6 +8,20 @@
       "when": 1793639222236,
       "tag": "0000_spotty_patriot",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797050704202,
+      "tag": "0001_replay_offers",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797051057496,
+      "tag": "0002_owner_links",
+      "breakpoints": true
     }
   ]
 }

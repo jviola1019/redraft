@@ -1,14 +1,100 @@
 {
-  "at": "2026-11-20T01:34:57.544Z",
+  "at": "2026-12-12T05:01:09.635Z",
   "engine": "chromium",
-  "executablePath": "/usr/bin/chromium",
+  "executablePath": "/tmp/chromium",
   "baseUrl": "http://127.0.0.1:4173",
   "results": [
     {
       "engine": "chromium",
-      "stage": "browser launch",
-      "status": "failed",
-      "message": "browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-df1ymg --remote-debugging-pipe --no-startup-window\n<launched> pid=25\n[pid=25][err] /usr/bin/chromium: 9: [: 5225713664: unexpected operator\n[pid=25][err] [25:25:1120/013457.533167:FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)\n[pid=25][err] [1120/013457.533452:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)\nCall log:\n\u001b[2m  - <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-df1ymg --remote-debugging-pipe --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=25\u001b[22m\n\u001b[2m  - [pid=25][err] /usr/bin/chromium: 9: [: 5225713664: unexpected operator\u001b[22m\n\u001b[2m  - [pid=25][err] [25:25:1120/013457.533167:FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)\u001b[22m\n\u001b[2m  - [pid=25][err] [1120/013457.533452:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)\u001b[22m\n\u001b[2m  - [pid=25] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=25] <kill>\u001b[22m\n\u001b[2m  - [pid=25] <will force kill>\u001b[22m\n\u001b[2m  - [pid=25] <process did exit: exitCode=null, signal=SIGABRT>\u001b[22m\n\u001b[2m  - [pid=25] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=25] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=25] <gracefully close end>\u001b[22m\n"
+      "viewport": "desktop",
+      "navigation": {
+        "domContentLoadedMs": 62,
+        "loadMs": 73
+      },
+      "status": "passed",
+      "durationMs": 9857,
+      "checks": [
+        "new historical draft",
+        "scouting",
+        "profile dialog inside viewport",
+        "dialog focus",
+        "keyboard dismissal",
+        "confirmed user selection",
+        "CPU progression to next user pick",
+        "save/reload preserves draft progress",
+        "entry animation completes",
+        "no horizontal overflow",
+        "no browser errors"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "viewport": "phone",
+      "navigation": {
+        "domContentLoadedMs": 69,
+        "loadMs": 79
+      },
+      "status": "passed",
+      "durationMs": 3402,
+      "checks": [
+        "new historical draft",
+        "scouting",
+        "profile dialog inside viewport",
+        "dialog focus",
+        "keyboard dismissal",
+        "confirmed user selection",
+        "CPU progression to next user pick",
+        "save/reload preserves draft progress",
+        "entry animation completes",
+        "no horizontal overflow",
+        "no browser errors"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "viewport": "narrow-phone",
+      "navigation": {
+        "domContentLoadedMs": 76,
+        "loadMs": 84
+      },
+      "status": "passed",
+      "durationMs": 2844,
+      "checks": [
+        "new historical draft",
+        "scouting",
+        "profile dialog inside viewport",
+        "dialog focus",
+        "keyboard dismissal",
+        "confirmed user selection",
+        "CPU progression to next user pick",
+        "save/reload preserves draft progress",
+        "entry animation completes",
+        "no horizontal overflow",
+        "no browser errors"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "viewport": "tablet",
+      "navigation": {
+        "domContentLoadedMs": 90,
+        "loadMs": 95
+      },
+      "status": "passed",
+      "durationMs": 4828,
+      "checks": [
+        "new historical draft",
+        "scouting",
+        "profile dialog inside viewport",
+        "dialog focus",
+        "keyboard dismissal",
+        "confirmed user selection",
+        "CPU progression to next user pick",
+        "save/reload preserves draft progress",
+        "entry animation completes",
+        "no horizontal overflow",
+        "no browser errors"
+      ]
     }
   ],
   "limitation": "Phone viewport/device emulation is not a physical iPhone test. Screenshots require human review; no approved visual regression baseline exists."

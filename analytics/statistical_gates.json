@@ -1,6 +1,6 @@
 {
   "version": "research-release-gates-2026-11-04-v1",
-  "asOf": "2026-11-20",
+  "asOf": "2026-12-12",
   "policy": {
     "version": "research-release-gates-2026-11-04-v1",
     "minimumDonorsPerConditionalStratum": 10,
@@ -103,8 +103,8 @@
       "scope": "evidence-integrity",
       "requirement": "Exact audit matches source artifact",
       "evidence": {
-        "evaluated": "0ede48d68b376a2ad5adb3633680bfa0f067e3a2469aeff3d3b10338fb556be3",
-        "current": "0ede48d68b376a2ad5adb3633680bfa0f067e3a2469aeff3d3b10338fb556be3"
+        "evaluated": "f53b5acb87b6b65d4c29edd25ff03fb3c1a2d29e1be06201e73c83c36979592f",
+        "current": "f53b5acb87b6b65d4c29edd25ff03fb3c1a2d29e1be06201e73c83c36979592f"
       }
     },
     {
