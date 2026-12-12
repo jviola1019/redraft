@@ -4,6 +4,8 @@ Both research candidates passed their implementation checks. Neither met all pub
 
 The historical research suite passed 23 tests after restoring all 30 inputs from the original manifest. The analytics suite passed 61 tests, including checks that changing future outcomes leaves earlier forecasts identical and that the two scoring models use identical control draws. The conditioned and mature QB suites passed three and five tests respectively.
 
+The local 22-step release audit completed with zero source drift. All 21 steps before the statistical release decision passed. The decision returned exit 2 with 40 passes, six failures and seven unsupported checks. The four team-level distribution failures share the same league scoring baseline.
+
 ## NFL scoring
 
 Each game has 4,096 paired simulations. The control uses the same draws as the existing score benchmark. Lower scores are better for both metrics. CRPS measures the error of the entire predictive distribution. The Brier score measures the squared error of the probability that either team is shut out.
