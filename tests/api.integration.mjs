@@ -245,7 +245,7 @@ try {
     await check('guest mode ignores identity headers, stores a hashed owner, and unknown auth modes fail closed', async () => {
         const testEnv = globalThis.__redraftTestEnv;
         try {
-            const headerOwnerGame = (await expect('POST', 'guest-header-target', { body: newPayload() })).game.id;
+            const headerOwnerGame = (await expect('POST', 'guest-header-target', { body: newPayload() }, 201)).game.id;
             testEnv.REDRAFT_AUTH_MODE = 'guest';
             globalThis.__redraftSetCookies = [];
             // On a public Worker nothing strips oai-* headers, so sending them must not select that owner.
@@ -259,7 +259,7 @@ try {
             assert.equal(minted.options.secure, true);
             assert.equal(minted.options.path, '/');
             const cookie = { cookie: `${minted.name}=${minted.value}` };
-            const created = await expect('POST', null, { body: newPayload(), headers: cookie });
+            const created = await expect('POST', null, { body: newPayload(), headers: cookie }, 201);
             const owner = one('SELECT owner FROM game_runs WHERE id=?', created.game.id).owner;
             assert.equal(owner, 'guest:' + createHash('sha256').update(minted.value).digest('hex'));
             assert.ok(!JSON.stringify(database.sql.prepare('SELECT * FROM game_runs WHERE owner=?').all(owner)).includes(minted.value), 'Raw guest cookie stored in D1.');
