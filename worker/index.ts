@@ -1,6 +1,7 @@
 import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
+import { withPublicSecurityHeaders } from "../lib/security-headers";
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
@@ -23,7 +24,11 @@ const worker = {
         },
       };
     }
-    return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    const response = runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    // Only the public guest Worker sets these. ChatGPT Sites may need to frame
+    // the app, so the Sites build keeps whatever its gateway sends.
+    if (env.REDRAFT_AUTH_MODE !== "guest") return response;
+    return Promise.resolve(response).then(withPublicSecurityHeaders);
   },
 };
 
