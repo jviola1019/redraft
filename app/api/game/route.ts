@@ -19,7 +19,10 @@ const token = () => crypto.randomUUID()+crypto.randomUUID();
 const hash = async (value:string) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),v=>v.toString(16).padStart(2,'0')).join('');
 const alias = async (owner:string) => `GM-${(await hash(owner)).slice(0,6).toUpperCase()}`;
 function db(){if(!env.DB)throw new HttpError(503,'Saved games are temporarily unavailable.');return env.DB;}
-async function identity(){if(env.REDRAFT_AUTH_MODE==='guest')return getGuestOwner();const user=await getChatGPTUser();if(user)return user.userId;if(process.env.NODE_ENV==='development'&&process.env.REDRAFT_LOCAL_IDENTITY==='1')return 'local-development-fixture';throw new HttpError(401,'Sign in with ChatGPT to save your draft.');}
+// Identity source is chosen by an explicit build var and defaults to deny. Trusting the
+// oai-authenticated-* headers is only safe behind the ChatGPT Sites gateway, so a build
+// that forgets to say which mode it is must refuse rather than fall back to them.
+async function identity(){const mode=env.REDRAFT_AUTH_MODE;if(mode==='guest')return getGuestOwner();if(mode!=='chatgpt'){console.error('REDRAFT_AUTH_MODE is not set to guest or chatgpt; refusing requests');throw new HttpError(503,'Saved games are temporarily unavailable.');}const user=await getChatGPTUser();if(user)return user.userId;if(process.env.NODE_ENV==='development'&&process.env.REDRAFT_LOCAL_IDENTITY==='1')return 'local-development-fixture';throw new HttpError(401,'Sign in with ChatGPT to save your draft.');}
 function failure(error:unknown){
   if(error instanceof HttpError)return json({error:error.message},error.status);
   if(error instanceof z.ZodError)return json({error:'Invalid request. Check the action, revision, and supplied fields.'},400);

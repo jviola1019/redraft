@@ -23,12 +23,13 @@ const managedLinux = readExecutionProfile() === "managed-linux";
 const localBindingConfig = {
   main: "./worker/index.ts",
   compatibility_flags: ["nodejs_compat"],
-  ...(cloudflareTarget
-    ? {
-        name: cloudflareConfig.worker_name,
-        vars: { REDRAFT_AUTH_MODE: cloudflareConfig.auth_mode },
-      }
-    : {}),
+  // The game API refuses requests unless this says which identity source to
+  // trust: "guest" cookies on a public Worker, or the ChatGPT Sites gateway's
+  // headers. Missing or unknown values fail closed.
+  vars: {
+    REDRAFT_AUTH_MODE: cloudflareTarget ? cloudflareConfig.auth_mode : "chatgpt",
+  },
+  ...(cloudflareTarget ? { name: cloudflareConfig.worker_name } : {}),
   d1_databases: d1
     ? [
         {

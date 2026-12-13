@@ -49,6 +49,9 @@ class D1Statement {
 }
 let database = new D1SQLite(databasePath);
 globalThis.__redraftTestEnv.DB = database;
+// The API now refuses requests unless the build says which identity source to trust.
+// The main suite exercises the ChatGPT Sites path; guest mode has its own check below.
+globalThis.__redraftTestEnv.REDRAFT_AUTH_MODE = 'chatgpt';
 const migrations = readdirSync('drizzle').filter(f => f.endsWith('.sql')).sort();
 assert.ok(migrations.length);
 for (const file of migrations)
@@ -73,7 +76,9 @@ registerHooks({
         return next(specifier, ctx);
     },
     load(url, ctx, next) {
-        const mocks = { cloudflare: 'export const env=globalThis.__redraftTestEnv;', headers: 'export async function headers(){return globalThis.__redraftHeadersContext.getStore()??new Headers();}', navigation: 'export function redirect(path){throw Error("Redirect: "+path);}', marker: 'export {};' };
+        const mocks = { cloudflare: 'export const env=globalThis.__redraftTestEnv;', headers: 'export async function headers(){return globalThis.__redraftHeadersContext.getStore()??new Headers();}'
+                + ' export async function cookies(){const h=globalThis.__redraftHeadersContext.getStore()??new Headers();const jar=new Map((h.get("cookie")??"").split(/;\\s*/).filter(Boolean).map(p=>{const i=p.indexOf("=");return [p.slice(0,i),p.slice(i+1)];}));'
+                + 'return {get:n=>jar.has(n)?{name:n,value:jar.get(n)}:undefined,set:(n,v,o)=>{(globalThis.__redraftSetCookies??=[]).push({name:n,value:v,options:o});jar.set(n,v);}};}', navigation: 'export function redirect(path){throw Error("Redirect: "+path);}', marker: 'export {};' };
         if (url.startsWith('redraft-test:'))
             return { format: 'module', source: mocks[url.slice(13)], shortCircuit: true };
         if (url.startsWith(pathToFileURL(root).href) && !url.includes('/node_modules/')) {
@@ -236,6 +241,41 @@ try {
         await expect('POST', 'security', { body: { action: 'new', mode: 'historical' } }, 400);
         await expect('POST', 'security', { body: newPayload('historical', { year: 2017 }) }, 400);
         await expect('POST', 'security', { body: newPayload('historical', { team: 'ZZZ' }) }, 400);
+    });
+    await check('guest mode ignores identity headers, stores a hashed owner, and unknown auth modes fail closed', async () => {
+        const testEnv = globalThis.__redraftTestEnv;
+        try {
+            const headerOwnerGame = (await expect('POST', 'guest-header-target', { body: newPayload() }, 201)).game.id;
+            testEnv.REDRAFT_AUTH_MODE = 'guest';
+            globalThis.__redraftSetCookies = [];
+            // On a public Worker nothing strips oai-* headers, so sending them must not select that owner.
+            const spoofed = await expect('GET', 'guest-header-target', { action: 'history' });
+            assert.ok(!spoofed.history.some(g => g.id === headerOwnerGame), 'Guest mode trusted a client-supplied identity header.');
+            await expect('GET', 'guest-header-target', { action: 'load', id: headerOwnerGame }, 404);
+            const minted = globalThis.__redraftSetCookies.at(-1);
+            assert.equal(minted?.name, '__Host-redraft_guest');
+            assert.match(minted.value, /^[0-9a-f]{64}$/);
+            assert.equal(minted.options.httpOnly, true);
+            assert.equal(minted.options.secure, true);
+            assert.equal(minted.options.path, '/');
+            const cookie = { cookie: `${minted.name}=${minted.value}` };
+            const created = await expect('POST', null, { body: newPayload(), headers: cookie }, 201);
+            const owner = one('SELECT owner FROM game_runs WHERE id=?', created.game.id).owner;
+            assert.equal(owner, 'guest:' + createHash('sha256').update(minted.value).digest('hex'));
+            assert.ok(!JSON.stringify(database.sql.prepare('SELECT * FROM game_runs WHERE owner=?').all(owner)).includes(minted.value), 'Raw guest cookie stored in D1.');
+            assert.ok((await expect('GET', null, { action: 'history', headers: cookie })).history.some(g => g.id === created.game.id));
+            // A different browser (no cookie) cannot see the first browser's draft.
+            await expect('GET', null, { action: 'load', id: created.game.id }, 404);
+            for (const mode of [undefined, '', 'Guest', 'none']) {
+                testEnv.REDRAFT_AUTH_MODE = mode;
+                await expect('GET', 'guest-header-target', { action: 'history' }, 503);
+                await expect('POST', 'guest-header-target', { body: newPayload() }, 503);
+            }
+        }
+        finally {
+            testEnv.REDRAFT_AUTH_MODE = 'chatgpt';
+            globalThis.__redraftSetCookies = [];
+        }
     });
     await check('versioned creation and request replay', async () => {
         const bootstrap = await expect('GET', 'historical-owner');
